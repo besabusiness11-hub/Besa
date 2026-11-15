@@ -50,6 +50,7 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   h.set("Referrer-Policy", "strict-origin-when-cross-origin");
   h.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), interest-cohort=()");
   h.set("X-Frame-Options", "DENY");
+  h.set("Strict-Transport-Security", "max-age=31536000");
   if (NOINDEX_ALL || admin || ctx.url.pathname.startsWith("/api/")) h.set("X-Robots-Tag", "noindex, nofollow");
   return res;
 });

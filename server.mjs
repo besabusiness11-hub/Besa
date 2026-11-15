@@ -30,6 +30,8 @@ const HEADERS = {
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
   "X-Frame-Options": "DENY",
+  // No includeSubDomains/preload: other besaweb.com subdomains are not ours to pin to HTTPS here.
+  "Strict-Transport-Security": "max-age=31536000",
 };
 
 // Compressible text types. The adapter does not compress; Cloudflare does in
@@ -52,7 +54,7 @@ function applyCache(req, res) {
         res.setHeader("Cache-Control", "no-store");
       } else if (!url.startsWith("/api/") && /^(text\/html)/i.test(String(res.getHeader("Content-Type") ?? ""))) {
         res.setHeader("Cache-Control", "public, max-age=300, must-revalidate");
-      } else if (/\.(png|svg|webp|avif|jpg|woff2)$/.test(url)) {
+      } else if (/\.(png|svg|webp|avif|jpg|ico|woff2)$/.test(url)) {
         res.setHeader("Cache-Control", "public, max-age=86400");
       }
     }
