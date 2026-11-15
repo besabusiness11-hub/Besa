@@ -4,6 +4,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 BESA agency site (besaweb.com, "BESA 2.0"): Italian single-page landing that sells landing pages to businesses running Meta (FB/IG) ads, plus legal pages. Standalone repo since 2026-11-09, split with full history out of the `besa-platform` monorepo (where it was `apps/agency-site`). GitHub `besabusiness11-hub/Besa`, branch `main`; the previous Vite site is preserved on branch `legacy-main` (and locally in `../Besa/`, do not edit). Push via the SSH alias `github.com-besa` (the plain `github.com` host authenticates as the personal account, which has no write access).
 
+Admin panel live since 2026-11-10 at **besaweb.com/admin** (Keystatic, GitHub login): the owner edits switches, home sections, prices, payment links and contact/company data there, and every Save is a commit on `main` that Coolify auto-deploys. So `main` moves without you: `git pull --rebase` before pushing, and expect commits like "Update src/data/site/…" in the log.
+
 Read `DESIGN.md` and `PRODUCT.md` (Impeccable brand register) before UI edits, `DEPLOY.md` for Coolify, `docs/specs/agency-site-fase-validazione.md` for the validation phase. `STATO.md` is the owner-facing (Italian, non-technical) guide to the switches and the admin panel: update it when the set of switches or the panel changes (day-to-day state lives in the panel).
 
 ## Commands
@@ -16,7 +18,8 @@ Node 24 (`fnm use 24`), pnpm 11.
 - `pnpm admin`: dev server + admin panel in local mode (`/admin` writes `src/data/site/*.json` on disk).
 - `pnpm features`: prints which switches are off, why, and how to re-enable.
 - `node scripts/check-mail-flow.mjs <url>`: DOM check of the email lead flow against a running server.
-- `docker build -t besa-agency-site .` from the repo root (runs `pnpm test` before `pnpm build`). Coolify: Base Directory `/`, Dockerfile `/Dockerfile`, port 4321, healthcheck `GET /healthz`.
+- `docker build -t besa-agency-site .` from the repo root (runs `pnpm test` before `pnpm build`). Coolify: Base Directory `/`, Dockerfile `/Dockerfile`, port 4321, healthcheck `GET /healthz`, auto-deploy on push to `main`. A failing test blocks the deploy and the previous container stays up.
+- Coolify injects its env vars as build ARGs, so the tests run with production values (`TRUSTED_PROXY=cloudflare`, `NODE_ENV`, secrets…). Tests must not depend on `process.env`: pass explicit values, and pass `""` rather than `undefined` to functions whose default parameter reads env (`undefined` triggers the default; this broke the 2026-11-10 deploys).
 
 Dependency quirks (all deliberate): pnpm enforces a minimum release age, so pin new deps to versions older than a day (e.g. `@astrojs/react` 7.1.1) instead of adding `minimumReleaseAgeExclude`; `pnpm-workspace.yaml` holds the build-script approvals and pins `@astrojs/language-server` to 2.16.16 (2.17.x crashes `astro check` with `this.bridge.deleteEnv is not a function`); `esbuild` is a direct devDependency because `vite.build.cssMinify: "esbuild"` needs it and Vite 8 no longer ships it.
 
@@ -31,6 +34,7 @@ Dependency quirks (all deliberate): pnpm enforces a minimum release age, so pin 
 - Own routes instead of the `@keystatic/astro` integration (not installed as integration): `src/pages/admin/[...params].astro` (BESA colours via Keystar's `--kui-color-scale-indigo*`, "Torna al sito" button) and `src/pages/api/keystatic/[...params].ts` (503 without secrets, 404 for local mode outside dev). React (`@astrojs/react`) is used only there.
 - Keystatic omits empty fields when saving, and TS infers types from the JSON: readers (`features.ts`, `offer.ts`, `sections.ts`, `contacts.ts`) cast via `unknown`, tolerate missing keys and throw on invalid values so a bad save fails the build. Adding a field = schema in `keystatic.config.ts` + reader + `admin.test.ts`.
 - Labels, `whyOff`, `reEnable` stay in `features.ts` and appear as help text under each toggle.
+- Production auth: GitHub App `besa-admin` owned by the user account `besabusiness11-hub`, installed on `Besa` only; callback `https://besaweb.com/api/keystatic/github/oauth/callback`. Coolify env: `KEYSTATIC_GITHUB_CLIENT_ID` (the `Iv23…` Client ID, not the numeric App ID: that gives a GitHub 404), `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET` at runtime; `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` at build. Setup steps: `DEPLOY.md` section 4.
 - `security.allowedDomains` in `astro.config.mjs` trusts the proxy's forwarded host/proto for `besaweb.com` and subdomains: without it the OAuth `redirect_uri` is `http://` behind Coolify and GitHub login fails.
 
 ### Switches (`src/lib/features.ts`, state in `src/data/site/switches.json`)
@@ -48,6 +52,7 @@ Dependency quirks (all deliberate): pnpm enforces a minimum release age, so pin 
 
 ### SEO / env
 - `PUBLIC_SITE_URL` and `PUBLIC_NOINDEX=true` (staging: noindex meta, `X-Robots-Tag`, `Disallow: /`, empty sitemap) are build-time. Set `TRUSTED_PROXY=cloudflare` in prod or all visitors share one rate-limit bucket. SMTP/Turnstile vars (only needed with `leadForm` on) are documented in `.env.example`.
+- Indexable = only `/` (and `/termini` outside validation): the sitemap lists `PATHS` by hand (no `@astrojs/sitemap`). Legal pages are `noindex, follow` (meta + `X-Robots-Tag` in `server.mjs`) and stay crawlable: never `Disallow` a noindex page in robots.txt. `server.mjs` 301s the old site's URLs (`LEGACY` map) and every `/x.html` to `/x`. `www` to apex is a Cloudflare Redirect Rule; the live robots.txt is prefixed by Cloudflare's managed AI-bot block (dashboard, not repo).
 - JSON-LD FAQPage includes only FAQ items without a `[TODO]`; its text must match the visible answer exactly (`jsonld.test.ts`).
 
 ## Design and motion
@@ -61,7 +66,7 @@ Dependency quirks (all deliberate): pnpm enforces a minimum release age, so pin 
 ## Copy and content rules
 - All Italian copy lives in `src/lib/copy.ts`; `{em}…{/em}` marks emphasis. `copy.test.ts` fails on any `[TODO]` left in copy.
 - No em dashes, informal "tu", smart punctuation, no buzzwords.
-- **Never invent prices, testimonials, stats, legal/company data.** Prices, payment links (`offer.plans[].checkout`), bios, case studies and legal data are still `[TODO]`/empty: leave them and ask.
+- **Never invent prices, testimonials, stats, legal/company data.** Prices, payment links and company data (P.IVA, address) are set by the owner in the admin panel (`src/data/site/*.json`): leave empty fields empty. Bios, case studies and the legal pages' company paragraphs are still `[TODO]`/placeholder: leave them and ask.
 - Team = Leo and Ben (Benito, shown as "Ben" everywhere). Portraits are SVG "besamoji" stickers (`TeamAvatar.astro`), never photos of faces.
 - Delivery promise (confirmed by the owner 2026-11-03): draft in 48 hours, first reply within 1 business day; WhatsApp only if the visitor leaves a number in the email.
 - "Ottieni la bozza" is the one CTA label everywhere (link fields, footer, dock pill `nav.dockCta`). No CTA in the sticky header (logo only).
