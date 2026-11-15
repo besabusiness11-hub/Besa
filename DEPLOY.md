@@ -44,7 +44,7 @@ Servizio: sito agenzia (Astro 7 + `@astrojs/node` standalone). Repo autonoma (no
 2. In Coolify aggiungi il dominio `https://besaweb.com` (e `https://www.besaweb.com` con redirect) all'app.
 3. DNS: abbassa il TTL a 300s con 24h di anticipo; poi punta `besaweb.com` e `www` all'IP del VPS (proxy Cloudflare attivo).
 4. Verifica `curl -sI https://besaweb.com/healthz`, invio (email o form, secondo `leadForm`), e analytics Umami.
-5. Prima dello spostamento: redirect 301 delle vecchie pagine del sito attuale (es. `/esempi`) verso la home o la pagina più vicina.
+5. Redirect 301 delle vecchie pagine (`/esempi`, `/opzioni`, `/categories`, `/palestre` verso `/`) e dei doppioni `.html`: fatti in `server.mjs` (`LEGACY`). `www.besaweb.com` va in 301 verso `besaweb.com` con una Redirect Rule di Cloudflare (non nel codice).
 6. Rimuovi `new.besaweb.com` quando non serve piu' (o lascialo con `PUBLIC_NOINDEX=true`).
 
 ## 3. Rollback

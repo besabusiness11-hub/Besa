@@ -4,9 +4,10 @@ import { SITE } from "../lib/site";
 
 export const prerender = true;
 
-// Solo URL indicizzabili. Esclusi: /grazie, /404, /api/*. Su staging (PUBLIC_NOINDEX) nessun URL.
-// In "validation" /termini è solo un segnaposto (noindex): fuori dalla sitemap.
-const PATHS = ["/", "/privacy-policy", "/cookie-policy", ...(VALIDATION ? [] : ["/termini"])];
+// Solo URL indicizzabili. Esclusi: /grazie, /404, /api/*, /admin e le pagine legali (/privacy-policy,
+// /cookie-policy: noindex, restano scansionabili da robots.txt così Google vede il noindex).
+// Su staging (PUBLIC_NOINDEX) nessun URL. In "validation" /termini è solo un segnaposto (noindex).
+const PATHS = ["/", ...(VALIDATION ? [] : ["/termini"])];
 const lastmod = new Date().toISOString().slice(0, 10); // data di build
 
 export const GET: APIRoute = () => {

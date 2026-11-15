@@ -30,9 +30,11 @@ const og = new URL(ogImage, SITE.url).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex || SITE.noindex
+    {SITE.noindex
       ? <meta name="robots" content="noindex, nofollow" />
-      : <meta name="robots" content="index, follow, max-image-preview:large" />}
+      : noindex
+        ? <meta name="robots" content="noindex, follow" />
+        : <meta name="robots" content="index, follow, max-image-preview:large" />}
     <meta name="theme-color" content="#2844bd" />
     <meta name="color-scheme" content="light" />
     <meta property="og:type" content="website" />

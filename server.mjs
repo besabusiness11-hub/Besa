@@ -117,6 +117,30 @@ function compress(req, res) {
 // always noindex (never in the sitemap), also at header level.
 const NOINDEX_ALL = ["true", "1"].includes(String(process.env.PUBLIC_NOINDEX ?? ""));
 const NOINDEX_PATH = /^\/(api\/|admin(\/|$)|keystatic(\/|$)|grazie(\.html)?$|404(\.html)?$|healthz$)/;
+// Legal pages: out of the index (and of the sitemap) but their links are followed. Never Disallow
+// them in robots.txt, or Google cannot crawl them and never sees the noindex.
+const NOINDEX_FOLLOW_PATH = /^\/(privacy-policy|cookie-policy)(\.html)?$/;
+
+// Permanent redirects. Old URLs of the previous site (Vite/wouter SPA, same domain) point to the home,
+// so their links and ranking pass to the new site instead of ending in a 404. Plus the `.html` twins
+// of every page (build.format "file" makes /x and /x.html both answer 200): one URL per page.
+const LEGACY = new Map([
+  ["/esempi", "/"],
+  ["/opzioni", "/"],
+  ["/categories", "/"],
+  ["/palestre", "/"],
+]);
+function redirectTarget(url) {
+  const q = url.indexOf("?");
+  const path = q >= 0 ? url.slice(0, q) : url;
+  const query = q >= 0 ? url.slice(q) : "";
+  const p = path.length > 1 ? path.replace(/\/+$/, "") : path;
+  const legacy = LEGACY.get(p.toLowerCase());
+  if (legacy) return legacy; // old query strings (UTM etc.) are not carried over
+  if (p === "/index.html") return `/${query}`;
+  if (/^\/(?!404\.html$)[a-z0-9-]+\.html$/i.test(p)) return `${p.slice(0, -5)}${query}`;
+  return null;
+}
 
 const origCreateServer = http.createServer;
 http.createServer = (...args) => {
@@ -125,7 +149,16 @@ http.createServer = (...args) => {
     const listener = args[i];
     args[i] = (req, res) => {
       for (const [k, v] of Object.entries(HEADERS)) res.setHeader(k, v);
-      if (NOINDEX_ALL || NOINDEX_PATH.test((req.url ?? "").split("?")[0])) res.setHeader("X-Robots-Tag", "noindex, nofollow");
+      if (req.method === "GET" || req.method === "HEAD") {
+        const to = redirectTarget(req.url ?? "/");
+        if (to) {
+          res.writeHead(301, { Location: to, "Cache-Control": "public, max-age=86400" });
+          return res.end();
+        }
+      }
+      const path = (req.url ?? "").split("?")[0];
+      if (NOINDEX_ALL || NOINDEX_PATH.test(path)) res.setHeader("X-Robots-Tag", "noindex, nofollow");
+      else if (NOINDEX_FOLLOW_PATH.test(path)) res.setHeader("X-Robots-Tag", "noindex, follow");
       applyCache(req, res);
       compress(req, res);
       return listener(req, res);
