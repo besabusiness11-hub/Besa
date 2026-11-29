@@ -704,78 +704,27 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
 
     faq: {
       headline: "Domande frequenti.",
+      // Otto domande: ognuna raccoglie i dubbi vicini (prima erano quattordici, molte si sovrapponevano).
       items: [
         {
           q: "Cosa mi serve per partire?",
-          a: leadForm
-            ? "Il link a un tuo annuncio (o al tuo profilo Facebook o Instagram) e un recapito per risponderti. Basta il modulo qui sotto: il resto è facoltativo."
-            : "Il link a un tuo annuncio (o al tuo profilo Facebook o Instagram). Incollalo in uno dei campi della pagina: si apre la tua posta con il messaggio già pronto, e ti rispondiamo all’indirizzo da cui scrivi.",
-        },
-        {
-          q: "Non ho un annuncio attivo. Posso partire lo stesso?",
-          a: leadForm
-            ? "Sì, se hai chiaro cosa vuoi promuovere. Mandaci il tuo @profilo e raccontaci l’offerta nelle note del modulo: partiamo da lì. Con un annuncio già attivo il risultato è più preciso, perché costruiamo la pagina sulla sua promessa."
-            : "Sì, se hai chiaro cosa vuoi promuovere. Mandaci il tuo @profilo e raccontaci l’offerta nella email: partiamo da lì. Con un annuncio già attivo il risultato è più preciso, perché costruiamo la pagina sulla sua promessa.",
-        },
-        {
-          q: "Ho già un sito. Mi serve comunque una landing?",
-          a: "Dipende da dove mandi le inserzioni oggi. Il sito di solito parla a tutti e racconta tutto. La landing parla a chi ha cliccato quel preciso annuncio e gli chiede una cosa sola. Le due cose convivono: il sito resta dov’è.",
-        },
-        {
-          q: "Devo cambiare il mio annuncio?",
-          a: "No. Partiamo dall’annuncio che hai e costruiamo la pagina in modo coerente. Se vuoi ritoccarlo, ti diamo qualche consiglio, ma non è una condizione.",
-        },
-        {
-          q: "Dove vedo la pagina prima di decidere?",
-          a: `All’inizio la pagina vive su un indirizzo di prova, non sul tuo dominio. La apri dal telefono, la provi, e ci dici cosa cambiare. Quando ti convince la colleghiamo al tuo dominio: se ce l’hai la colleghiamo noi, se non ce l’hai lo registriamo per te${V ? "" : " (il primo anno è incluso)"}. Il dominio (l’indirizzo del sito, tipo latuaattivita.it) resta sempre a tuo nome.`,
-        },
-        V
-          ? {
-              q: "Come funziona il pagamento?",
-              a: `La bozza la vedi senza impegno. Se ti convince, la pagina va online per ${setup}, una volta sola, e per il primo mese non ti chiediamo altro. Poi confrontiamo i contatti arrivati con quelli del mese prima: solo se sono di più ti proponiamo per iscritto i costi di gestione, con tutte le condizioni chiare.`,
-            }
-          : {
-              q: "Quando pago?",
-              a: "Solo dopo aver visto la bozza, e solo se ti convince. Poi firmi, ci mandi testi e foto e andiamo online. Il collegamento della pagina alle tue inserzioni e al Pixel di Meta lo facciamo noi, oppure ti mandiamo una guida passo passo.",
-            },
-        {
-          q: "Cos’è il Pixel di Meta e mi serve?",
-          a: "È un piccolo codice che dice a Meta quando qualcuno ti scrive dopo aver cliccato. Così tu sai cosa sta funzionando, e Meta impara a mostrare il tuo annuncio alle persone più adatte. Lo installiamo sempre, insieme al banner cookie che serve sulla tua pagina.",
-        },
-        {
-          q: "Quanto ci vuole per andare online?",
-          a: V
-            ? "La bozza arriva in 48 ore, senza impegno. Se ti convince, ci mandi testi, foto e tutto quello che serve, e la pagina va online entro 5 giorni lavorativi."
-            : "La bozza arriva in 48 ore ed è gratis. La pagina va online entro 5 giorni lavorativi da quando firmi e ci mandi testi e foto.",
-        },
-        {
-          q: "Chi mi segue dopo la messa online?",
-          a: FULL
-            ? "Ti segue Leo in prima persona. Con l’abbonamento ci scrivi quando serve una modifica ai contenuti. Con la formula una tantum hai 30 giorni di correzioni gratuite, poi le modifiche vanno a preventivo. Con il piano su misura vale quanto scritto nel preventivo (di base gli stessi 30 giorni)."
-            : V
-              ? "Ti segue Leo in prima persona: dopo la messa online gli scrivi quando serve sistemare qualcosa, e ti risponde chi ha costruito la pagina."
-              : "Ti segue Leo in prima persona. Dopo la messa online hai 30 giorni di correzioni gratuite; poi le modifiche vanno a preventivo.",
-        },
-        {
-          q: "Gestite voi anche le inserzioni?",
-          a: "No, ci occupiamo solo della pagina. Ti diciamo come collegarla all’inserzione e, se vuoi, ti diamo qualche consiglio sul testo dell’annuncio.",
+          a: (leadForm
+            ? "Il link a un tuo annuncio (o al tuo profilo Facebook o Instagram) e un recapito per risponderti: basta il modulo qui sotto."
+            : "Il link a un tuo annuncio (o al tuo profilo Facebook o Instagram). Incollalo in uno dei campi della pagina: si apre la tua posta con il messaggio già pronto, e ti rispondiamo all’indirizzo da cui scrivi.")
+            + " L’annuncio resta com’è: non devi cambiarlo. Non ne hai ancora uno attivo? Va bene anche il tuo @profilo con due righe sull’offerta che vuoi promuovere.",
         },
         {
           q: "Quanto costa?",
           a: V
-            ? `Oltre a quello che spendi su Meta, che non cambia: ${setup} per creare la pagina e metterla online. I costi di gestione arrivano solo dopo il primo mese, e solo se la pagina ti ha portato più contatti del mese prima. Hai tanti annunci o un caso particolare? Scrivici: non c’è un limite.`
+            ? `Oltre a quello che spendi su Meta, che non cambia: ${setup} per creare la pagina e metterla online, una volta sola, e solo se la bozza ti convince. Per il primo mese non ti chiediamo altro. Poi confrontiamo i contatti arrivati con quelli del mese prima: solo se sono di più ti proponiamo per iscritto i costi di gestione. Hai tanti annunci o un caso particolare? Scrivici.`
             : FULL
-              ? `Dipende da quanto vuoi seguirla nel tempo. La una tantum costa ${eur(PRICING.oneTime)} una volta sola; l’abbonamento ${eur(PRICING.monthly)} al mese, con modifiche ai contenuti illimitate; il su misura parte da ${eur(PRICING.customFrom)} al mese per chi ha più inserzioni attive. In ogni caso hosting, certificato SSL ed email con i contatti sono inclusi. Il dominio (l’indirizzo del sito, tipo latuaattivita.it) resta a tuo nome: se ce l’hai lo colleghiamo, se no lo registriamo noi per te (il primo anno è incluso). La prima bozza la vedi prima di pagare.`
-              : `Una landing costa ${eur(PRICING.launch)}, una volta sola. Hosting, certificato SSL ed email con i contatti sono inclusi (l’hosting per 12 mesi, poi ${eur(PRICING.hostingYear)} all’anno). Il dominio (l’indirizzo del sito, tipo latuaattivita.it) resta a tuo nome: se ce l’hai lo colleghiamo, se no lo registriamo noi per te (il primo anno è incluso). La prima bozza la vedi prima di pagare.`,
+              ? `Dipende da quanto vuoi seguirla nel tempo. La una tantum costa ${eur(PRICING.oneTime)} una volta sola; l’abbonamento ${eur(PRICING.monthly)} al mese, con modifiche ai contenuti illimitate; il su misura parte da ${eur(PRICING.customFrom)} al mese per chi ha più inserzioni attive. In ogni caso hosting, certificato SSL ed email con i contatti sono inclusi. La prima bozza la vedi prima di pagare.`
+              : `Una landing costa ${eur(PRICING.launch)}, una volta sola. Hosting, certificato SSL ed email con i contatti sono inclusi (l’hosting per 12 mesi, poi ${eur(PRICING.hostingYear)} all’anno). La prima bozza la vedi prima di pagare.`,
         },
-        ...(FULL
-          ? [
-              {
-                q: "Posso disdire l’abbonamento?",
-                a: `Sì. Dopo i primi 3 mesi disdici quando vuoi con 30 giorni di preavviso, senza penali. I mesi già iniziati non si rimborsano. Se vuoi fermarti senza perdere la pagina, puoi metterla in pausa a ${eur(PRICING.paused)} al mese per un massimo di 2 mesi: resta online, ma senza modifiche. Alla disdetta la pagina va offline, oppure la riscatti e diventa tua con un pagamento unico.`,
-              },
-            ]
-          : []),
+        {
+          q: "Quanto ci vuole per andare online?",
+          a: `La bozza arriva in 48 ore${V ? ", senza impegno" : " ed è gratis"}, su un indirizzo di prova: la apri dal telefono, la provi e ci dici cosa cambiare. Quando ti convince, ci mandi testi e foto e la pagina va online entro 5 giorni lavorativi, sul tuo dominio: se ce l’hai lo colleghiamo noi, se no lo registriamo per te${V ? "" : " (il primo anno è incluso)"}. Il dominio (l’indirizzo del sito, tipo latuaattivita.it) resta sempre a tuo nome.`,
+        },
         ...(V
           ? [
               {
@@ -785,12 +734,32 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
             ]
           : []),
         {
-          q: "Chi tratta i dati di chi scrive dalla mia pagina?",
-          a: "Il titolare sei tu: i contatti arrivano a te. Noi li trattiamo solo per tuo conto, per far funzionare la pagina, e raccogliamo solo i campi che servono per ricontattare chi ti scrive. Sulla pagina mettiamo l’informativa privacy e il banner cookie.",
+          q: "Ho già un sito. Mi serve comunque una landing?",
+          a: "Dipende da dove mandi le inserzioni oggi. Il sito di solito parla a tutti e racconta tutto. La landing parla a chi ha cliccato quel preciso annuncio e gli chiede una cosa sola. Le due cose convivono: il sito resta dov’è.",
         },
         {
-          q: "Cosa fate con i dati che vi mando?",
-          a: "Li usiamo solo per risponderti e preparare la tua bozza. Il titolare del trattamento è Leonardo Margiotta. Le richieste che non diventano un lavoro le cancelliamo dopo 12 mesi. Trovi tutti i dettagli nell’informativa privacy.",
+          q: "Gestite voi anche le inserzioni?",
+          a: "No, ci occupiamo solo della pagina: ti diciamo come collegarla all’inserzione e, se vuoi, ti diamo qualche consiglio sul testo dell’annuncio. Sulla pagina installiamo sempre il Pixel di Meta, il piccolo codice che dice a Meta quando qualcuno ti scrive dopo aver cliccato: così sai cosa funziona e Meta mostra l’annuncio alle persone più adatte. Insieme mettiamo il banner cookie che serve.",
+        },
+        {
+          q: "Chi mi segue dopo la messa online?",
+          a: FULL
+            ? "Ti segue Leo in prima persona. Con l’abbonamento ci scrivi quando serve una modifica ai contenuti. Con la formula una tantum hai 30 giorni di correzioni gratuite, poi le modifiche vanno a preventivo. Con il piano su misura vale quanto scritto nel preventivo (di base gli stessi 30 giorni)."
+            : V
+              ? "Ti segue Leo in prima persona: dopo la messa online gli scrivi quando serve sistemare qualcosa, e ti risponde chi ha costruito la pagina."
+              : "Ti segue Leo in prima persona. Dopo la messa online hai 30 giorni di correzioni gratuite; poi le modifiche vanno a preventivo.",
+        },
+        ...(FULL
+          ? [
+              {
+                q: "Posso disdire l’abbonamento?",
+                a: `Sì. Dopo i primi 3 mesi disdici quando vuoi con 30 giorni di preavviso, senza penali. I mesi già iniziati non si rimborsano. Se vuoi fermarti senza perdere la pagina, puoi metterla in pausa a ${eur(PRICING.paused)} al mese per un massimo di 2 mesi: resta online, ma senza modifiche. Alla disdetta la pagina va offline, oppure la riscatti e diventa tua con un pagamento unico.`,
+              },
+            ]
+          : []),
+        {
+          q: "Chi tratta i dati?",
+          a: "Quelli di chi ti scrive dalla pagina sono tuoi: il titolare sei tu, noi li trattiamo solo per tuo conto e raccogliamo solo i campi che servono per ricontattarlo. Sulla pagina mettiamo l’informativa privacy e il banner cookie. Quelli che mandi a noi li usiamo solo per risponderti e preparare la bozza (titolare Leonardo Margiotta), e le richieste che non diventano un lavoro le cancelliamo dopo 12 mesi. Tutti i dettagli sono nell’informativa privacy.",
         },
       ],
     },
