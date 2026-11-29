@@ -155,6 +155,18 @@ const [yearBefore, yearAfter] = r.year.split("{year}");
 </section>
 
 <script>
+  // The closing band's light follows the pointer (devices that hover, motion allowed).
+  const band = document.querySelector<HTMLElement>("#problema .closing");
+  if (band && matchMedia("(hover: hover)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    band.addEventListener("pointermove", (e) => {
+      const r = band.getBoundingClientRect();
+      band.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      band.style.setProperty("--my", `${e.clientY - r.top}px`);
+    }, { passive: true });
+  }
+</script>
+
+<script>
   import { describe, eur, fill, nf, waste } from "../lib/waste";
 
   const form = document.getElementById("calc") as HTMLFormElement | null;
@@ -425,7 +437,10 @@ const [yearBefore, yearAfter] = r.year.split("{year}");
   }
 
   /* ---- the answer and the ask: a blue band ---- */
-  .closing { display: grid; gap: 1.5rem; padding: 2rem 1.5rem; border-radius: var(--radius-xl); background: var(--color-accent-solid); color: var(--color-text-on-accent); }
+  .closing { position: relative; isolation: isolate; display: grid; gap: 1.5rem; padding: 2rem 1.5rem; border-radius: var(--radius-xl); background: var(--color-accent-solid); color: var(--color-text-on-accent); }
+  /* a soft light under the pointer, as on the team card (position set by the script below) */
+  .closing::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: radial-gradient(26rem circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklab, var(--color-text-on-accent) 16%, transparent), transparent 60%); opacity: 0; transition: opacity 300ms var(--ease-out); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .closing:hover::before { opacity: 1; } }
   .closing-p { font-size: var(--text-h3); line-height: 1.3; font-weight: 700; letter-spacing: -.015em; max-width: 30ch; color: var(--color-text-on-accent-muted); }
   .closing-q { display: block; color: var(--color-text-on-accent); }
   @media (min-width: 64rem) {
