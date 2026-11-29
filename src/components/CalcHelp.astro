@@ -94,7 +94,8 @@ const tabs = [
   @media (hover: hover) { .ch-btn:hover { box-shadow: 0 0 0 4px color-mix(in oklab, var(--ch-bg) 45%, transparent); } }
   .ch-btn:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
 
-  .ch-pop { width: min(100% - 2rem, 30rem); max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; border-radius: var(--radius-xl); background: var(--color-surface-page); color: var(--color-text-primary); box-shadow: 0 50px 100px -40px oklch(0.15 0.1 266 / .7); font-size: 1rem; line-height: 1.5; text-align: left; overflow: auto; overscroll-behavior: contain; }
+  /* under the rounded corners the card is the header's colour, so the corner edge blends colour on colour (a white card behind a coloured header left a light fringe) */
+  .ch-pop { width: min(100% - 2rem, 30rem); max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; border-radius: var(--radius-xl); background: linear-gradient(var(--color-accent-solid) 2rem, var(--color-surface-page) 2rem) local; color: var(--color-text-primary); box-shadow: 0 50px 100px -40px oklch(0.15 0.1 266 / .7); font-size: 1rem; line-height: 1.5; text-align: left; overflow: auto; overscroll-behavior: contain; }
   .ch-pop::backdrop { background: oklch(0.2 0.08 266 / .5); }
   @media (hover: hover) and (pointer: fine) { .ch-pop::backdrop { backdrop-filter: blur(3px); } }
   .ch-pop :focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }

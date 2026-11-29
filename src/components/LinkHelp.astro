@@ -82,7 +82,8 @@ const h = copy.linkHelp;
   :global(.on-blue .card) .lh-btn:focus-visible { outline-color: var(--color-focus-ring); }
 
   /* panel: same language as the site, blue header, white body, large radius */
-  .lh-pop { width: min(100% - 2rem, 28rem); max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; border-radius: var(--radius-xl); background: var(--color-surface-page); color: var(--color-text-primary); box-shadow: 0 50px 100px -40px oklch(0.15 0.1 266 / .7); font-weight: 400; font-size: 1rem; line-height: 1.5; text-align: left; overflow: auto; overscroll-behavior: contain; }
+  /* under the rounded corners the card is the header's colour, so the corner edge blends colour on colour (a white card behind a coloured header left a light fringe) */
+  .lh-pop { width: min(100% - 2rem, 28rem); max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; border-radius: var(--radius-xl); background: linear-gradient(var(--color-accent-solid) 2rem, var(--color-surface-page) 2rem) local; color: var(--color-text-primary); box-shadow: 0 50px 100px -40px oklch(0.15 0.1 266 / .7); font-weight: 400; font-size: 1rem; line-height: 1.5; text-align: left; overflow: auto; overscroll-behavior: contain; }
   .lh-pop::backdrop { background: oklch(0.2 0.08 266 / .5); }
   @media (hover: hover) and (pointer: fine) { .lh-pop::backdrop { backdrop-filter: blur(3px); } }
   .lh-pop :focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }

@@ -310,7 +310,8 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
   .es-note svg { flex: none; margin-top: .1rem; }
 
   /* ---- the card ---- */
-  .es-pop { width: min(100% - 3rem, 72rem); height: min(100dvh - 3rem, 56rem); margin: auto; padding: 0; border: 0; border-radius: var(--radius-xl); background: var(--color-surface-page); color: var(--color-text-primary); box-shadow: 0 50px 100px -40px var(--color-shadow-ink-lg); font-size: 1rem; line-height: 1.5; text-align: left; overflow: hidden; overscroll-behavior: contain; }
+  /* under the rounded corners the card is the header's colour, so the corner edge blends colour on colour (a white card behind a coloured header left a light fringe) */
+  .es-pop { width: min(100% - 3rem, 72rem); height: min(100dvh - 3rem, 56rem); margin: auto; padding: 0; border: 0; border-radius: var(--radius-xl); background: linear-gradient(var(--color-surface-inverse) 2rem, var(--color-surface-page) 2rem calc(100% - 2rem), var(--color-accent-solid) calc(100% - 2rem)) local; color: var(--color-text-primary); box-shadow: 0 50px 100px -40px var(--color-shadow-ink-lg); font-size: 1rem; line-height: 1.5; text-align: left; overflow: hidden; overscroll-behavior: contain; }
   .es-pop:popover-open { display: flex; flex-direction: column; }
   .es-pop::backdrop { background: var(--color-scrim); }
   @media (hover: hover) and (pointer: fine) { .es-pop::backdrop { backdrop-filter: blur(3px); } }
