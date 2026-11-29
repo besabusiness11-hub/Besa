@@ -1,5 +1,6 @@
 import { defineMiddleware } from "astro:middleware";
 import { FEATURES } from "./lib/features";
+import { paidSlug } from "./lib/paid";
 
 // Keep in sync with server.mjs.
 const UMAMI = "https://umami.besaweb.com";
@@ -53,5 +54,12 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   h.set("X-Frame-Options", "DENY");
   h.set("Strict-Transport-Security", "max-age=31536000");
   if (NOINDEX_ALL || admin || ctx.url.pathname.startsWith("/api/")) h.set("X-Robots-Tag", "noindex, nofollow");
+  // Post-payment page: per client, never indexed, cached, or leaked through the Referer (the URL holds the session id).
+  const slug = paidSlug();
+  if (slug && ctx.url.pathname.replace(/\/$/, "") === `/${slug}`) {
+    h.set("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet");
+    h.set("Cache-Control", "no-store, private");
+    h.set("Referrer-Policy", "no-referrer");
+  }
   return res;
 });

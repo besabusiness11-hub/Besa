@@ -46,6 +46,10 @@ function applyCache(req, res) {
   // The static handler sets its own Cache-Control at writeHead time, so
   // override right before headers are flushed.
   res.writeHead = (status, ...rest) => {
+    // A response that already says no-store (the post-payment page, per client) keeps it: never cached.
+    const own = rest.find((r) => r && typeof r === "object" && !Array.isArray(r));
+    const declared = String(res.getHeader("Cache-Control") ?? (own && (own["cache-control"] ?? own["Cache-Control"])) ?? "");
+    if (/no-store/i.test(declared)) return writeHead(status, ...rest);
     if (status === 200 || status === 304) {
       if (url.startsWith("/_astro/") || /^\/esempio-[a-z-]+\/_astro\//.test(url)) {
         // Hashed build output: cache forever.

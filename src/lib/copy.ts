@@ -702,6 +702,32 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
       ],
     },
 
+    // Pagina dopo il pagamento su Stripe (indirizzo non pubblico, vedi src/lib/paid.ts). {name}: nome di chi ha pagato.
+    paid: {
+      title: "Pagamento ricevuto | BESA",
+      hello: "Grazie, {name}!",
+      helloNoName: "Grazie!",
+      headline: "Ci siamo: la tua pagina {em}parte adesso{/em}.",
+      lead: "Il pagamento è andato a buon fine. Da qui in avanti ci pensiamo noi: ecco cosa succede, passo per passo.",
+      // Pagamento completato ma non ancora incassato (addebito SEPA, bonifico): niente coriandoli, stessi passi.
+      pending: {
+        headline: "Ci siamo quasi: il pagamento è {em}in arrivo{/em}.",
+        lead: "Con l’addebito o il bonifico servono alcuni giorni lavorativi. Appena arriva ti scriviamo noi; intanto ecco cosa succede.",
+      },
+      stepsTitle: "Cosa succede adesso",
+      steps: [
+        { title: "Controlla la tua email", text: "Trovi la conferma del pagamento all’indirizzo che hai usato per pagare." },
+        { title: "Ti scrive Leo entro 1 giorno lavorativo", text: "Ti chiede quello che manca: testi, foto, il numero WhatsApp su cui ricevere i messaggi e il tuo dominio, se ne hai già uno." },
+        { title: "La pagina va online entro 5 giorni lavorativi", text: "Da quando ci mandi testi e foto. La colleghiamo al tuo annuncio e al Pixel di Meta, che conta i contatti." },
+        { title: "Dopo il primo mese guardiamo i numeri insieme", text: "Confrontiamo i contatti arrivati con quelli del mese prima. Solo se sono di più ti proponiamo per iscritto i costi di gestione." },
+      ],
+      help: "Hai una domanda nel frattempo?",
+      write: "Scrivi a Leo",
+      subject: "Ho appena pagato: una domanda",
+      back: "Torna al sito",
+      again: "Ancora coriandoli",
+    },
+
     faq: {
       headline: "Domande frequenti.",
       // Otto domande: ognuna raccoglie i dubbi vicini (prima erano quattordici, molte si sovrapponevano).
