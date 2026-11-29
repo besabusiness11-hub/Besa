@@ -9,8 +9,11 @@ import logoWhite from "../assets/logo-white.png";
   <div class="wrap bar">
     <span aria-hidden="true"></span>
     <a class="brand" href="/" aria-label="BESA, torna all'inizio">
-      <Image class="logo-ink" src={logo} alt="BESA" width={47} height={24} densities={[2, 3]} loading="eager" />
-      <Image class="logo-white" src={logoWhite} alt="" width={47} height={24} densities={[2, 3]} loading="eager" />
+      {/* the glint is clipped to the letters: the logo's own shape is the mask */}
+      <span class="mark" style={`--mark: url(${logo.src})`}>
+        <Image class="logo-ink" src={logo} alt="BESA" width={47} height={24} densities={[2, 3]} loading="eager" />
+        <Image class="logo-white" src={logoWhite} alt="" width={47} height={24} densities={[2, 3]} loading="eager" />
+      </span>
     </a>
     <span aria-hidden="true"></span>
   </div>
@@ -111,6 +114,21 @@ import logoWhite from "../assets/logo-white.png";
   .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: .75rem; min-height: 3.5rem; }
   .brand { display: inline-flex; align-items: center; justify-content: center; min-height: max(2.75rem, 44px); min-width: max(2.75rem, 44px); }
   .brand :global(img) { height: 1.25rem; width: auto; }
+  /* hover: the italic wordmark leans a touch further forward, as if it picked up speed, and a glint
+     runs across the letters once. Small enough to feel found rather than shown. */
+  .mark { position: relative; display: block; transform-origin: 0 100%; transition: transform 450ms var(--ease-expo); }
+  .mark::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(100deg, transparent 38%, color-mix(in oklab, var(--color-surface-page) 85%, transparent) 50%, transparent 62%) 160% 0 / 300% 100% no-repeat;
+    -webkit-mask: var(--mark) center / contain no-repeat; mask: var(--mark) center / contain no-repeat;
+    opacity: 0;
+  }
+  :global(.js) .site-header[data-tone="dark"] .mark::after { background-image: linear-gradient(100deg, transparent 38%, color-mix(in oklab, var(--color-accent-solid) 55%, transparent) 50%, transparent 62%); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .brand:is(:hover, :focus-visible) .mark { transform: translateX(1px) skewX(-4deg); }
+    .brand:is(:hover, :focus-visible) .mark::after { animation: glint 750ms var(--ease-out) 60ms; }
+    @keyframes glint { 0% { opacity: 1; background-position: 160% 0; } 100% { opacity: 1; background-position: -60% 0; } }
+  }
 
   /* phones held sideways: a slimmer bar leaves more of the ~380px screen to the page */
   @media (orientation: landscape) and (max-height: 31.25rem) and (max-width: 63.99rem) {
