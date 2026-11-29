@@ -166,7 +166,7 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
       toastTimer = window.setTimeout(() => pop.classList.remove("has-toast"), 3200);
     };
 
-    // Desktop: the frame is a real 390x844 phone screen, scaled down to fit the card's height.
+    // Desktop: the frame is a 390x740 phone screen, scaled down to fit the card's height.
     const device = pop.querySelector<HTMLElement>(".es-device")!;
     const fit = () => {
       if (phone()) { device.style.removeProperty("--s"); return; }
@@ -330,9 +330,9 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
   .es-body { flex: 1; min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); }
 
   /* device: the example at a phone's real width, in a frame */
-  /* the phone is a real 390x844 screen in its frame, scaled (--s, set by the script) to the card's height */
+  /* the phone is a 390x740 screen in its frame (a touch wider than a real iPhone, so the reasons get a shorter measure), scaled (--s, set by the script) to the card's height */
   .es-device { --s: .7; position: relative; min-height: 0; width: calc((390px + 1.25rem) * var(--s) + 5rem); padding: 1.5rem 2.5rem; background: var(--color-accent-subtle); }
-  .es-phone { position: absolute; left: 50%; top: 50%; width: calc(390px + 1.25rem); height: calc(844px + 1.25rem); padding: .625rem; border-radius: 3.25rem; background: var(--color-surface-inverse); box-shadow: 0 30px 60px -24px var(--color-shadow-ink), inset 0 0 0 1.5px var(--color-edge-on-dark); translate: -50% -50%; scale: var(--s); }
+  .es-phone { position: absolute; left: 50%; top: 50%; width: calc(390px + 1.25rem); height: calc(740px + 1.25rem); padding: .625rem; border-radius: 3.25rem; background: var(--color-surface-inverse); box-shadow: 0 30px 60px -24px var(--color-shadow-ink), inset 0 0 0 1.5px var(--color-edge-on-dark); translate: -50% -50%; scale: var(--s); }
   /* clip-path, not just border-radius: Safari lets the framed page's corners show through a rounded iframe */
   .es-frame { display: block; width: 100%; height: 100%; border: 0; border-radius: 2.625rem; clip-path: inset(0 round 2.625rem); background: var(--color-surface-inverse); }
   /* a thin ring in the bezel colour over the screen's edge: scaled, the frame's anti-aliased edge left a light hairline */
