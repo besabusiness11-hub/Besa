@@ -468,6 +468,8 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
           title: "Il pulsante che usi davvero",
           text: "WhatsApp, chiamata o richiesta di preventivo: scegli tu dove arrivano i contatti.",
           chips: ["WhatsApp", "Chiamata", "Preventivo"],
+          // Il pulsante del disegno, uno per chip: passandoci sopra cambia testo e colore.
+          buttons: ["Scrivici su WhatsApp", "Chiamaci ora", "Chiedi un preventivo"],
         },
         {
           id: "edits",
