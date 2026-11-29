@@ -1,7 +1,9 @@
 ---
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import logo from "../assets/logo-blue.png";
 import logoWhite from "../assets/logo-white.png";
+// the glint's mask: a small webp at the largest density the logo is drawn at, never the 1200px source PNG (433 KB)
+const mask = await getImage({ src: logo, width: 141, format: "webp", quality: 80 });
 ---
 <!-- Logo centred, nothing else: the page's CTAs live in the sections and in the SectionNav pill.
      data-tone / --hdr-bg follow the section under the bar (script below); data-top = still over the top of the page. -->
@@ -10,7 +12,7 @@ import logoWhite from "../assets/logo-white.png";
     <span aria-hidden="true"></span>
     <a class="brand" href="/" aria-label="BESA, torna all'inizio">
       {/* the glint is clipped to the letters: the logo's own shape is the mask */}
-      <span class="mark" style={`--mark: url(${logo.src})`}>
+      <span class="mark" style={`--mark: url(${mask.src})`}>
         <Image class="logo-ink" src={logo} alt="BESA" width={47} height={24} densities={[2, 3]} loading="eager" />
         <Image class="logo-white" src={logoWhite} alt="" width={47} height={24} densities={[2, 3]} loading="eager" />
       </span>

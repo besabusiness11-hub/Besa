@@ -20,5 +20,6 @@ export const COMPANY = {
 
 /** Footer legal line: brand, then company name, VAT number and address when they exist, then the email. */
 export function legalLine(company: { name: string; vat: string; address: string } = COMPANY, email = "info@besaweb.com"): string {
-  return ["besaweb", company.name, company.vat && `P.IVA ${company.vat}`, company.address, email].filter(Boolean).join(" · ");
+  // the brand is BESA; the company name, when set, replaces it. Dashes, not middle dots, as on an Italian invoice.
+  return [company.name || "BESA", company.vat && `P.IVA ${company.vat}`, company.address, email].filter(Boolean).join(" – ");
 }

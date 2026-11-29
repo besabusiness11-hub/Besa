@@ -75,12 +75,12 @@ const id = `gp-${Math.random().toString(36).slice(2, 8)}`;
 </script>
 
 <style>
-  .grid-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; stroke: oklch(1 0 0 / .12); fill: oklch(1 0 0 / .12);
+  .grid-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; stroke: color-mix(in oklch, var(--color-surface-page) 12%, transparent); fill: color-mix(in oklch, var(--color-surface-page) 12%, transparent);
     /* fade the grid out towards the edges so it sits behind the content, not on top of it */
     mask-image: radial-gradient(ellipse 75% 70% at 60% 45%, #000 30%, transparent 85%); }
-  .grid-bg :global(.cells rect) { stroke: none; fill: oklch(1 0 0 / 1); opacity: 0; animation: cell ease-in-out infinite both; transform: translate(1px, 1px); }
+  .grid-bg :global(.cells rect) { stroke: none; fill: var(--color-surface-page); opacity: 0; animation: cell ease-in-out infinite both; transform: translate(1px, 1px); }
   .grid-bg.paused :global(.cells rect) { animation-play-state: paused; }
-  .grid-bg :global(.trail rect) { stroke: none; fill: oklch(1 0 0 / 1); opacity: 0; transform: translate(1px, 1px); transition: opacity 100ms ease-out; }
+  .grid-bg :global(.trail rect) { stroke: none; fill: var(--color-surface-page); opacity: 0; transform: translate(1px, 1px); transition: opacity 100ms ease-out; }
   .grid-bg :global(.trail rect.on) { opacity: .16; }
   .grid-bg :global(.trail rect.cool) { opacity: 0; transition-duration: 1000ms; }
   @keyframes cell { 0%, 100% { opacity: 0; } 45%, 55% { opacity: .1; } }

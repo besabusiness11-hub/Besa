@@ -84,9 +84,9 @@ describe("contatti e offerta", () => {
   });
 
   it("la riga legale mostra solo i dati che esistono", () => {
-    expect(legalLine({ name: "", vat: "", address: "" })).toBe("besaweb · info@besaweb.com");
+    expect(legalLine({ name: "", vat: "", address: "" })).toBe("BESA – info@besaweb.com");
     expect(legalLine({ name: "BESA srl", vat: "01234567890", address: "Via Roma 1, Treviso" })).toBe(
-      "besaweb · BESA srl · P.IVA 01234567890 · Via Roma 1, Treviso · info@besaweb.com",
+      "BESA srl – P.IVA 01234567890 – Via Roma 1, Treviso – info@besaweb.com",
     );
   });
 

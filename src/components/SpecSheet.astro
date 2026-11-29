@@ -54,8 +54,8 @@ const s = copy.spec;
   .sp-btn:focus-visible { outline: 3px solid var(--color-focus-ring-on-accent); outline-offset: 3px; }
 
   /* under the rounded corners the card is the header's colour, so the corner edge blends colour on colour (a white card behind a coloured header left a light fringe) */
-  .sp-pop { width: min(100% - 2rem, 36rem); max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; border-radius: var(--radius-xl); background: linear-gradient(var(--color-surface-inverse) 2rem, var(--color-surface-page) 2rem) local; color: var(--color-text-primary); box-shadow: 0 50px 100px -40px oklch(0.15 0.1 266 / .7); font-size: 1rem; line-height: 1.5; text-align: left; overflow: auto; overscroll-behavior: contain; }
-  .sp-pop::backdrop { background: oklch(0.2 0.08 266 / .55); }
+  .sp-pop { width: min(100% - 2rem, 36rem); max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; border-radius: var(--radius-xl); background: linear-gradient(var(--color-surface-inverse) 2rem, var(--color-surface-page) 2rem) local; color: var(--color-text-primary); box-shadow: 0 50px 100px -40px color-mix(in oklch, var(--color-shadow-base) 70%, transparent); font-size: 1rem; line-height: 1.5; text-align: left; overflow: auto; overscroll-behavior: contain; }
+  .sp-pop::backdrop { background: color-mix(in oklch, var(--color-shadow-base) 55%, transparent); }
   @media (hover: hover) and (pointer: fine) { .sp-pop::backdrop { backdrop-filter: blur(3px); } }
   .sp-pop :focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
   .sp-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1.25rem 1.5rem; background: var(--color-surface-inverse); color: var(--color-text-on-inverse); }

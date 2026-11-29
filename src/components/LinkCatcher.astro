@@ -123,8 +123,8 @@ const mc = copy.mail.catcher;
   :global(.js) .lc-fallback { display: none; }
   .lc-top { display: flex; align-items: center; gap: .5rem; }
   .lc-label { font-size: .9375rem; font-weight: 700; margin: 0; }
-  .lc-field { display: flex; align-items: center; gap: .25rem; min-height: 3.25rem; padding: .3rem .3rem .3rem .8rem; border-radius: .875rem; background: var(--color-surface-page); color: var(--color-text-primary); box-shadow: 0 0 0 2px transparent, 0 14px 34px -16px oklch(0.2 0.1 266 / .55); transition: box-shadow 200ms var(--ease-out); }
-  .lc-field:focus-within { box-shadow: 0 0 0 3px var(--color-focus-ring), 0 14px 34px -16px oklch(0.2 0.1 266 / .55); }
+  .lc-field { display: flex; align-items: center; gap: .25rem; min-height: 3.25rem; padding: .3rem .3rem .3rem .8rem; border-radius: .875rem; background: var(--color-surface-page); color: var(--color-text-primary); box-shadow: 0 0 0 2px transparent, 0 14px 34px -16px color-mix(in oklch, var(--color-shadow-base) 55%, transparent); transition: box-shadow 200ms var(--ease-out); }
+  .lc-field:focus-within { box-shadow: 0 0 0 3px var(--color-focus-ring), 0 14px 34px -16px color-mix(in oklch, var(--color-shadow-base) 55%, transparent); }
   .blue .lc-field:focus-within { box-shadow: 0 0 0 3px var(--color-focus-ring-on-accent), 0 0 0 7px color-mix(in oklab, var(--color-text-on-accent) 30%, transparent); }
   .lc-ic { flex: none; color: var(--color-accent-text); }
   input { flex: 1; min-width: 0; width: 100%; height: max(2.75rem, 44px); border: 0; background: transparent; font: inherit; font-size: 1.0625rem; color: inherit; padding-inline: .25rem; }
@@ -153,7 +153,7 @@ const mc = copy.mail.catcher;
   @media (hover: hover) { .lc-retry:hover { color: var(--color-text-primary); } .blue .lc-retry:hover { color: var(--color-text-on-accent-muted); } }
   @media (prefers-reduced-motion: no-preference) { .lc-sent:not([hidden]) { animation: lc-in 400ms var(--ease-expo); } @keyframes lc-in { from { opacity: 0; translate: 0 .35rem; } } }
   .blue .lc-hint { color: var(--color-text-on-accent-muted); }
-  .light .lc-field { box-shadow: 0 0 0 1px var(--color-border-subtle), 0 14px 34px -20px oklch(0.2 0.1 266 / .35); }
+  .light .lc-field { box-shadow: 0 0 0 1px var(--color-border-subtle), 0 14px 34px -20px color-mix(in oklch, var(--color-shadow-base) 35%, transparent); }
   .light .lc-field:focus-within { box-shadow: 0 0 0 3px var(--color-focus-ring); }
   @media (max-width: 22rem) { .lc-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 </style>

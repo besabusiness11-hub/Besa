@@ -124,12 +124,12 @@ const t = copy.team;
   }
   /* soft light under the pointer */
   /* no overflow: hidden on the card (the greeting bubble rises above it); the light keeps the radius itself */
-  .card::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(20rem circle at var(--mx, 50%) var(--my, 0%), oklch(1 0 0 / .75), transparent 60%); opacity: 0; transition: opacity 300ms var(--ease-out); }
+  .card::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(20rem circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklch, var(--color-surface-page) 75%, transparent), transparent 60%); opacity: 0; transition: opacity 300ms var(--ease-out); }
 
   .head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; align-items: center; }
   /* the besamoji tile: a squircle; inner radius stays concentric with the card */
   .av-wrap { position: relative; }
-  .av { width: clamp(5.75rem, 4.5rem + 4vw, 8.5rem); aspect-ratio: 1; border-radius: 1.75rem; overflow: hidden; box-shadow: 0 14px 30px -16px oklch(0.448 0.193 268 / .8); }
+  .av { width: clamp(5.75rem, 4.5rem + 4vw, 8.5rem); aspect-ratio: 1; border-radius: 1.75rem; overflow: hidden; box-shadow: 0 14px 30px -16px color-mix(in oklch, var(--color-accent-solid) 80%, transparent); }
   .av :global(svg) { display: block; width: 100%; height: 100%; }
   .id { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
   .name { font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem); line-height: 1; letter-spacing: -.035em; font-weight: 800; font-style: italic; }
@@ -167,7 +167,7 @@ const t = copy.team;
     position: absolute; left: 50%; bottom: calc(100% + .6rem); z-index: 2;
     padding: .45rem .8rem; border-radius: 9999px; white-space: nowrap;
     background: var(--color-surface-inverse); color: var(--color-text-on-inverse); font-weight: 800; font-size: .875rem; line-height: 1.2; letter-spacing: -.01em;
-    box-shadow: 0 12px 24px -12px oklch(0.2 0.08 266 / .7);
+    box-shadow: 0 12px 24px -12px color-mix(in oklch, var(--color-shadow-base) 70%, transparent);
     transform-origin: 50% 100%; opacity: 0; scale: .5; translate: -50% .6rem; rotate: -6deg; pointer-events: none;
     transition: opacity 160ms var(--ease-out), scale 160ms var(--ease-out), translate 160ms var(--ease-out), rotate 160ms var(--ease-out);
   }

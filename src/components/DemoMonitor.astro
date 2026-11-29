@@ -43,10 +43,10 @@ const goal0 = copy.form.goal.options[0].button;
   .mon-cap { display: inline-flex; align-items: center; gap: .5rem; font-size: .875rem; font-weight: 700; margin-bottom: .9rem; }
   .live { width: .55rem; height: .55rem; border-radius: 9999px; background: var(--color-status-success); box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-status-success) 35%, transparent); }
   .mon { display: grid; justify-items: center; width: min(100%, 30rem); }
-  .bezel { width: 100%; padding: .55rem; border-radius: 1rem; background: var(--color-surface-inverse); box-shadow: 0 40px 70px -36px oklch(0.1 0.08 266 / .9), inset 0 0 0 1.5px oklch(1 0 0 / .12); }
+  .bezel { width: 100%; padding: .55rem; border-radius: 1rem; background: var(--color-surface-inverse); box-shadow: 0 40px 70px -36px color-mix(in oklch, var(--color-shadow-deep) 90%, transparent), inset 0 0 0 1.5px color-mix(in oklch, var(--color-surface-page) 12%, transparent); }
   .scr { border-radius: .55rem; overflow: hidden; background: var(--color-surface-page); color: var(--color-text-primary); aspect-ratio: 16 / 10; display: flex; flex-direction: column; }
   .neck { width: 4.5rem; height: 2rem; background: linear-gradient(var(--color-surface-inverse), color-mix(in oklab, var(--color-surface-inverse) 80%, var(--color-text-on-inverse))); clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%); }
-  .foot { width: 10rem; height: .5rem; border-radius: .5rem .5rem .25rem .25rem; background: var(--color-surface-inverse); box-shadow: 0 10px 20px -8px oklch(0.1 0.08 266 / .7); }
+  .foot { width: 10rem; height: .5rem; border-radius: .5rem .5rem .25rem .25rem; background: var(--color-surface-inverse); box-shadow: 0 10px 20px -8px color-mix(in oklch, var(--color-shadow-deep) 70%, transparent); }
 
   .chrome { display: flex; align-items: center; gap: .6rem; padding: .45rem .6rem; background: var(--color-surface-sunken); border-bottom: 1px solid var(--color-border-subtle); }
   .dots { display: flex; gap: .25rem; }
@@ -64,7 +64,7 @@ const goal0 = copy.form.goal.options[0].button;
   .pg-perks i { flex: none; width: .9rem; height: .9rem; border-radius: .3rem; background: var(--color-accent-subtle); box-shadow: inset 0 0 0 3px var(--color-accent-subtle), inset 0 0 0 6px var(--color-accent-solid); }
 
   /* the ironic disclaimer, pinned to the screen like a note */
-  .sticker { position: relative; z-index: 2; justify-self: end; margin: -2.4rem -1rem 0 0; max-width: 15rem; padding: .6rem .8rem; border-radius: .7rem; background: var(--color-surface-page); color: var(--color-text-primary); font-size: .75rem; font-weight: 600; line-height: 1.35; rotate: 2.5deg; box-shadow: 0 16px 30px -14px oklch(0.1 0.08 266 / .7); }
+  .sticker { position: relative; z-index: 2; justify-self: end; margin: -2.4rem -1rem 0 0; max-width: 15rem; padding: .6rem .8rem; border-radius: .7rem; background: var(--color-surface-page); color: var(--color-text-primary); font-size: .75rem; font-weight: 600; line-height: 1.35; rotate: 2.5deg; box-shadow: 0 16px 30px -14px color-mix(in oklch, var(--color-shadow-deep) 70%, transparent); }
   .sticker::before { content: "✎ "; color: var(--color-accent-text); font-weight: 800; }
   .pg-copy { display: grid; gap: .45rem; justify-items: start; min-width: 0; }
   .pg-brand { display: flex; align-items: center; gap: .35rem; font-size: .625rem; color: var(--color-text-secondary); max-width: 100%; }

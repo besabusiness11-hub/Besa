@@ -102,7 +102,7 @@ const href = plainMailto(SITE.email, copy.mail.subject);
   .next li { counter-increment: nx; display: grid; grid-template-columns: 1.75rem 1fr; gap: .75rem; align-items: start; color: var(--color-text-on-accent-muted); line-height: 1.45; }
   .next li::before { content: counter(nx); display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 9999px; font-size: .8125rem; font-weight: 800; color: var(--color-accent-text); background: var(--color-text-on-accent); }
 
-  .card { background: var(--color-surface-page); color: var(--color-text-primary); border-radius: var(--radius-xl); padding: clamp(1.25rem, .9rem + 1.6vw, 2rem); box-shadow: 0 40px 80px -40px oklch(0.15 0.1 266 / .8); }
+  .card { background: var(--color-surface-page); color: var(--color-text-primary); border-radius: var(--radius-xl); padding: clamp(1.25rem, .9rem + 1.6vw, 2rem); box-shadow: 0 40px 80px -40px color-mix(in oklch, var(--color-shadow-base) 80%, transparent); }
   .card :global(:focus-visible) { outline-color: var(--color-focus-ring); }
   .env { display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: 1rem; border-radius: 9999px; background: var(--color-accent-subtle); color: var(--color-accent-text); }
   .card-t { font-size: 1.5rem; font-weight: 800; line-height: 1.15; letter-spacing: -.025em; }
@@ -120,7 +120,7 @@ const href = plainMailto(SITE.email, copy.mail.subject);
   :global(.js) .copy.is-done { background: var(--color-status-success); border-color: var(--color-status-success); color: var(--color-text-on-accent); }
 
   .acts { display: grid; gap: .75rem; margin-top: 1.25rem; }
-  .write { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.5rem; padding: .75rem 1.5rem; border-radius: var(--radius-base); background: var(--color-accent-solid); color: var(--color-text-on-accent); font-weight: 700; font-size: 1.0625rem; text-decoration: none; box-shadow: 0 14px 30px -14px oklch(0.448 0.193 268 / .9); transition: background-color 150ms var(--ease-out), scale 150ms var(--ease-out); }
+  .write { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.5rem; padding: .75rem 1.5rem; border-radius: var(--radius-base); background: var(--color-accent-solid); color: var(--color-text-on-accent); font-weight: 700; font-size: 1.0625rem; text-decoration: none; box-shadow: 0 14px 30px -14px color-mix(in oklch, var(--color-accent-solid) 90%, transparent); transition: background-color 150ms var(--ease-out), scale 150ms var(--ease-out); }
   .write svg { transition: translate 250ms var(--ease-out); }
   .write:active { scale: .98; }
   @media (hover: hover) { .write:hover { background: var(--color-accent-solid-hover); } .write:hover svg { translate: 3px 0; } }

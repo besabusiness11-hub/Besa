@@ -224,7 +224,7 @@ const labels = JSON.stringify({
 
 
   /* ---- right: the form card ---- */
-  .card { background: var(--color-surface-page); color: var(--color-text-primary); border-radius: var(--radius-xl); padding: clamp(1.25rem, .9rem + 1.6vw, 2rem); box-shadow: 0 40px 80px -40px oklch(0.15 0.1 266 / .8); }
+  .card { background: var(--color-surface-page); color: var(--color-text-primary); border-radius: var(--radius-xl); padding: clamp(1.25rem, .9rem + 1.6vw, 2rem); box-shadow: 0 40px 80px -40px color-mix(in oklch, var(--color-shadow-base) 80%, transparent); }
   /* the section is drenched blue: inside the white card, focus rings go back to the dark ring */
   .card :global(:focus-visible) { outline-color: var(--color-focus-ring); }
 
@@ -358,7 +358,7 @@ const labels = JSON.stringify({
   #e-form { margin: 0 0 1rem; padding: .6rem .8rem; border-radius: var(--radius-sm); background: color-mix(in oklab, var(--color-status-error) 10%, var(--color-surface-page)); }
   #e-form:empty { display: none; }
 
-  .submit { display: flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; min-height: 3.5rem; margin-top: .75rem; padding: .75rem 1.5rem; border: 0; border-radius: var(--radius-base); background: var(--color-accent-solid); color: var(--color-text-on-accent); font: inherit; font-weight: 700; font-size: 1.0625rem; cursor: pointer; box-shadow: 0 14px 30px -14px oklch(0.448 0.193 268 / .9); transition: background-color 150ms var(--ease-out), scale 150ms var(--ease-out), translate 150ms var(--ease-out); }
+  .submit { display: flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; min-height: 3.5rem; margin-top: .75rem; padding: .75rem 1.5rem; border: 0; border-radius: var(--radius-base); background: var(--color-accent-solid); color: var(--color-text-on-accent); font: inherit; font-weight: 700; font-size: 1.0625rem; cursor: pointer; box-shadow: 0 14px 30px -14px color-mix(in oklch, var(--color-accent-solid) 90%, transparent); transition: background-color 150ms var(--ease-out), scale 150ms var(--ease-out), translate 150ms var(--ease-out); }
   .submit svg { transition: translate 250ms var(--ease-out); }
   .submit:active { scale: .98; }
   .submit:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 3px; }

@@ -61,7 +61,7 @@ const icons: Record<string, string> = {
       </div>
     </div>
 
-    <p class="copy rv" style="--d:4">&copy; {year} besaweb. {f.rights}</p>
+    <p class="copy rv" style="--d:4">&copy; {year} BESA. {f.rights}</p>
   </footer>
 </div>
 
@@ -75,16 +75,16 @@ const icons: Record<string, string> = {
     display: grid; gap: 2.5rem; padding: 3rem max(1.5rem, calc((100% - 72rem) / 2)) calc(1.5rem + env(safe-area-inset-bottom));
     border-radius: 2rem 2rem 0 0; border-top: 1px solid var(--line);
     background:
-      radial-gradient(35% 8rem at 50% 0%, oklch(1 0 0 / .08), transparent),
+      radial-gradient(35% 8rem at 50% 0%, color-mix(in oklch, var(--color-surface-page) 8%, transparent), transparent),
       var(--color-surface-inverse);
     color: var(--color-text-on-inverse);
   }
   @media (min-width: 48rem) { .foot { border-radius: 3rem 3rem 0 0; padding-top: 4rem; } }
   /* light that follows the pointer, as on the main pricing card */
-  .foot::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: radial-gradient(28rem circle at var(--mx, 50%) var(--my, 0%), oklch(1 0 0 / .14), transparent 60%); opacity: 0; transition: opacity 300ms var(--ease-out); }
+  .foot::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: radial-gradient(28rem circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklch, var(--color-surface-page) 14%, transparent), transparent 60%); opacity: 0; transition: opacity 300ms var(--ease-out); }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) { .foot:hover::before { opacity: 1; } }
   /* the light along the top edge */
-  .beam { position: absolute; top: 0; left: 50%; width: 33%; height: 1px; translate: -50% -50%; border-radius: 9999px; background: oklch(1 0 0 / .45); filter: blur(4px); pointer-events: none; }
+  .beam { position: absolute; top: 0; left: 50%; width: 33%; height: 1px; translate: -50% -50%; border-radius: 9999px; background: color-mix(in oklch, var(--color-surface-page) 45%, transparent); filter: blur(4px); pointer-events: none; }
 
   .grid-f { display: grid; gap: 2.5rem; }
   @media (min-width: 64rem) { .grid-f { grid-template-columns: 1fr 2fr; gap: 3rem; } }
@@ -98,7 +98,7 @@ const icons: Record<string, string> = {
   /* phones: Pagina | Legale side by side, Contatti (the long email) across the full width below */
   @media (max-width: 39.99rem) { .col:nth-child(2) { grid-column: 1 / -1; order: 3; } }
   @media (min-width: 40rem) { .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .col-h { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+  .col-h { font-size: .875rem; font-weight: 700; color: var(--soft); }
   .col ul { list-style: none; margin: .75rem 0 0; padding: 0; display: grid; }
   .col a {
     display: inline-flex; align-items: center; gap: .4rem; min-height: 2.5rem; max-width: 100%;

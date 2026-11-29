@@ -87,20 +87,21 @@ const tabs = [
 
 <style>
   .ch-btn { --ch-bg: var(--ch-bg-in, var(--color-accent-subtle)); --ch-fg: var(--color-accent-text); display: inline-grid; place-items: center; flex: none; width: 1.625rem; height: 1.625rem; padding: 0; border: 0; border-radius: 9999px; background: var(--ch-bg); color: var(--ch-fg); cursor: pointer; position: relative; transition: scale 150ms var(--ease-out), box-shadow 200ms var(--ease-out); }
-  .ch-btn::before { content: ""; position: absolute; inset: -.625rem; }
+  /* the tap area is at least 44px in real pixels, also on phones where the root font is 12px (rem would shrink it) */
+  .ch-btn::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100% + 1.25rem, 44px); height: max(100% + 1.25rem, 44px); translate: -50% -50%; }
   .ch-txt { display: inline-flex; gap: .35rem; width: auto; height: auto; min-height: 2rem; padding: .3rem .8rem .3rem .6rem; font: inherit; font-size: .875rem; font-weight: 700; white-space: nowrap; }
-  .ch-txt::before { inset: -.375rem; }
+  .ch-txt::before { width: calc(100% + .75rem); }
   .ch-btn:active { scale: .92; }
   @media (hover: hover) { .ch-btn:hover { box-shadow: 0 0 0 4px color-mix(in oklab, var(--ch-bg) 45%, transparent); } }
   .ch-btn:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
 
   /* under the rounded corners the card is the header's colour, so the corner edge blends colour on colour (a white card behind a coloured header left a light fringe) */
-  .ch-pop { width: min(100% - 2rem, 30rem); max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; border-radius: var(--radius-xl); background: linear-gradient(var(--color-accent-solid) 2rem, var(--color-surface-page) 2rem) local; color: var(--color-text-primary); box-shadow: 0 50px 100px -40px oklch(0.15 0.1 266 / .7); font-size: 1rem; line-height: 1.5; text-align: left; overflow: auto; overscroll-behavior: contain; }
-  .ch-pop::backdrop { background: oklch(0.2 0.08 266 / .5); }
+  .ch-pop { width: min(100% - 2rem, 30rem); max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; border-radius: var(--radius-xl); background: linear-gradient(var(--color-accent-solid) 2rem, var(--color-surface-page) 2rem) local; color: var(--color-text-primary); box-shadow: 0 50px 100px -40px color-mix(in oklch, var(--color-shadow-base) 70%, transparent); font-size: 1rem; line-height: 1.5; text-align: left; overflow: auto; overscroll-behavior: contain; }
+  .ch-pop::backdrop { background: color-mix(in oklch, var(--color-shadow-base) 50%, transparent); }
   @media (hover: hover) and (pointer: fine) { .ch-pop::backdrop { backdrop-filter: blur(3px); } }
   .ch-pop :focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
   .ch-head { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1.5rem 1.5rem 1.25rem; background: var(--color-accent-solid); color: var(--color-text-on-accent); overflow: hidden; }
-  .ch-head::after { content: ""; position: absolute; right: -3rem; top: -4rem; width: 11rem; height: 11rem; border-radius: 9999px; background: radial-gradient(closest-side, oklch(1 0 0 / .16), transparent); pointer-events: none; }
+  .ch-head::after { content: ""; position: absolute; right: -3rem; top: -4rem; width: 11rem; height: 11rem; border-radius: 9999px; background: radial-gradient(closest-side, color-mix(in oklch, var(--color-surface-page) 16%, transparent), transparent); pointer-events: none; }
   .ch-t { font-weight: 800; font-size: 1.25rem; line-height: 1.2; letter-spacing: -.02em; }
   .ch-sub { margin-top: .35rem; font-size: .9375rem; color: var(--color-text-on-accent-muted); max-width: 32ch; }
   .ch-x { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: max(2.75rem, 44px); height: max(2.75rem, 44px); margin: -.5rem -.5rem 0 0; border: 0; border-radius: 9999px; background: color-mix(in oklab, var(--color-text-on-accent) 16%, transparent); color: var(--color-text-on-accent); cursor: pointer; transition: background-color 150ms var(--ease-out), rotate 300ms var(--ease-expo); }
@@ -111,7 +112,7 @@ const tabs = [
   .ch-tabs { display: flex; gap: .25rem; margin: 0; padding: .25rem; border: 0; border-radius: 9999px; background: var(--color-surface-sunken); min-width: 0; }
   .ch-tab { position: relative; flex: 1; display: grid; place-items: center; min-height: max(2.75rem, 44px); padding: .25rem .5rem; border-radius: 9999px; font-size: .8125rem; font-weight: 700; line-height: 1.15; text-align: center; color: var(--color-text-secondary); cursor: pointer; transition: background-color 250ms var(--ease-out), color 250ms var(--ease-out), box-shadow 250ms var(--ease-out); }
   .ch-tab input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-  .ch-tab:has(input:checked) { background: var(--color-surface-page); color: var(--color-accent-text); box-shadow: 0 4px 12px -6px oklch(0.2 0.1 266 / .4); }
+  .ch-tab:has(input:checked) { background: var(--color-surface-page); color: var(--color-accent-text); box-shadow: 0 4px 12px -6px color-mix(in oklch, var(--color-shadow-base) 40%, transparent); }
   .ch-tab:has(input:focus-visible) { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
 
   .ch-panel { display: none; margin-top: 1.25rem; }

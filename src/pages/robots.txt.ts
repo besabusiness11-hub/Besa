@@ -8,8 +8,9 @@ export const GET: APIRoute = () => {
     ? "User-agent: *\nDisallow: /\n"
     : [
         // Everyone, AI assistants included: we want to be found, quoted and recommended (search, answers, training).
+        // No Content-Signal line: it is not a robots.txt standard (Lighthouse flags it as an error) and, absent,
+        // it restricts nothing.
         "User-agent: *",
-        "Content-Signal: search=yes, ai-input=yes, ai-train=yes",
         "Allow: /",
         "Disallow: /api/",
         "Disallow: /admin",

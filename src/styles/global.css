@@ -61,6 +61,12 @@
   --color-ring-on-accent: oklch(1 0 0 / 0.25);
   --color-scrim: oklch(0.2 0.08 266 / 0.6);
   --color-photo-outline: rgb(0 0 0 / 0.08);
+  /* opaque bases for the shadows, glows and overlays the components mix with color-mix(): ink-blue, never black */
+  --color-shadow-base: oklch(0.18 0.08 266);
+  --color-shadow-deep: oklch(0.1 0.06 266);
+  /* WhatsApp green, only where a mockup shows the WhatsApp button */
+  --color-whatsapp: oklch(0.62 0.17 150);
+  --color-whatsapp-light: oklch(0.8 0.15 150);
 }
 
 @layer base {
