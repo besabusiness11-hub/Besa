@@ -13,8 +13,6 @@ import serramenti from "../assets/esempi/esempio-serramenti.jpg";
 
 const e = copy.esempi;
 const thumbs: Record<string, ImageMetadata> = { "esempio-palestra": palestra, "esempio-estetica": estetica, "esempio-serramenti": serramenti };
-const n = e.items.length;
-const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
 ---
 <section
   id="esempi"
@@ -32,9 +30,9 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
     </div>
 
     <ul class="es-bar reveal-stagger" role="list">
-      {e.items.map((x) => (
+      {e.items.map((x, i) => (
         <li>
-          <button type="button" class="es-item" popovertarget={`es-${x.slug}`}>
+          <button type="button" class="es-item" popovertarget="es-card" data-es-open={i}>
             <span class="es-thumb">
               <Image src={thumbs[x.slug]!} alt="" widths={[120, 160, 240]} sizes="(min-width: 64rem) 7.5rem, (max-width: 47.99rem) 5.5rem, 6.25rem" quality={55} loading="lazy" decoding="async" />
             </span>
@@ -57,47 +55,53 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
     </p>
   </div>
 
-  {e.items.map((x, i) => (
-    <div id={`es-${x.slug}`} popover class="es-pop" role="dialog" aria-labelledby={`es-${x.slug}-t`} data-es-pop data-tab="page">
-      <header class="es-top">
-        <div class="es-id">
-          <p id={`es-${x.slug}-t`} class="es-t">{x.name} <span class="es-where">{x.sector}, {x.city}</span></p>
-          <p class="es-fake">
-            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M8 7.2v4M8 4.9v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
-            {e.fake}
-          </p>
+  {/* One card for the three examples: switching changes what it shows, the card itself never closes. */}
+  <div id="es-card" popover class="es-pop" role="dialog" aria-labelledby={`es-${e.items[0]!.slug}-t`} data-es-pop data-tab="page" style="--i:0">
+    <header class="es-top">
+      <div class="es-ids">
+        {e.items.map((x, i) => (
+          <div class="es-id" data-k={i} hidden={i > 0}>
+            <p id={`es-${x.slug}-t`} class="es-t">{x.name} <span class="es-where">{x.sector}, {x.city}</span></p>
+            <p class="es-fake">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M8 7.2v4M8 4.9v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+              {e.fake}
+            </p>
+          </div>
+        ))}
+      </div>
+      <div class="es-ctl">
+        {/* the hero's Oggi / Con BESA switch: one track, one white pill that slides to the example shown */}
+        <div class="es-seg" role="group" aria-label={e.switcher}>
+          <span class="es-pill" aria-hidden="true"></span>
+          {e.items.map((y, j) => (
+            <button type="button" class="es-sg" data-es-k={j} aria-pressed={j === 0 ? "true" : "false"}>{y.sector}</button>
+          ))}
         </div>
-        <div class="es-ctl">
-          {/* larger screens: the three examples by sector, like the hero's Oggi / Con BESA switch */}
-          <div class="es-seg" role="group" aria-label={e.switcher}>
-            {e.items.map((y, j) => (
-              <button type="button" class="es-sg" data-es-go={`es-${y.slug}`} data-es-k={y.slug} aria-current={j === i ? "true" : undefined}>{y.sector}</button>
-            ))}
-          </div>
-          {/* phones: previous and next in one capsule */}
-          <div class="es-step">
-            <button type="button" class="es-ar" data-es-go={popId(i - 1)} data-es-k="prev" aria-label={e.prev}>
-              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m10 3.5-4.5 4.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </button>
-            <span class="es-div" aria-hidden="true"></span>
-            <button type="button" class="es-ar" data-es-go={popId(i + 1)} data-es-k="next" aria-label={e.next}>
-              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </button>
-          </div>
-          <button type="button" class="es-x" popovertarget={`es-${x.slug}`} popovertargetaction="hide" aria-label={e.close}>
-            <span class="es-x-t" aria-hidden="true">{e.closeShort}</span>
-            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        {/* phones: previous and next in one capsule */}
+        <div class="es-step">
+          <button type="button" class="es-ar" data-es-step="-1" aria-label={e.prev}>
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m10 3.5-4.5 4.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <span class="es-div" aria-hidden="true"></span>
+          <button type="button" class="es-ar" data-es-step="1" aria-label={e.next}>
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </button>
         </div>
-      </header>
-
-      {/* phones only: one pane at a time */}
-      <div class="es-tabs" role="tablist">
-        <button type="button" role="tab" class="es-tab" data-es-tab="page" aria-selected="true">{e.tabs.page}</button>
-        <button type="button" role="tab" class="es-tab" data-es-tab="why" aria-selected="false">{e.tabs.why}</button>
+        <button type="button" class="es-x" popovertarget="es-card" popovertargetaction="hide" aria-label={e.close}>
+          <span class="es-x-t" aria-hidden="true">{e.closeShort}</span>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
       </div>
+    </header>
 
-      <div class="es-body">
+    {/* phones only: one pane at a time */}
+    <div class="es-tabs" role="tablist">
+      <button type="button" role="tab" class="es-tab" data-es-tab="page" aria-selected="true">{e.tabs.page}</button>
+      <button type="button" role="tab" class="es-tab" data-es-tab="why" aria-selected="false">{e.tabs.why}</button>
+    </div>
+
+    {e.items.map((x, i) => (
+      <div class="es-body" data-k={i} hidden={i > 0}>
         <div class="es-device" data-pane="page">
           <div class="es-phone">
             <iframe
@@ -140,20 +144,20 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
           <p class="es-honest">{e.honest}</p>
         </div>
       </div>
+    ))}
 
-      {/* the ask stays in view whatever pane or scroll position: the card is there to sell the visitor's own page */}
-      <footer class="es-cta on-blue">
-        <div class="es-cta-txt">
-          <p class="es-cta-t">{e.ctaTitle}</p>
-          <p class="es-cta-x">{e.ctaText}</p>
-        </div>
-        <a class="btn es-cta-b" href="#contatto" data-es-close>
-          {e.cta}
-          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        </a>
-      </footer>
-    </div>
-  ))}
+    {/* the ask stays in view whatever pane or scroll position: the card is there to sell the visitor's own page */}
+    <footer class="es-cta on-blue">
+      <div class="es-cta-txt">
+        <p class="es-cta-t">{e.ctaTitle}</p>
+        <p class="es-cta-x">{e.ctaText}</p>
+      </div>
+      <a class="btn es-cta-b" href="#contatto" data-es-close>
+        {e.cta}
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </a>
+    </footer>
+  </div>
 </section>
 
 <script>
@@ -165,129 +169,148 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
   // same phone query as global.css (portrait phones and short landscape screens)
   const phone = () => matchMedia("(max-width: 47.99rem), (orientation: landscape) and (max-height: 31.25rem) and (max-width: 63.99rem)").matches;
 
-  document.querySelectorAll<HTMLElement>("[data-es-pop]").forEach((pop) => {
-    const frame = pop.querySelector<HTMLIFrameElement>(".es-frame")!;
-    const toast = pop.querySelector<HTMLElement>(".es-toast")!;
-    let toastTimer = 0;
-    const say = (msg: string) => {
-      toast.textContent = msg;
-      pop.classList.add("has-toast");
-      clearTimeout(toastTimer);
-      toastTimer = window.setTimeout(() => pop.classList.remove("has-toast"), 3200);
-    };
-
-    // Desktop: the frame is a 390x740 phone screen, scaled down to fit the card's height.
-    const device = pop.querySelector<HTMLElement>(".es-device")!;
-    const fit = () => {
-      if (phone()) { device.style.removeProperty("--s"); return; }
-      const cs = getComputedStyle(device);
-      const room = device.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-      const full = pop.querySelector<HTMLElement>(".es-phone")!.offsetHeight;
-      if (room > 0 && full > 0) device.style.setProperty("--s", String(Math.min(1, room / full)));
-    };
-    // next frame: setting --s changes the device's width, which would re-notify the observer in the same frame
-    new ResizeObserver(() => requestAnimationFrame(fit)).observe(device);
+  const card = document.getElementById("es-card");
+  if (card) {
+    const ids = [...card.querySelectorAll<HTMLElement>(".es-id")];
+    const bodies = [...card.querySelectorAll<HTMLElement>(".es-body")];
+    const segs = [...card.querySelectorAll<HTMLElement>(".es-sg")];
+    const n = bodies.length;
+    let cur = 0;
+    const frameOf = (i: number) => bodies[i]!.querySelector<HTMLIFrameElement>(".es-frame")!;
+    const slugOf = (i: number) => frameOf(i).dataset.src!.slice(1);
+    const load = (i: number) => { const f = frameOf(i); if (!f.src) f.src = f.dataset.src!; };
 
     const setTab = (tab: string) => {
-      pop.dataset.tab = tab;
-      pop.querySelectorAll<HTMLElement>("[data-es-tab]").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.esTab === tab)));
+      card.dataset.tab = tab;
+      card.querySelectorAll<HTMLElement>("[data-es-tab]").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.esTab === tab)));
     };
-    pop.querySelectorAll<HTMLElement>("[data-es-tab]").forEach((t) => t.addEventListener("click", () => setTab(t.dataset.esTab!)));
+    card.querySelectorAll<HTMLElement>("[data-es-tab]").forEach((t) => t.addEventListener("click", () => setTab(t.dataset.esTab!)));
 
-    // The example is a real page with made-up contacts: nothing leaves it. Links and submits become a toast.
-    const guard = (doc: Document) => {
-      doc.addEventListener("click", (ev) => {
-        const a = (ev.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
-        if (!a) return;
-        const href = a.getAttribute("href") ?? "";
-        if (href.startsWith("#") || (a.origin === location.origin && !a.target)) return;
-        ev.preventDefault();
-        ev.stopImmediatePropagation();
-        say(/wa\.me|whatsapp/i.test(href) ? b.msgWhatsapp! : href.startsWith("tel:") ? b.msgCall! : b.msgLink!);
-      }, true);
-      // Esc inside the frame never reaches this document's popover light dismiss.
-      doc.addEventListener("keydown", (ev) => { if (ev.key === "Escape") pop.hidePopover(); });
-      doc.addEventListener("submit", (ev) => {
-        ev.preventDefault();
-        ev.stopImmediatePropagation();
-        say(b.msgForm!);
-      }, true);
-      const accent = getComputedStyle(document.documentElement).getPropertyValue("--color-accent-solid").trim();
-      const st = doc.createElement("style");
-      st.textContent = `html{scrollbar-width:none}html::-webkit-scrollbar{display:none}[data-es-flash]{outline:3px solid ${accent};outline-offset:-3px;transition:outline-color 600ms ease-out}[data-es-flash="off"]{outline-color:transparent}`;
-      doc.head.append(st);
-    };
-    // The engine runtime keeps the visitor's landing/referrer in sessionStorage ("besa.attr") to send it with a
-    // form. The frame shares this origin and its forms never send: drop the key so besaweb.com keeps nothing.
-    const forget = () => { try { sessionStorage.removeItem("besa.attr"); } catch { /* storage blocked */ } };
-    frame.addEventListener("load", () => {
-      // once one example is in, warm up the other two (idle time) so switching never shows "Carico la pagina…"
-      if (frame.src) {
-        const warm = () => document.querySelectorAll<HTMLIFrameElement>("[data-es-pop] .es-frame").forEach((f) => { if (!f.src) f.src = f.dataset.src!; });
-        "requestIdleCallback" in window ? requestIdleCallback(warm, { timeout: 2500 }) : setTimeout(warm, 1200);
+    // Show example i. The pill slides (CSS, --i); the new name and page fade in, nothing else moves.
+    const show = (to: number, fade: boolean) => {
+      const i = (to + n) % n;
+      if (i === cur && fade) return;
+      cur = i;
+      card.style.setProperty("--i", String(i));
+      ids.forEach((el, j) => (el.hidden = j !== i));
+      bodies.forEach((el, j) => (el.hidden = j !== i));
+      segs.forEach((el, j) => el.setAttribute("aria-pressed", String(j === i)));
+      card.setAttribute("aria-labelledby", ids[i]!.querySelector(".es-t")!.id);
+      bodies[i]!.querySelector(".es-side")!.scrollTop = 0;
+      load(i);
+      // the reasons' staggered entrance belongs to opening the card, not to switching inside it
+      if (fade) card.dataset.switched = "";
+      if (fade && !reduce()) {
+        const opts = { duration: 240, easing: "cubic-bezier(.25, 1, .5, 1)" };
+        ids[i]!.animate([{ opacity: 0 }, { opacity: 1 }], opts);
+        bodies[i]!.animate([{ opacity: 0 }, { opacity: 1 }], opts);
       }
-      pop.classList.add("is-loaded");
-      forget();
-      try { if (frame.contentDocument) guard(frame.contentDocument); } catch { /* not same origin: sandbox still blocks contacts */ }
-    });
+      if (fade) track("esempio_open", { slug: slugOf(i) });
+    };
 
-    pop.addEventListener("toggle", (ev) => {
+    // From the bar: pick the example before the popover opens (click runs before the popovertarget action).
+    document.querySelectorAll<HTMLElement>("[data-es-open]").forEach((btn) => btn.addEventListener("click", () => show(Number(btn.dataset.esOpen), false)));
+    segs.forEach((btn) => btn.addEventListener("click", () => show(Number(btn.dataset.esK), true)));
+    card.querySelectorAll<HTMLElement>("[data-es-step]").forEach((btn) => btn.addEventListener("click", () => show(cur + Number(btn.dataset.esStep), true)));
+
+    card.addEventListener("toggle", (ev) => {
       if ((ev as ToggleEvent).newState !== "open") {
-        delete pop.dataset.swap;
+        delete card.dataset.switched;
         forget();
         // focus back on this example in the bar when it was left inside the card (or in the frame)
         const a = document.activeElement;
-        if (!a || a === document.body || pop.contains(a)) document.querySelector<HTMLElement>(`.es-item[popovertarget="${pop.id}"]`)?.focus();
+        if (!a || a === document.body || card.contains(a)) document.querySelector<HTMLElement>(`[data-es-open="${cur}"]`)?.focus();
         return;
       }
       setTab("page");
-      if (!frame.src) frame.src = frame.dataset.src!;
-      track("esempio_open", { slug: frame.dataset.src!.slice(1) });
-    });
-
-    // "Guardalo nella pagina": scroll the framed page to the section and outline it for a moment.
-    pop.querySelectorAll<HTMLElement>("[data-jump]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        pop.querySelectorAll("[data-jump]").forEach((o) => o.removeAttribute("aria-current"));
-        btn.setAttribute("aria-current", "true");
-        if (phone()) setTab("page");
-        const doc = frame.contentDocument;
-        const el = doc?.getElementById(btn.dataset.jump!);
-        if (!doc || !el) return;
-        // scroll the frame's own window: scrollIntoView would also scroll this page behind the card
-        const win = frame.contentWindow!;
-        const top = el.getBoundingClientRect().top + win.scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
-        win.scrollTo({ top: Math.max(0, top), behavior: reduce() ? "auto" : "smooth" });
-        el.setAttribute("data-es-flash", "on");
-        window.setTimeout(() => el.setAttribute("data-es-flash", "off"), 1600);
-        window.setTimeout(() => el.removeAttribute("data-es-flash"), 2300);
-      });
-    });
-
-    // Previous / next: a popover opened from inside another one would nest and keep both open.
-    pop.querySelectorAll<HTMLElement>("[data-es-go]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const next = document.getElementById(btn.dataset.esGo!);
-        if (!next || next === pop) return;
-        // One card changing its content, not one closing and another opening: the next card skips its
-        // entrance (data-swap) and, where View Transitions exist, the two states crossfade while the
-        // switcher's white pill slides to the new example. Elsewhere the content alone fades in.
-        const vt = "startViewTransition" in document && !reduce();
-        const swap = () => {
-          next.dataset.swap = vt ? "vt" : "fade";
-          pop.hidePopover();
-          next.showPopover();
-          // keep the keyboard on the same control in the next card (same arrow, or the example just chosen)
-          next.querySelector<HTMLElement>(`[data-es-k="${btn.dataset.esK}"]`)?.focus();
-        };
-        if (vt) (document as Document & { startViewTransition: (cb: () => void) => unknown }).startViewTransition(swap);
-        else swap();
-      });
+      load(cur);
+      track("esempio_open", { slug: slugOf(cur) });
     });
 
     // The CTA jumps to the contact section: close the card first so it does not sit on top of it.
-    pop.querySelectorAll<HTMLElement>("[data-es-close]").forEach((a) => a.addEventListener("click", () => pop.hidePopover()));
-  });
+    card.querySelectorAll<HTMLElement>("[data-es-close]").forEach((a) => a.addEventListener("click", () => card.hidePopover()));
+
+    // The engine runtime keeps the visitor's landing/referrer in sessionStorage ("besa.attr") to send it with a
+    // form. The frame shares this origin and its forms never send: drop the key so besaweb.com keeps nothing.
+    function forget() { try { sessionStorage.removeItem("besa.attr"); } catch { /* storage blocked */ } }
+
+    bodies.forEach((body) => {
+      const frame = body.querySelector<HTMLIFrameElement>(".es-frame")!;
+      const toast = body.querySelector<HTMLElement>(".es-toast")!;
+      let toastTimer = 0;
+      const say = (msg: string) => {
+        toast.textContent = msg;
+        body.classList.add("has-toast");
+        clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => body.classList.remove("has-toast"), 3200);
+      };
+
+      // Desktop: the frame is a 390x740 phone screen, scaled down to fit the card's height.
+      const device = body.querySelector<HTMLElement>(".es-device")!;
+      const fit = () => {
+        if (phone()) { device.style.removeProperty("--s"); return; }
+        const cs = getComputedStyle(device);
+        const room = device.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        const full = body.querySelector<HTMLElement>(".es-phone")!.offsetHeight;
+        if (room > 0 && full > 0) device.style.setProperty("--s", String(Math.min(1, room / full)));
+      };
+      // next frame: setting --s changes the device's width, which would re-notify the observer in the same frame
+      new ResizeObserver(() => requestAnimationFrame(fit)).observe(device);
+
+      // The example is a real page with made-up contacts: nothing leaves it. Links and submits become a toast.
+      const guard = (doc: Document) => {
+        doc.addEventListener("click", (ev) => {
+          const a = (ev.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+          if (!a) return;
+          const href = a.getAttribute("href") ?? "";
+          if (href.startsWith("#") || (a.origin === location.origin && !a.target)) return;
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+          say(/wa\.me|whatsapp/i.test(href) ? b.msgWhatsapp! : href.startsWith("tel:") ? b.msgCall! : b.msgLink!);
+        }, true);
+        // Esc inside the frame never reaches this document's popover light dismiss.
+        doc.addEventListener("keydown", (ev) => { if (ev.key === "Escape") card.hidePopover(); });
+        doc.addEventListener("submit", (ev) => {
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+          say(b.msgForm!);
+        }, true);
+        const accent = getComputedStyle(document.documentElement).getPropertyValue("--color-accent-solid").trim();
+        const st = doc.createElement("style");
+        st.textContent = `html{scrollbar-width:none}html::-webkit-scrollbar{display:none}[data-es-flash]{outline:3px solid ${accent};outline-offset:-3px;transition:outline-color 600ms ease-out}[data-es-flash="off"]{outline-color:transparent}`;
+        doc.head.append(st);
+      };
+      frame.addEventListener("load", () => {
+        // once one example is in, warm up the other two (idle time) so switching never shows "Carico la pagina…"
+        if (frame.src) {
+          const warm = () => bodies.forEach((_, j) => load(j));
+          "requestIdleCallback" in window ? requestIdleCallback(warm, { timeout: 2500 }) : setTimeout(warm, 1200);
+        }
+        body.classList.add("is-loaded");
+        forget();
+        try { if (frame.contentDocument) guard(frame.contentDocument); } catch { /* not same origin: sandbox still blocks contacts */ }
+      });
+
+      // "Guardalo nella pagina": scroll the framed page to the section and outline it for a moment.
+      body.querySelectorAll<HTMLElement>("[data-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          body.querySelectorAll("[data-jump]").forEach((o) => o.removeAttribute("aria-current"));
+          btn.setAttribute("aria-current", "true");
+          if (phone()) setTab("page");
+          const doc = frame.contentDocument;
+          const el = doc?.getElementById(btn.dataset.jump!);
+          if (!doc || !el) return;
+          // scroll the frame's own window: scrollIntoView would also scroll this page behind the card
+          const win = frame.contentWindow!;
+          const top = el.getBoundingClientRect().top + win.scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+          win.scrollTo({ top: Math.max(0, top), behavior: reduce() ? "auto" : "smooth" });
+          el.setAttribute("data-es-flash", "on");
+          window.setTimeout(() => el.setAttribute("data-es-flash", "off"), 1600);
+          window.setTimeout(() => el.removeAttribute("data-es-flash"), 2300);
+        });
+      });
+    });
+  }
 </script>
 
 <style>
@@ -334,18 +357,20 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
   .es-pop :focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
 
   .es-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1rem 1rem 1.5rem; background: var(--color-surface-inverse); color: var(--color-text-on-inverse); }
-  .es-id { min-width: 0; display: grid; gap: .25rem; }
+  .es-ids { min-width: 0; display: grid; }
+  .es-id { grid-area: 1 / 1; min-width: 0; display: grid; gap: .25rem; }
   .es-t { font-weight: 800; font-size: 1.25rem; line-height: 1.15; letter-spacing: -.02em; }
   /* the honesty label lives on the frame chrome, so it never scrolls away */
   .es-where { margin-left: .375rem; font-size: .9375rem; font-weight: 500; letter-spacing: 0; color: color-mix(in oklab, var(--color-text-on-inverse) 70%, transparent); }
   .es-fake { display: inline-flex; align-items: flex-start; gap: .375rem; font-size: .8125rem; line-height: 1.35; font-weight: 600; color: color-mix(in oklab, var(--color-text-on-inverse) 82%, transparent); }
   .es-fake svg { flex: none; margin-top: .1rem; }
   .es-ctl { flex: none; display: flex; align-items: center; gap: .75rem; }
-  /* the switcher: a dark track, the open example as the white pill */
-  .es-seg { display: flex; padding: .25rem; border-radius: 9999px; background: color-mix(in oklab, var(--color-text-on-inverse) 10%, transparent); box-shadow: inset 0 0 0 1px var(--color-edge-on-dark); }
-  .es-sg { min-height: 2.5rem; padding-inline: 1rem; border: 0; border-radius: 9999px; background: transparent; color: color-mix(in oklab, var(--color-text-on-inverse) 72%, transparent); font: inherit; font-size: .875rem; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), scale 150ms var(--ease-out); }
-  .es-sg[aria-current="true"] { background: var(--color-surface-page); color: var(--color-text-primary); font-weight: 700; cursor: default; box-shadow: 0 4px 12px -4px var(--color-shadow-ink-sm); }
-  .es-sg:not([aria-current]):active { scale: .96; }
+  /* the switcher, built like the hero's Oggi / Con BESA: equal slots on one track, a white pill that slides
+     (--i, set by the script) and labels that only change colour. Weight never changes, so nothing reflows. */
+  .es-seg { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: .25rem; border-radius: 9999px; background: color-mix(in oklab, var(--color-text-on-inverse) 10%, transparent); }
+  .es-pill { position: absolute; top: .25rem; bottom: .25rem; left: .25rem; width: calc((100% - .5rem) / 3); border-radius: 9999px; background: var(--color-surface-page); box-shadow: 0 4px 14px -4px var(--color-shadow-ink-sm); translate: calc(var(--i, 0) * 100%) 0; transition: translate 450ms var(--ease-expo); }
+  .es-sg { position: relative; z-index: 1; min-height: 2.5rem; padding-inline: 1.125rem; border: 0; border-radius: 9999px; background: transparent; color: color-mix(in oklab, var(--color-text-on-inverse) 72%, transparent); font: inherit; font-size: .875rem; font-weight: 700; white-space: nowrap; cursor: pointer; transition: color 300ms var(--ease-out); }
+  .es-sg[aria-pressed="true"] { color: var(--color-text-primary); cursor: default; }
   /* phones: previous and next share one capsule, split by a hairline */
   .es-step { display: none; align-items: center; border-radius: 9999px; background: color-mix(in oklab, var(--color-text-on-inverse) 10%, transparent); box-shadow: inset 0 0 0 1px var(--color-edge-on-dark); }
   .es-ar { display: grid; place-items: center; width: max(2.75rem, 44px); height: max(2.75rem, 44px); border: 0; border-radius: 9999px; background: transparent; color: var(--color-text-on-inverse); cursor: pointer; transition: background-color 150ms var(--ease-out), scale 150ms var(--ease-out); }
@@ -356,7 +381,7 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
   .es-x svg { transition: rotate 300ms var(--ease-expo); }
   .es-x:active { scale: .96; }
   @media (hover: hover) {
-    .es-sg:not([aria-current]):hover { background: color-mix(in oklab, var(--color-text-on-inverse) 14%, transparent); color: var(--color-text-on-inverse); }
+    .es-sg[aria-pressed="false"]:hover { color: var(--color-text-on-inverse); }
     .es-ar:hover { background: color-mix(in oklab, var(--color-text-on-inverse) 14%, transparent); }
     .es-x:hover { background: color-mix(in oklab, var(--color-text-on-inverse) 12%, transparent); }
     .es-x:hover svg { rotate: 90deg; }
@@ -365,6 +390,7 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
 
   .es-tabs { display: none; }
   .es-body { flex: 1; min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); }
+  :is(.es-body, .es-id)[hidden] { display: none; }
 
   /* device: the example at a phone's real width, in a frame */
   /* the phone is a 390x740 screen in its frame (a touch wider than a real iPhone, so the reasons get a shorter measure), scaled (--s, set by the script) to the card's height */
@@ -376,9 +402,9 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
   .es-phone::after { content: ""; position: absolute; inset: calc(.625rem - 1px); border: 3px solid var(--color-surface-inverse); border-radius: calc(2.625rem + 1px); pointer-events: none; }
   .es-frame:focus-visible { outline-offset: 4px; }
   .es-loading { position: absolute; inset: .625rem; display: grid; place-items: center; border-radius: 2.625rem; background: var(--color-surface-page); color: var(--color-text-secondary); font-size: .9375rem; font-weight: 600; pointer-events: none; transition: opacity 300ms var(--ease-out); }
-  .es-pop.is-loaded .es-loading { opacity: 0; visibility: hidden; transition: opacity 300ms var(--ease-out), visibility 0s 300ms; }
+  .es-body.is-loaded .es-loading { opacity: 0; visibility: hidden; transition: opacity 300ms var(--ease-out), visibility 0s 300ms; }
   .es-toast { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 1.5rem; padding: .75rem 1rem; border-radius: var(--radius-base); background: var(--color-surface-inverse); color: var(--color-text-on-inverse); font-size: .875rem; line-height: 1.4; font-weight: 600; box-shadow: 0 12px 30px -10px var(--color-shadow-ink); opacity: 0; translate: 0 .5rem; pointer-events: none; transition: opacity 250ms var(--ease-out), translate 400ms var(--ease-expo); }
-  .es-pop.has-toast .es-toast { opacity: 1; translate: 0 0; }
+  .es-body.has-toast .es-toast { opacity: 1; translate: 0 0; }
 
   /* side: what it is, why it works, the ask */
   .es-side { min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 2rem 2.25rem 2.25rem; display: flex; flex-direction: column; gap: 1.5rem; }
@@ -417,6 +443,15 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
     .es-device { padding: 1.25rem; }
     .es-side { padding: 1.5rem; }
     .es-meta { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* tablets and small laptops: the switcher gets its own row under the name, so the name never gets squeezed */
+  @media (min-width: 48rem) and (max-width: 71.99rem) and (min-height: 31.26rem) {
+    .es-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "id x" "seg seg"; align-items: start; row-gap: 1rem; padding-bottom: 1.125rem; }
+    .es-ids { grid-area: id; align-self: center; }
+    .es-ctl { display: contents; }
+    .es-seg { grid-area: seg; justify-self: start; }
+    .es-x { grid-area: x; }
   }
 
   /* phones (same query as global.css): full screen, one pane at a time */
@@ -462,26 +497,15 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
     .es-device { padding: .5rem; }
   }
 
+  @media (prefers-reduced-motion: reduce) { .es-pill { transition: none; } }
   @media (prefers-reduced-motion: no-preference) {
     .es-pop:popover-open { animation: es-in 450ms var(--ease-expo); }
     .es-pop:popover-open .es-why li { animation: es-li 450ms var(--ease-out) backwards; }
     .es-pop:popover-open .es-why li:nth-child(2) { animation-delay: 60ms; }
     .es-pop:popover-open .es-why li:nth-child(3) { animation-delay: 120ms; }
     .es-pop:popover-open .es-why li:nth-child(4) { animation-delay: 180ms; }
+    .es-pop[data-switched] .es-why li { animation: none; }
     @keyframes es-in { from { opacity: 0; translate: 0 1.5rem; scale: .98; } }
-    /* switching example: no entrance; without View Transitions only the content fades in */
-    .es-pop[data-swap]:popover-open, .es-pop[data-swap]:popover-open .es-why li { animation: none; }
-    .es-pop[data-swap="fade"]:popover-open :is(.es-id, .es-body) { animation: es-swap 320ms var(--ease-out); }
-    @keyframes es-swap { from { opacity: 0; } }
-    /* View Transitions: the card stays, its content crossfades, the active pill slides */
-    .es-pop:popover-open { view-transition-name: es-card; }
-    .es-pop:popover-open .es-sg[aria-current="true"] { view-transition-name: es-pill; }
-    :global(::view-transition-group(es-card)), :global(::view-transition-old(es-card)), :global(::view-transition-new(es-card)) { animation-duration: 320ms; animation-timing-function: var(--ease-out); }
-    :global(::view-transition-group(es-pill)) { animation-duration: 420ms; animation-timing-function: var(--ease-expo); }
-    /* the old label leaves at once, the new one rides the pill: no "Palestra" ghost sliding across */
-    :global(::view-transition-old(es-pill)) { animation-duration: 120ms; }
-    :global(::view-transition-new(es-pill)) { animation: none; }
-    :global(::view-transition-old(root)), :global(::view-transition-new(root)) { animation: none; }
     @keyframes es-li { from { opacity: 0; translate: 0 .5rem; } }
   }
 </style>

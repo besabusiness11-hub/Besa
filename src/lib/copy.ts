@@ -765,7 +765,7 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
         },
         {
           q: "Gestite voi anche le inserzioni?",
-          a: "No, ci occupiamo solo della pagina: ti diciamo come collegarla all’inserzione e, se vuoi, ti diamo qualche consiglio sul testo dell’annuncio. Sulla pagina installiamo sempre il Pixel di Meta, il piccolo codice che dice a Meta quando qualcuno ti scrive dopo aver cliccato: così sai cosa funziona e Meta mostra l’annuncio alle persone più adatte. Insieme mettiamo il banner cookie che serve.",
+          a: "Non ancora: oggi ci occupiamo della pagina e ti diciamo come collegarla all’inserzione. Dopo il primo mese guardiamo insieme i numeri: se il punto debole è l’annuncio, capiamo con te come migliorarlo, partendo da quello che abbiamo visto. Sulla pagina installiamo sempre il Pixel di Meta, il piccolo codice che dice a Meta quando qualcuno ti scrive dopo aver cliccato: così sai cosa funziona e Meta mostra l’annuncio alle persone più adatte. Insieme mettiamo il banner cookie che serve.",
         },
         {
           q: "Chi mi segue dopo la messa online?",

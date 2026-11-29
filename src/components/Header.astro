@@ -125,8 +125,13 @@ import logoWhite from "../assets/logo-white.png";
   }
   :global(.js) .site-header[data-tone="dark"] .mark::after { background-image: linear-gradient(100deg, transparent 38%, color-mix(in oklab, var(--color-accent-solid) 55%, transparent) 50%, transparent 62%); }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    /* hover intent: the pointer has to rest on the logo for 220ms. A pointer just passing through leaves
+       before the delay ends, so the transition never starts and the glint is removed before it plays.
+       Keyboard focus reacts at once. */
     .brand:is(:hover, :focus-visible) .mark { transform: translateX(1px) skewX(-4deg); }
+    .brand:hover .mark { transition-delay: 220ms; }
     .brand:is(:hover, :focus-visible) .mark::after { animation: glint 750ms var(--ease-out) 60ms; }
+    .brand:hover .mark::after { animation-delay: 280ms; }
     @keyframes glint { 0% { opacity: 1; background-position: 160% 0; } 100% { opacity: 1; background-position: -60% 0; } }
   }
 

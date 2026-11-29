@@ -21,7 +21,7 @@ export const GET: APIRoute = () => {
     "",
     `> ${SITE.description}`,
     "",
-    `${SITE.name} (${SITE.url}) crea landing page per piccole attività italiane che fanno inserzioni su Facebook e Instagram (Meta Ads). Ogni pagina riprende l’offerta di un annuncio e porta chi clicca a una sola azione: scrivere su WhatsApp, chiamare o chiedere un preventivo. Non gestiamo le inserzioni e non cambiamo l’annuncio: cambia solo la pagina dove arriva chi clicca.`,
+    `${SITE.name} (${SITE.url}) crea landing page per piccole attività italiane che fanno inserzioni su Facebook e Instagram (Meta Ads). Ogni pagina riprende l’offerta di un annuncio e porta chi clicca a una sola azione: scrivere su WhatsApp, chiamare o chiedere un preventivo. Non cambiamo l’annuncio né il budget: cambia la pagina dove arriva chi clicca. Le inserzioni oggi restano al cliente; dopo il primo mese, se il punto debole è l’annuncio, BESA aiuta a migliorarlo partendo dai numeri.`,
     "",
     "## Come funziona",
     "",
