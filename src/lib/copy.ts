@@ -189,7 +189,7 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
     mail: {
       subject: "Richiesta bozza BESA",
       body: {
-        greeting: "Ciao Leo e Ben,",
+        greeting: "Ciao Leo,",
         intro: "richiesta di una bozza di landing page per questo annuncio.",
         link: "Annuncio o profilo: {link}",
         calc: "Numeri dal calcolatore: {calc}",
@@ -491,8 +491,8 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
         {
           id: "people",
           title: "Parli con chi la costruisce",
-          text: "Leo e Ben, nessun intermediario. Ti risponde chi ci mette le mani.",
-          bubble: "Ciao, siamo Leo e Ben.",
+          text: "Parli con Leo, che la progetta e la costruisce: nessun intermediario, nessun passaggio di mano.",
+          bubble: "Ciao, sono Leo.",
         },
       ],
     },
@@ -656,7 +656,7 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
       ],
       cta: "Scrivici la tua richiesta",
       subject: "Richiesta particolare BESA",
-      body: "Ciao Leo e Ben,\nrichiesta particolare: \n\nAnnunci (link o @profilo): \n\nGrazie!",
+      body: "Ciao Leo,\nrichiesta particolare: \n\nAnnunci (link o @profilo): \n\nGrazie!",
       or: "oppure scrivi a",
     },
 
@@ -684,28 +684,22 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
     },
 
     team: {
-      headline: "Chi siamo.",
-      lead: "Siamo in due, ti seguiamo di persona e parli direttamente con noi.",
+      headline: "Chi c’è dietro BESA.",
+      lead: "Una persona sola, dalla bozza alla pagina online: parli direttamente con chi la pensa, la costruisce e la segue.",
       linkedin: "LinkedIn",
       members: [
         {
-          name: "Ben",
-          role: "Prodotto e sviluppo tecnico",
-          // Fumetto sopra la besamoji, al passaggio sul nome o sull’immagine.
-          greeting: "Ciao da Ben!",
-          bio: "Studia Business Creation insieme a Leo. In BESA trasforma la bozza in una pagina che funziona davvero: la costruisce, la mette online, collega il Pixel di Meta e controlla che resti veloce e sicura nel tempo. Ha sviluppato anche gli strumenti interni con cui seguiamo ogni progetto, dalla tua richiesta alla pagina pubblicata. Se qualcosa non va dietro le quinte, è lui che lo sistema.",
-          photoAlt: "Illustrazione di Ben",
-          linkedin: "https://www.linkedin.com/in/benito-giacometti-valentino-589840388/",
-          linkedinLabel: "Ben su LinkedIn",
-        },
-        {
           name: "Leo",
-          role: "Business, strategia, marketing e contenuti",
+          role: "CEO & co-founder",
+          // Fumetto sopra la besamoji, al passaggio sul nome o sull’immagine.
           greeting: "Ciao da Leo!",
-          bio: "Studia Business Creation & Entrepreneurship a H-FARM e da anni lancia progetti digitali. In BESA si occupa di strategia imprenditoriale e ha ideato il sistema che crea le tue landing page e le mantiene veloci, stabili e misurabili. Gli interessa una cosa sola: che la tua pagina trasformi i click che hai pagato in messaggi veri.",
+          bio: "Studia Business Creation & Entrepreneurship a H-FARM e da anni lancia progetti digitali. In BESA segue tutto in prima persona: ha ideato il sistema che crea le landing page, prepara la bozza partendo dal tuo annuncio, costruisce la pagina, la mette online, collega il Pixel di Meta e controlla che resti veloce e sicura nel tempo. Quando scrivi, ti risponde lui. Gli interessa una cosa sola: che la tua pagina trasformi i click che hai pagato in messaggi veri.",
           photoAlt: "Illustrazione di Leo",
           linkedin: "https://www.linkedin.com/in/leonardo-margiotta-644126289/",
           linkedinLabel: "Leo su LinkedIn",
+          site: "https://leonardomargiotta.com",
+          siteText: "leonardomargiotta.com",
+          siteLabel: "Sito personale di Leo: leonardomargiotta.com",
         },
       ],
     },
@@ -759,10 +753,10 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
         {
           q: "Chi mi segue dopo la messa online?",
           a: FULL
-            ? "Siamo noi due, Leo e Ben. Con l’abbonamento ci scrivi quando serve una modifica ai contenuti. Con la formula una tantum hai 30 giorni di correzioni gratuite, poi le modifiche vanno a preventivo. Con il piano su misura vale quanto scritto nel preventivo (di base gli stessi 30 giorni)."
+            ? "Ti segue Leo in prima persona. Con l’abbonamento ci scrivi quando serve una modifica ai contenuti. Con la formula una tantum hai 30 giorni di correzioni gratuite, poi le modifiche vanno a preventivo. Con il piano su misura vale quanto scritto nel preventivo (di base gli stessi 30 giorni)."
             : V
-              ? "Siamo noi due, Leo e Ben. Dopo la messa online ci scrivi quando serve sistemare qualcosa: ti risponde chi ha costruito la pagina."
-              : "Siamo noi due, Leo e Ben. Dopo la messa online hai 30 giorni di correzioni gratuite; poi le modifiche vanno a preventivo.",
+              ? "Ti segue Leo in prima persona: dopo la messa online gli scrivi quando serve sistemare qualcosa, e ti risponde chi ha costruito la pagina."
+              : "Ti segue Leo in prima persona. Dopo la messa online hai 30 giorni di correzioni gratuite; poi le modifiche vanno a preventivo.",
         },
         {
           q: "Gestite voi anche le inserzioni?",

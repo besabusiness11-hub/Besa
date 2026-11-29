@@ -26,8 +26,14 @@ export function organizationJsonLd() {
     description: SITE.description,
     areaServed: { "@type": "Country", name: "Italia" },
     founder: [
-      { "@type": "Person", name: "Ben" },
-      { "@type": "Person", name: "Leo" },
+      {
+        "@type": "Person",
+        name: "Leonardo Margiotta",
+        alternateName: "Leo",
+        jobTitle: "CEO & co-founder",
+        url: "https://leonardomargiotta.com",
+        sameAs: ["https://www.linkedin.com/in/leonardo-margiotta-644126289/"],
+      },
     ],
   };
 }

@@ -12,27 +12,35 @@ const t = copy.team;
       <p class="lead mt-5 text-[var(--color-text-secondary)]">{t.lead}</p>
     </div>
 
-    {/* Compact cards: the besamoji tile beside name, role and LinkedIn; the bio below. Each besamoji
-        greets once when its card scrolls in, and again on hover or focus; hovering the name or the tile
-        also pops a speech bubble ("Ciao da Leo!"). */}
-    <div class="duo">
+    {/* One card per person (today only Leo): the besamoji tile beside name, role and links; the bio below.
+        The besamoji greets once when the card scrolls in, and again on hover or focus; hovering the name
+        or the tile also pops a speech bubble ("Ciao da Leo!"). */}
+    <div class:list={["duo", t.members.length === 1 && "solo"]}>
       {t.members.map((m, i) => (
         <article class:list={["person", i === 0 ? "l" : "r"]} data-who={m.name.toLowerCase()}>
           <div class="card">
             <div class="head">
               <div class="av-wrap">
                 <div class="av">
-                  <TeamAvatar who={m.name as "Leo" | "Ben"} label={m.photoAlt} />
+                  <TeamAvatar who={m.name as "Leo"} label={m.photoAlt} />
                 </div>
                 <span class="hi" aria-hidden="true">{m.greeting}</span>
               </div>
               <div class="id">
                 <h3 class="name">{m.name}</h3>
                 <p class="role">{m.role}</p>
-                <a class="in" href={m.linkedin} rel="noopener noreferrer" target="_blank" aria-label={m.linkedinLabel}>
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-                  <span>{t.linkedin}</span>
-                </a>
+                <div class="links">
+                  <a class="in" href={m.linkedin} rel="noopener noreferrer" target="_blank" aria-label={m.linkedinLabel}>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                    <span>{t.linkedin}</span>
+                  </a>
+                  {"site" in m && m.site && (
+                    <a class="in" href={m.site} rel="noopener" target="_blank" aria-label={m.siteLabel}>
+                      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M1.75 8h12.5M8 1.75c1.8 1.7 2.7 3.8 2.7 6.25S9.8 12.55 8 14.25C6.2 12.55 5.3 10.45 5.3 8S6.2 3.45 8 1.75z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg>
+                      <span>{m.siteText}</span>
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
             <p class="bio" id={`bio-${i}`}>{m.bio}</p>
@@ -96,6 +104,17 @@ const t = copy.team;
 
   .duo { display: grid; gap: 1rem; margin: 2.5rem auto 0; max-width: 72rem; }
   @media (min-width: 48rem) { .duo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 3rem; align-items: stretch; } }
+  /* one person: one centred card, the bio at a reading measure */
+  .duo.solo { max-width: 46rem; }
+  @media (min-width: 48rem) {
+    .duo.solo { grid-template-columns: minmax(0, 1fr); }
+    /* side by side: the tile on the left, name, links and bio in one column on the right */
+    .solo .card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.75rem; align-items: start; }
+    .solo .head { display: contents; }
+    .solo .av-wrap { grid-row: 1 / 3; }
+    .solo .id { grid-column: 2; }
+    .solo .bio { grid-column: 2; margin-top: 1rem; max-width: 60ch; }
+  }
 
   .person { display: flex; }
   .card {
@@ -115,8 +134,9 @@ const t = copy.team;
   .id { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
   .name { font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem); line-height: 1; letter-spacing: -.035em; font-weight: 800; font-style: italic; }
   .role { margin-top: .4rem; color: var(--color-accent-text); font-weight: 700; font-size: .9375rem; line-height: 1.35; text-wrap: balance; }
+  .links { margin-top: .75rem; display: flex; flex-wrap: wrap; gap: .5rem; }
   .in {
-    margin-top: .75rem; display: inline-flex; align-items: center; gap: .45rem; min-height: max(2.75rem, 44px); padding: .4rem .85rem; border-radius: 9999px;
+    display: inline-flex; align-items: center; gap: .45rem; min-height: max(2.75rem, 44px); padding: .4rem .85rem; border-radius: 9999px;
     background: var(--color-surface-page); color: var(--color-accent-text); font-weight: 700; font-size: .875rem; text-decoration: none;
     box-shadow: 0 0 0 1px var(--color-border-subtle); transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
   }

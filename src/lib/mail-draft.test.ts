@@ -21,7 +21,7 @@ describe("buildMailDraft", () => {
     expect(d.subject).toBe("Richiesta bozza BESA");
     expect(d.body).toBe(
       [
-        "Ciao Leo e Ben,",
+        "Ciao Leo,",
         "richiesta di una bozza di landing page per questo annuncio.",
         "",
         "Annuncio o profilo: https://www.instagram.com/pizzeria.mario/",
@@ -54,7 +54,7 @@ describe("buildMailDraft", () => {
     expect(only.body).toContain("Annuncio o profilo: @pizzeria");
     const none = buildMailDraft({ link: "  ", calc: "", plan: undefined }, T);
     expect(none.body).toBe(
-      "Ciao Leo e Ben,\nrichiesta di una bozza di landing page per questo annuncio.\n\nSe vuoi, aggiungi qui cosa offri, dove lavori, il tuo numero WhatsApp o altro che ci può servire:\n\n\nGrazie!",
+      "Ciao Leo,\nrichiesta di una bozza di landing page per questo annuncio.\n\nSe vuoi, aggiungi qui cosa offri, dove lavori, il tuo numero WhatsApp o altro che ci può servire:\n\n\nGrazie!",
     );
     // the only double empty line is the space left to write in, after the invitation
     expect(none.body.split("\n\n\n")).toHaveLength(2);
