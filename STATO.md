@@ -1,6 +1,6 @@
 # Stato del sito besaweb.com
 
-Aggiornato il 10 novembre 2026. La situazione sempre aggiornata è nel **pannello** (besaweb.com/admin) oppure, dalla cartella del sito, con `pnpm features`.
+Aggiornato il 29 novembre 2026. La situazione sempre aggiornata è nel **pannello** (besaweb.com/admin) oppure, dalla cartella del sito, con `pnpm features`.
 
 ## In breve
 
@@ -16,7 +16,7 @@ Il sito è in **fase di validazione**:
 |---|---|---|
 | Modalità offerta | **validation** (solo i €49 di partenza) | Stiamo validando l'idea con i primi clienti |
 | Modulo dinamico (anteprima, ricevuta, invio dal sito) | **Spento** | Per ora bastano le email, senza nessun servizio da configurare |
-| Pagamento online | **Spento** | Non c'è ancora un link di pagamento né la P.IVA |
+| Pagamento online (pulsante «Paga» nel sito) | **Spento** | Si paga dal link Stripe che mandi tu; la P.IVA va aperta prima dei pagamenti veri |
 | Pulsante WhatsApp | **Spento** | Il numero non è ancora deciso |
 | Promessa "3 consigli sul tuo annuncio" | Sempre accesa | Non è un interruttore |
 
@@ -93,3 +93,35 @@ Sotto la prima schermata ci sono tre pagine di esempio (palestra, centro estetic
 - Nelle pagine i pulsanti WhatsApp, telefono e i moduli non contattano nessuno: un messaggio spiega cosa succederebbe.
 - Per rifarle dopo un aggiornamento del motore: istruzioni in cima a `scripts/esempi-sync.mjs`.
 
+## Dopo il pagamento: la pagina di conferma
+
+Quando un cliente paga i €49 dal link Stripe, Stripe lo rimanda a una pagina di BESA con i coriandoli e i prossimi passi (ti scrive Leo entro 1 giorno lavorativo, online entro 5 giorni lavorativi, i numeri dopo il primo mese).
+
+- **L’indirizzo è segreto**: `https://besaweb.com/<PAID_SLUG>`. Il valore sta solo su Coolify (variabile `PAID_SLUG`), mai nel codice, perché la repo su GitHub è pubblica.
+- **Si vede solo dopo un pagamento vero.** A ogni visita il sito chiede a Stripe se quel pagamento è andato a buon fine; altrimenti mostra "Questa pagina non esiste". Google e gli altri motori non la indicizzano.
+- Se il cliente paga con addebito SEPA o bonifico, vede la stessa pagina con "il pagamento è in arrivo" e senza coriandoli.
+- Su Umami arrivano gli eventi `acconto_pagato` e `acconto_in_attesa`.
+
+**Cosa serve perché funzioni** (già fatto il 29 novembre 2026):
+
+1. Su Coolify, solo come variabili di runtime: `PAID_SLUG` e `STRIPE_SECRET_KEY` (una chiave «restricted» con sola lettura sulle Checkout Sessions).
+2. Nel Payment Link di Stripe, «Dopo il pagamento» → «Reindirizza» a `https://besaweb.com/<PAID_SLUG>?session_id={CHECKOUT_SESSION_ID}` (graffe comprese).
+
+**Attenzione**: una chiave di test o della sandbox legge solo i pagamenti di prova. Per i pagamenti veri su Coolify ci vuole la chiave **live** (`rk_live_…`), poi un riavvio dell’app.
+
+## Farsi trovare (Google, Bing e assistenti AI)
+
+- `robots.txt` lascia entrare tutti, anche ChatGPT, Claude e Perplexity; `besaweb.com/llms.txt` è una scheda di BESA scritta per gli assistenti AI, generata dagli stessi testi del sito.
+- Sitemap inviata a Google Search Console e Bing Webmaster Tools (29 novembre 2026).
+- **Su Cloudflare devono restare così**: «AI Crawler and Agent access policies» (Security → Settings → Bot traffic) tutte su **Allow**, così Cloudflare non aggiunge il suo robots.txt e non blocca i bot AI; **Email Address Obfuscation spento** (Scrape Shield), altrimenti i pulsanti email del sito si rompono.
+
+## I numeri della sezione «Misurato su questo sito»
+
+Misurati il 29 novembre 2026 sul sito online: Lighthouse da mobile 95 / 100 / 100 / 100, pagina da 224 KB. Se cambi molto la pagina, vanno rimisurati (chiedilo a Claude: mediana di 5 prove sul sito online).
+
+## Cosa manca, quando l’agenzia prende piede
+
+- **P.IVA**: obbligatoria prima di incassare i €49 veri. Va nel pannello («Contatti e dati aziendali») e compare da sola nel footer; poi i Termini veri.
+- Numero WhatsApp aziendale (pannello, poi accendi il pulsante), profili social di BESA, una foto vera di Leo.
+- Il primo caso reale: numeri prima e dopo e una frase firmata dal cliente.
+- Pagine per settore (per esempio "landing page per palestre") per Google e gli assistenti AI.
