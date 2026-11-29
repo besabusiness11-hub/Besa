@@ -673,8 +673,8 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
         note: "Lighthouse di Google, da telefono. Numeri nostri, misurati su questa pagina: i risultati dei clienti li mostreremo quando ce ne saranno.",
         spec: "Scheda tecnica",
         items: [
-          { value: "99", label: "Punteggio Lighthouse da mobile" },
-          { value: "198 KB", label: "Peso totale della pagina" },
+          { value: "95", label: "Punteggio Lighthouse da mobile" },
+          { value: "224 KB", label: "Peso totale della pagina" },
           { value: "0 ms", label: "Tempo prima che la pagina risponda al tocco" },
           { value: "0", label: "Elementi che saltano mentre carica" },
         ],
@@ -961,21 +961,21 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
       done: "Chiudi la scheda",
       scoresLabel: "Lighthouse 12, mobile, rete lenta simulata",
       scores: [
-        { value: "99", label: "Prestazioni" },
+        { value: "95", label: "Prestazioni" },
         { value: "100", label: "Accessibilità" },
-        { value: "96", label: "Buone pratiche" },
+        { value: "100", label: "Buone pratiche" },
         { value: "100", label: "SEO" },
       ],
       groups: [
         {
           title: "Velocità da telefono",
           rows: [
-            ["Primo contenuto visibile (FCP)", "1,3 s"],
-            ["Contenuto principale (LCP)", "2,0 s"],
+            ["Primo contenuto visibile (FCP)", "1,7 s"],
+            ["Contenuto principale (LCP)", "2,7 s"],
             ["Blocco del thread (TBT)", "0 ms"],
             ["Spostamenti di layout (CLS)", "0"],
-            ["Risposta del server (TTFB)", "4 ms"],
-            ["Peso totale trasferito", "198 KB"],
+            ["Risposta del server (TTFB)", "80 ms"],
+            ["Peso totale trasferito", "224 KB"],
           ],
         },
         {
@@ -983,9 +983,9 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
           rows: [
             ["Generazione", "Pagine HTML pronte in anticipo (Astro, statico)"],
             ["Stile", "Tailwind CSS 4, incluso nella pagina"],
-            ["JavaScript", "Circa 10 KB, nessun framework lato client"],
+            ["JavaScript", "Circa 13 KB, nessun framework lato client"],
             ["Font", "Inter ospitato da noi (niente Google Fonts): variabile in tondo, corsivo solo nel peso usato"],
-            ["Immagini", "5 file, 26 KB in tutto (3 sono le anteprime degli esempi)"],
+            ["Immagini", "6 file, 34 KB in tutto (3 sono le anteprime degli esempi)"],
             ["Consegna", "Compressione Brotli, cache di un anno sui file con hash"],
           ],
         },
@@ -1018,7 +1018,7 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
           ],
         },
       ],
-      note: "Misurato a novembre 2026 (Lighthouse 12.8, mediana di 3 prove) sulla versione di produzione di questa pagina, in locale. Peso e immagini rimisurati il 29 novembre 2026, dopo l’aggiunta degli esempi. Il 96 di Buone pratiche viene da un errore in console dello script di statistiche, che in locale non risponde.",
+      note: "Misurato il 29 novembre 2026 sul sito online, besaweb.com (Lighthouse 12.8, da mobile con rete lenta simulata, mediana di 5 prove). Peso, tempi e punteggi cambiano un poco da una prova all’altra.",
     },
 
     footer: {
