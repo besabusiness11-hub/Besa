@@ -1,5 +1,4 @@
-import { readFileSync } from "node:fs";
-import { execSync } from "node:child_process";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { paidSlug } from "./paid";
 import { checkPaid } from "./stripe-paid";
@@ -36,7 +35,8 @@ describe("paidSlug", () => {
   });
   it("no slug is committed: the page file is a dynamic route and the repo holds no literal path", () => {
     expect(readFileSync("src/pages/[pagato].astro", "utf8")).toContain("paidSlug()");
-    const tracked = execSync("git ls-files src server.mjs", { encoding: "utf8" }).split("\n").filter(Boolean);
-    expect(tracked.some((f) => /^src\/pages\/[a-z0-9]{20,}\.astro$/.test(f))).toBe(false);
+    // filesystem, not git: the Docker build runs the tests without git
+    const pages = readdirSync("src/pages", { recursive: true }).map(String);
+    expect(pages.some((f) => /(^|\/)[a-z0-9]{20,}\.astro$/.test(f))).toBe(false);
   });
 });
