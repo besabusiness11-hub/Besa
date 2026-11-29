@@ -28,99 +28,118 @@ const [yearBefore, yearAfter] = r.year.split("{year}");
 ---
 <section id="problema" class="section calc-sec" aria-labelledby="problem-title">
   <div class="wrap layout">
-    <div class="side">
-      <div class="reveal">
-        <h2 id="problem-title" class="t2" set:html={em(p.headline)} />
-        <p class="lead mt-5 text-text-secondary">{p.lead}</p>
+    <header class="head reveal">
+      <h2 id="problem-title" class="t2" set:html={em(p.headline)} />
+      <p class="lead head-lead">{p.lead}</p>
+    </header>
+
+    {/* The bench: the visitor's numbers (1) and our hypothesis (2) on the left, the receipt they print (3) on the right.
+        Phones: the same 1, 2, 3 in a column. */}
+    <div class="bench">
+      <div class="side">
+        <p class="pane-t"><span class="pane-n" aria-hidden="true">1</span>{p.panes.numbers}</p>
+        <form class="inputs" id="calc" aria-label="Calcolatore" data-summary={p.calcSummary} data-price={price ?? undefined}>
+          {/* first, so the visitor knows these are placeholders and where to find their own */}
+          <p class="defaults">{p.defaultsNote} <CalcHelp id="calc-help" vals={describe(start, w, price)} tab="numbers" text={p.defaultsWhere} /></p>
+          {inputs.map((i) => (
+            <div class="rng">
+              <div class="lbl"><label for={`c-${i.id}`}>{i.label}</label></div>
+              <output for={`c-${i.id}`} id={`o-${i.id}`} class="val">{fmt(i.id, i.value)}</output>
+              <button type="button" class="stp" data-for={`c-${i.id}`} data-d="-1" aria-label={`${p.less}: ${i.label}`}>−</button>
+              <input type="range" id={`c-${i.id}`} name={i.id} min={i.min} max={i.max} step={i.step} value={i.value} aria-valuetext={fmt(i.id, i.value)} style={`--p:${pct(i)}%`} />
+              <button type="button" class="stp" data-for={`c-${i.id}`} data-d="1" aria-label={`${p.more}: ${i.label}`}>+</button>
+            </div>
+          ))}
+        </form>
       </div>
 
-      <form class="inputs" id="calc" aria-label="Calcolatore" data-summary={p.calcSummary} data-price={price ?? undefined}>
-        {/* first, so the visitor knows these are placeholders and where to find their own */}
-        <p class="defaults">{p.defaultsNote} <CalcHelp id="calc-help" vals={describe(start, w, price)} tab="numbers" text={p.defaultsWhere} /></p>
-        {inputs.map((i) => (
-          <div class="rng">
-            <div class="lbl"><label for={`c-${i.id}`}>{i.label}</label></div>
-            <output for={`c-${i.id}`} id={`o-${i.id}`} class="val">{fmt(i.id, i.value)}</output>
-            <button type="button" class="stp" data-for={`c-${i.id}`} data-d="-1" aria-label={`${p.less}: ${i.label}`}>−</button>
-            <input type="range" id={`c-${i.id}`} name={i.id} min={i.min} max={i.max} step={i.step} value={i.value} aria-valuetext={fmt(i.id, i.value)} style={`--p:${pct(i)}%`} />
-            <button type="button" class="stp" data-for={`c-${i.id}`} data-d="1" aria-label={`${p.more}: ${i.label}`}>+</button>
+      {/* Our hypothesis: outside the form (form="calc" keeps it in it), step 2 before the receipt it changes. */}
+      <div class="hyp-pane">
+        <p class="pane-t"><span class="pane-n" aria-hidden="true">2</span>{p.panes.hypothesis}</p>
+        <div class="rng hyp" id="calc-hyp">
+          <div class="lbl">
+            <label for="c-target">{tg.label}</label>
+            <CalcHelp id="calc-help" vals={describe(start, w, price)} tab="limits" />
           </div>
-        ))}
-      </form>
-    </div>
-
-    <div class="receipt-wrap">
-      <div class="paper"><div class="receipt" id="receipt" data-state={w.above ? "above" : "gap"}>
-        <div class="r-head">
-          <p class="r-title">{r.title}</p>
-          <CalcHelp id="calc-help" vals={describe(start, w, price)} tab="calc" card />
+          <output for="c-target" id="o-target" class="val">{fmt("target", tg.value)}</output>
+          <button type="button" class="stp" data-for="c-target" data-d="-1" aria-label={`${p.less}: ${tg.label}`}>−</button>
+          <input type="range" form="calc" id="c-target" name="target" min={tg.min} max={tg.max} step={tg.step} value={tg.value} aria-valuetext={fmt("target", tg.value)} style={`--p:${pct(tg)}%`} />
+          <button type="button" class="stp" data-for="c-target" data-d="1" aria-label={`${p.more}: ${tg.label}`}>+</button>
+          <p class="hint">{tg.hint}</p>
         </div>
-        <p class="r-same" data-tpl={r.same}>{fill(r.same, v)}</p>
-
-        {/* before and after, same spend: the whole point of the section */}
-        <table class="vs gap-only">
-          <thead>
-            <tr><th scope="col"><span class="sr-only">{r.colLabel}</span></th><th scope="col">{r.colNow}</th><th scope="col" class="with">{r.colWith}</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">{r.rowMsgs}</th><td data-k="today">{v.msgs}</td><td class="with" data-k="pot">{v.pot}</td></tr>
-            <tr><th scope="row">{r.rowCost}</th><td data-k="perNow">{w.perNow === null ? "–" : v.perN}</td><td class="with" data-k="perT">{v.perT}</td></tr>
-            <tr><th scope="row">{r.rowSpend}</th><td data-tpl="{budget}">{v.budget}</td><td class="with" data-tpl="{budget}">{v.budget}</td></tr>
-          </tbody>
-        </table>
-
-        <div class="loss gap-only">
-          <p class="loss-t">{r.total}</p>
-          <p class="loss-v"><span data-k="wasted">{v.wasted}</span><small>{r.perMonth}</small></p>
-          <p class="yr">{yearBefore}<strong data-k="year">{v.year}</strong>{yearAfter}</p>
-        </div>
-
-        <div class="gain gap-only">
-          <p class="gain-t">{r.gain}</p>
-          <p class="gain-v"><strong data-k="missing">+{v.missing}</strong> {r.gainMsgs}</p>
-          <p class="gain-x" id="gain-less" data-tpl={r.gainLess} hidden={w.sameFor === null}>{fill(r.gainLess, v)}</p>
-          {r.payback && <p class="gain-x" data-tpl={r.payback}>{fill(r.payback, v)}</p>}
-        </div>
-
-        <div class="above-only above">
-          <p class="above-t">{r.above.title}</p>
-          <p class="above-x" data-tpl={r.above.text}>{fill(r.above.text, v)}</p>
-        </div>
-
-        <div class="dots-box">
-          <p class="dots-title">{r.dotsPre} <strong data-k="per100">{v.rate}</strong>.<span class="gap-only"> {r.dotsPost} <strong data-k="t100">{nf(Math.round(tg.value))}</strong>.</span></p>
-          <div class="dots" aria-hidden="true">
-            {Array.from({ length: 100 }, (_, n) => <i class:list={{ on: n < now, more: n >= now && n < more }} style={`--d:${n}`}></i>)}
-          </div>
-          <p class="legend" aria-hidden="true">
-            <span class="k on"></span>{r.dotsLegendNow}
-            <span class="k more gap-only"></span><span class="gap-only">{r.dotsLegendMore}</span>
-            <span class="k"></span>{r.dotsLegendGone}
-          </p>
-        </div>
-      </div></div>
-    </div>
-
-    {/* Our hypothesis, outside the form so that on phones it sits under the receipt it changes (form="calc" keeps it in the form). */}
-    <div class="rng hyp" id="calc-hyp">
-      <div class="lbl">
-        <label for="c-target">{tg.label}</label>
-        <CalcHelp id="calc-help" vals={describe(start, w, price)} tab="limits" />
+        {/* next to the numbers it is about: computed on the visitor's device, nothing saved */}
+        <p class="note">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+          <span>{p.note}</span>
+        </p>
       </div>
-      <output for="c-target" id="o-target" class="val">{fmt("target", tg.value)}</output>
-      <button type="button" class="stp" data-for="c-target" data-d="-1" aria-label={`${p.less}: ${tg.label}`}>−</button>
-      <input type="range" form="calc" id="c-target" name="target" min={tg.min} max={tg.max} step={tg.step} value={tg.value} aria-valuetext={fmt("target", tg.value)} style={`--p:${pct(tg)}%`} />
-      <button type="button" class="stp" data-for="c-target" data-d="1" aria-label={`${p.more}: ${tg.label}`}>+</button>
-      <p class="hint">{tg.hint}</p>
+      <div class="receipt-wrap">
+        <p class="pane-t"><span class="pane-n" aria-hidden="true">3</span>{p.panes.result}</p>
+        {/* the printer slot the receipt comes out of */}
+        <div class="slot" aria-hidden="true"></div>
+        <div class="paper"><div class="receipt" id="receipt" data-state={w.above ? "above" : "gap"}>
+          <div class="r-head">
+            <p class="r-title">{r.title}</p>
+            <CalcHelp id="calc-help" vals={describe(start, w, price)} tab="calc" card />
+          </div>
+          <p class="r-same" data-tpl={r.same}>{fill(r.same, v)}</p>
+
+          {/* the answer first: what today's clicks cost without a single message */}
+          <div class="loss gap-only">
+            <p class="loss-t">{r.total}</p>
+            <p class="loss-v"><span data-k="wasted">{v.wasted}</span><small>{r.perMonth}</small></p>
+            <p class="yr">{yearBefore}<strong data-k="year">{v.year}</strong>{yearAfter}</p>
+          </div>
+
+          {/* before and after, same spend: the whole point of the section */}
+          <table class="vs gap-only">
+            <thead>
+              <tr><th scope="col"><span class="sr-only">{r.colLabel}</span></th><th scope="col">{r.colNow}</th><th scope="col" class="with">{r.colWith}</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">{r.rowMsgs}</th><td data-k="today">{v.msgs}</td><td class="with" data-k="pot">{v.pot}</td></tr>
+              <tr><th scope="row">{r.rowCost}</th><td data-k="perNow">{w.perNow === null ? "–" : v.perN}</td><td class="with" data-k="perT">{v.perT}</td></tr>
+              <tr><th scope="row">{r.rowSpend}</th><td data-tpl="{budget}">{v.budget}</td><td class="with" data-tpl="{budget}">{v.budget}</td></tr>
+            </tbody>
+          </table>
+
+          <div class="gain gap-only">
+            <p class="gain-t">{r.gain}</p>
+            <p class="gain-v"><strong data-k="missing">+{v.missing}</strong> {r.gainMsgs}</p>
+            <p class="gain-x" id="gain-less" data-tpl={r.gainLess} hidden={w.sameFor === null}>{fill(r.gainLess, v)}</p>
+            {r.payback && <p class="gain-x" data-tpl={r.payback}>{fill(r.payback, v)}</p>}
+          </div>
+
+          <div class="above-only above">
+            <p class="above-t">{r.above.title}</p>
+            <p class="above-x" data-tpl={r.above.text}>{fill(r.above.text, v)}</p>
+          </div>
+
+          <div class="dots-box">
+            <p class="dots-title">{r.dotsPre} <strong data-k="per100">{v.rate}</strong>.<span class="gap-only"> {r.dotsPost} <strong data-k="t100">{nf(Math.round(tg.value))}</strong>.</span></p>
+            <div class="dots" aria-hidden="true">
+              {Array.from({ length: 100 }, (_, n) => <i class:list={{ on: n < now, more: n >= now && n < more }} style={`--d:${n}`}></i>)}
+            </div>
+            <p class="legend" aria-hidden="true">
+              <span class="k on"></span>{r.dotsLegendNow}
+              <span class="k more gap-only"></span><span class="gap-only">{r.dotsLegendMore}</span>
+              <span class="k"></span>{r.dotsLegendGone}
+            </p>
+          </div>
+        </div></div>
+      </div>
+
     </div>
 
+    {/* how the sum works: a real four-step sequence, so it is numbered */}
     <div class="method">
-      <p class="method-t">{p.method.title}</p>
+      <div class="method-h">
+        <p class="method-t">{p.method.title}</p>
+        <CalcHelp id="calc-help" vals={describe(start, w, price)} tab="calc" text={p.method.all} />
+      </div>
       <ol class="method-l">
         {p.method.steps.map((t) => <li data-tpl={t}>{fill(t, v)}</li>)}
       </ol>
-      <CalcHelp id="calc-help" vals={describe(start, w, price)} tab="calc" text={p.method.all} />
-      <p class="note">{p.note}</p>
     </div>
 
     <div class="why">
@@ -132,9 +151,9 @@ const [yearBefore, yearAfter] = r.year.split("{year}");
       </ul>
     </div>
 
-    <div class="closing reveal">
-      <p><strong class="closing-q">{p.closing.q}</strong> {p.closing.text}</p>
-      <LinkCatcher id="lc-calc" where="calc" tone="light" />
+    <div class="closing on-blue reveal">
+      <p class="closing-p"><strong class="closing-q">{p.closing.q}</strong> {p.closing.text}</p>
+      <LinkCatcher id="lc-calc" where="calc" tone="blue" />
     </div>
     <p id="calc-live" class="sr-only" aria-live="polite"></p>
   </div>
@@ -248,24 +267,39 @@ const [yearBefore, yearAfter] = r.year.split("{year}");
 
 <style>
   .calc-sec { background: var(--color-surface-page); }
-  /* phones: sliders, then the receipt they change, then our hypothesis and how the sum works */
-  .layout { display: grid; gap: 2.5rem; grid-template-areas: "side" "receipt" "hyp" "method" "why" "closing"; }
-  .side { grid-area: side; }
-  .receipt-wrap { grid-area: receipt; }
-  .hyp { grid-area: hyp; }
-  .method { grid-area: method; }
-  .why { grid-area: why; }
-  .closing { grid-area: closing; }
-  @media (min-width: 64rem) {
-    .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); grid-template-areas: "side receipt" "hyp receipt" "method receipt" "why why" "closing closing"; column-gap: 5rem; row-gap: 1.75rem; align-items: start; }
-    .why { margin-top: 2.25rem; }
-  }
-  .t2 { font-size: var(--text-h2); line-height: 1.05; letter-spacing: -0.03em; max-width: 18ch; text-wrap: balance; }
+  .layout { display: grid; gap: 2.5rem; }
+  @media (min-width: 64rem) { .layout { gap: 3.5rem; } }
 
-  /* ---- sliders ---- */
-  .inputs { margin-top: 2.5rem; display: grid; gap: 1.75rem; max-width: 34rem; }
+  /* ---- head ---- */
+  .head { display: grid; gap: 1.25rem; }
+  .t2 { font-size: var(--text-h2); line-height: 1.05; letter-spacing: -0.03em; max-width: 18ch; text-wrap: balance; }
+  .head-lead { color: var(--color-text-secondary); max-width: 46ch; }
+  @media (min-width: 64rem) {
+    .head { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 4rem; align-items: end; }
+  }
+
+  /* ---- the bench: one sunken surface, inputs left, the receipt printing on the right ---- */
+  .bench {
+    display: grid; gap: 2rem; padding: 1.25rem; border-radius: var(--radius-xl); background: var(--color-surface-sunken);
+    grid-template-areas: "side" "hyp" "receipt";
+  }
+  .side { grid-area: side; min-width: 0; }
+  .receipt-wrap { grid-area: receipt; min-width: 0; }
+  .hyp-pane { grid-area: hyp; min-width: 0; }
+  @media (min-width: 64rem) {
+    .bench { grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); grid-template-areas: "side receipt" "hyp receipt"; grid-template-rows: auto 1fr; column-gap: 3.5rem; row-gap: 1.75rem; padding: 2.5rem; align-items: start; }
+  }
+
+  /* pane titles: the three steps of the calculator, in reading order */
+  .pane-t { display: flex; align-items: center; gap: .625rem; margin-bottom: 1rem; font-size: 1.0625rem; font-weight: 800; letter-spacing: -.01em; color: var(--color-text-primary); }
+  .pane-n { display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 9999px; background: var(--color-accent-solid); color: var(--color-text-on-accent); font-size: .875rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+  /* ---- sliders: white cards on the sunken bench ---- */
+  .inputs { display: grid; gap: .75rem; }
+  @media (min-width: 64rem) { .inputs { gap: 1rem; } .rng { padding: 1.25rem 1.25rem .875rem; } }
+  .defaults { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; padding: .25rem .25rem .5rem; font-size: .9375rem; font-weight: 600; color: var(--color-text-primary); }
   /* label + value on top; with JS: [−] slider [+] underneath */
-  .rng { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .5rem .75rem; }
+  .rng { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .25rem .75rem; padding: 1rem 1rem .625rem; border-radius: var(--radius-lg); background: var(--color-surface-page); box-shadow: 0 1px 2px var(--color-photo-outline); }
   .rng .lbl { grid-column: 1 / 3; display: flex; align-items: center; gap: .6rem; }
   .rng label { font-weight: 600; font-size: 1rem; line-height: 1.35; }
   .rng .val { grid-column: 3; justify-self: end; }
@@ -277,38 +311,46 @@ const [yearBefore, yearAfter] = r.year.split("{year}");
   .rng .stp:last-of-type { justify-self: end; }
   @media (hover: hover) { :global(.js) .stp:hover { background: var(--color-accent-subtle); } }
   .val { font-weight: 800; font-size: 1.375rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--color-accent-text); }
-  .defaults { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; padding: .75rem 1rem; border-radius: var(--radius-base); background: var(--color-surface-sunken); font-size: .9375rem; font-weight: 600; color: var(--color-text-primary); }
 
-  /* the one number that is our hypothesis, not theirs: set apart so it never reads as data */
-  .hyp { --ch-bg-in: var(--color-surface-page); max-width: 34rem; padding: 1rem 1rem .75rem; border-radius: var(--radius-lg); background: var(--color-surface-subtle); }
-  .hyp .hint { grid-column: 1 / -1; font-size: .875rem; line-height: 1.4; color: var(--color-text-secondary); }
+  /* the one number that is our hypothesis, not theirs: tinted so it never reads as data */
+  .hyp { --ch-bg-in: var(--color-surface-page); background: var(--color-accent-subtle); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--color-accent-solid) 22%, transparent); }
+  .hyp .hint { grid-column: 1 / -1; padding-bottom: .375rem; font-size: .875rem; line-height: 1.45; color: var(--color-text-secondary); }
 
   input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 2.75rem; margin: 0; background: transparent; cursor: pointer; --track: linear-gradient(to right, var(--color-accent-solid) var(--p), var(--color-border-subtle) var(--p)); }
   input[type="range"]::-webkit-slider-runnable-track { height: .5rem; border-radius: 9999px; background: var(--track); }
   input[type="range"]::-moz-range-track { height: .5rem; border-radius: 9999px; background: var(--track); }
-  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 1.75rem; height: 1.75rem; margin-top: -.625rem; border-radius: 9999px; background: var(--color-surface-page); border: 3px solid var(--color-accent-solid); box-shadow: 0 4px 12px -2px oklch(0.2 0.1 266 / .35); transition: scale 200ms var(--ease-out); }
-  input[type="range"]::-moz-range-thumb { width: 1.75rem; height: 1.75rem; box-sizing: border-box; border-radius: 9999px; background: var(--color-surface-page); border: 3px solid var(--color-accent-solid); box-shadow: 0 4px 12px -2px oklch(0.2 0.1 266 / .35); }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 1.75rem; height: 1.75rem; margin-top: -.625rem; border-radius: 9999px; background: var(--color-surface-page); border: 3px solid var(--color-accent-solid); box-shadow: 0 4px 12px -2px var(--color-shadow-ink-xs); transition: scale 200ms var(--ease-out); }
+  input[type="range"]::-moz-range-thumb { width: 1.75rem; height: 1.75rem; box-sizing: border-box; border-radius: 9999px; background: var(--color-surface-page); border: 3px solid var(--color-accent-solid); box-shadow: 0 4px 12px -2px var(--color-shadow-ink-xs); }
   input[type="range"]:active::-webkit-slider-thumb { scale: 1.15; }
   input[type="range"]:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; border-radius: var(--radius-sm); }
   @media (hover: hover) { input[type="range"]:hover::-webkit-slider-thumb { scale: 1.1; } }
 
-  /* ---- receipt: what the month of ads buys you ---- */
-  .receipt-wrap { display: grid; gap: .75rem; }
-  /* the mask would clip a box-shadow, so the outline and shadow live on the parent */
-  .paper { filter: drop-shadow(0 0 1px oklch(0.2 0.04 266 / .25)) drop-shadow(0 18px 24px oklch(0.2 0.06 266 / .14)); }
+  /* ---- receipt: printed out of a slot, the result on top ---- */
+  .receipt-wrap { display: grid; }
+  .slot { position: relative; z-index: 1; height: .875rem; border-radius: 9999px; background: var(--color-surface-inverse); box-shadow: inset 0 -3px 0 color-mix(in oklab, var(--color-text-on-inverse) 14%, transparent), 0 6px 14px -6px var(--color-shadow-ink); }
+  /* the paper sits just under the slot, a little narrower, as if fed out of it */
+  .paper { margin: -.4375rem .625rem 0; filter: drop-shadow(0 0 1px var(--color-shadow-ink-xs)) drop-shadow(0 18px 24px color-mix(in oklab, var(--color-shadow-ink) 25%, transparent)); }
   .receipt {
     --tooth: .6rem;
-    position: relative; padding: 1.5rem 1.5rem calc(1.5rem + var(--tooth));
+    position: relative; padding: 1.75rem 1.5rem calc(1.5rem + var(--tooth));
     background: var(--color-surface-page); color: var(--color-text-primary);
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     /* serrated bottom edge */
     mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(var(--tooth) * 2) 100%;
   }
   .receipt[data-state="gap"] .above-only, .receipt[data-state="above"] .gap-only { display: none; }
-  .r-head { position: relative; display: flex; align-items: center; justify-content: center; padding-bottom: .9rem; margin-bottom: .4rem; border-bottom: 2px dashed var(--color-border-subtle); }
+  .r-head { position: relative; display: flex; align-items: center; justify-content: center; padding-bottom: .75rem; border-bottom: 2px dashed var(--color-border-subtle); }
   .r-head :global(.ch-btn) { position: absolute; right: 0; }
-  .r-title { text-align: center; font-weight: 800; font-size: 1.0625rem; letter-spacing: .04em; text-transform: uppercase; color: var(--color-text-primary); max-width: none; }
-  .r-same { margin-top: .6rem; text-align: center; font-size: .875rem; line-height: 1.4; color: var(--color-text-secondary); max-width: none; text-wrap: balance; }
+  .r-title { padding-inline: 2.25rem; text-align: center; font-weight: 800; font-size: 1.125rem; letter-spacing: -.01em; color: var(--color-text-primary); max-width: none; }
+  .r-same { margin-top: .75rem; text-align: center; font-size: .875rem; line-height: 1.4; color: var(--color-text-secondary); max-width: none; text-wrap: balance; }
+
+  /* what today costs: the answer, set big, first */
+  .loss { margin-top: 1rem; padding: 1.125rem 1rem 1rem; border-radius: var(--radius-base); text-align: center; background: color-mix(in oklab, var(--color-status-error) 8%, var(--color-surface-page)); }
+  .loss-t { font-size: .9375rem; font-weight: 700; color: var(--color-status-error); max-width: none; }
+  .loss-v { display: flex; align-items: baseline; justify-content: center; gap: .4rem; margin-top: .25rem; color: var(--color-status-error); }
+  .loss-v span { font-size: clamp(2.75rem, 2rem + 2.6vw, 3.75rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .loss-v small { font-size: .9375rem; font-weight: 600; color: var(--color-text-secondary); }
+  .yr { margin: .5rem auto 0; font-size: .9375rem; font-weight: 600; }
+  .yr strong { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--color-status-error); }
 
   /* today against BESA, same spend: the BESA column is the tinted one */
   .vs { width: 100%; margin-top: 1rem; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
@@ -324,25 +366,18 @@ const [yearBefore, yearAfter] = r.year.split("{year}");
   .vs tbody tr > * { border-top: 2px dotted var(--color-border-subtle); }
   .vs tbody tr > .with { border-top-color: color-mix(in oklab, var(--color-accent-solid) 18%, transparent); }
 
-  /* what today costs, in red; what changes with us, in blue */
-  .loss { margin-top: 1.1rem; padding: 1rem; border-radius: var(--radius-base); background: color-mix(in oklab, var(--color-status-error) 8%, var(--color-surface-page)); }
-  .loss-t { font-size: .9375rem; font-weight: 700; color: var(--color-status-error); max-width: none; }
-  .loss-v { display: flex; align-items: baseline; gap: .4rem; margin-top: .2rem; color: var(--color-status-error); }
-  .loss-v span { font-size: clamp(2.25rem, 1.7rem + 2vw, 3rem); font-weight: 800; line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
-  .loss-v small { font-size: .875rem; font-weight: 600; color: var(--color-text-secondary); }
-  .yr { margin-top: .4rem; font-size: .9375rem; font-weight: 600; }
-  .yr strong { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--color-status-error); }
-  .gain { margin-top: .75rem; padding: 1rem; border-radius: var(--radius-base); background: var(--color-accent-subtle); }
-  .gain-t { font-size: .9375rem; font-weight: 700; max-width: none; }
+  /* what changes with us, in blue */
+  .gain { margin-top: 1rem; padding: 1rem; border-radius: var(--radius-base); background: var(--color-accent-solid); color: var(--color-text-on-accent); }
+  .gain-t { font-size: .9375rem; font-weight: 700; max-width: none; color: var(--color-text-on-accent-muted); }
   .gain-v { margin-top: .2rem; font-size: 1rem; font-weight: 600; line-height: 1.3; }
-  .gain-v strong { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem); font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--color-accent-text); }
-  .gain-x { margin-top: .45rem; font-size: .9375rem; line-height: 1.45; color: var(--color-text-secondary); }
+  .gain-v strong { font-size: clamp(1.875rem, 1.5rem + 1.4vw, 2.5rem); font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .gain-x { margin-top: .5rem; padding-top: .5rem; border-top: 1px solid color-mix(in oklab, var(--color-text-on-accent) 22%, transparent); font-size: .9375rem; line-height: 1.45; color: var(--color-text-on-accent-muted); }
   .gain-x[hidden] { display: none; }
   .above { margin-top: .9rem; padding: 1rem; border-radius: var(--radius-base); background: var(--color-surface-subtle); }
   .above-t { font-weight: 800; font-size: 1.0625rem; }
   .above-x { margin-top: .35rem; font-size: .9375rem; line-height: 1.45; color: var(--color-text-secondary); }
 
-  .dots-box { margin-top: 1.25rem; padding: 1.1rem; border-radius: var(--radius-base); background: var(--color-surface-sunken); }
+  .dots-box { margin-top: 1.25rem; padding-top: 1.125rem; border-top: 2px dashed var(--color-border-subtle); }
   .dots-title { font-size: .9375rem; line-height: 1.4; }
   .dots-title strong { font-variant-numeric: tabular-nums; }
   .dots { margin-top: .9rem; display: grid; grid-template-columns: repeat(20, 1fr); gap: .3rem; }
@@ -354,31 +389,46 @@ const [yearBefore, yearAfter] = r.year.split("{year}");
   .k.on { background: var(--color-accent-solid); }
   .k.more { background: var(--color-surface-page); box-shadow: inset 0 0 0 2px var(--color-accent-solid); }
   .k:not(:first-child) { margin-left: .75rem; }
-  /* how the sum works, in words, with the hypothesis that follows the slider */
-  .method { max-width: 34rem; }
-  .method-t { font-weight: 800; font-size: 1.0625rem; }
-  .method-l { margin: .75rem 0 1rem; padding-left: 1.25rem; list-style: decimal; display: grid; gap: .45rem; font-size: .9375rem; line-height: 1.5; color: var(--color-text-secondary); }
-  .method-l li::marker { font-weight: 800; color: var(--color-accent-text); }
-  .note { margin-top: 1rem; font-size: .875rem; line-height: 1.5; color: var(--color-text-secondary); }
 
-  /* ---- why it happens: three plain facts, hairlines instead of cards ---- */
+  /* ---- how the sum works: four numbered steps in a row ---- */
+  .method { display: grid; gap: 1.25rem; }
+  .method-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
+  .method-t { font-weight: 800; font-size: var(--text-h3); line-height: 1.2; letter-spacing: -.015em; }
+  .method-l { counter-reset: st; margin: 0; padding: 0; list-style: none; display: grid; gap: .75rem; }
+  .method-l li { counter-increment: st; position: relative; padding: 1rem 1rem 1rem 3.25rem; border-radius: var(--radius-lg); background: var(--color-surface-sunken); font-size: .9375rem; line-height: 1.5; color: var(--color-text-secondary); }
+  .method-l li::before { content: counter(st); position: absolute; left: 1rem; top: 1rem; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 9999px; background: var(--color-surface-page); color: var(--color-accent-text); font-size: .8125rem; font-weight: 800; }
+  @media (min-width: 48rem) { .method-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) {
+    .method-l { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .method-l li { padding: 3.25rem 1.25rem 1.25rem; }
+    .method-l li::before { left: 1.25rem; top: 1.25rem; }
+  }
+  .note { display: flex; align-items: flex-start; gap: .625rem; margin-top: 1.25rem; padding: 0 .25rem; font-size: .875rem; line-height: 1.5; color: var(--color-text-secondary); }
+  .note svg { flex: none; margin-top: .125rem; color: var(--color-accent-text); }
+
+  /* ---- why it happens: title left, explanation right, hairlines between ---- */
   .why { padding-top: 2.5rem; border-top: 1px solid var(--color-border-subtle); }
-  .why-h { font-size: var(--text-h3); line-height: 1.2; font-weight: 800; letter-spacing: -.02em; }
-  .why-list { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 0; }
-  .why-list li { padding-block: 1.25rem; border-top: 1px solid var(--color-border-subtle); }
-  .why-list li:first-child { border-top: 0; padding-top: 0; }
-  .why-t { font-weight: 800; font-size: 1.1875rem; line-height: 1.25; letter-spacing: -.015em; }
-  .why-x { margin-top: .45rem; max-width: 38ch; color: var(--color-text-secondary); }
-  @media (min-width: 48rem) {
-    .why-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .why-list li { padding: 0 2rem 0 0; border-top: 0; }
-    .why-list li + li { padding-left: 2rem; border-left: 1px solid var(--color-border-subtle); }
+  .why-h { font-size: var(--text-h2); line-height: 1.05; font-weight: 800; letter-spacing: -.03em; max-width: 16ch; }
+  .why-list { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; }
+  .why-list li { display: grid; gap: .5rem; padding-block: 1.5rem; border-top: 1px solid var(--color-border-subtle); }
+  .why-list li:last-child { border-bottom: 1px solid var(--color-border-subtle); }
+  .why-t { font-weight: 800; font-size: var(--text-h3); line-height: 1.2; letter-spacing: -.015em; max-width: 22ch; }
+  .why-x { max-width: 60ch; color: var(--color-text-secondary); }
+  @media (min-width: 64rem) {
+    .why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 4rem; align-items: start; }
+    .why-h { position: sticky; top: calc(var(--hdr-h) + 2rem); }
+    .why-list { margin-top: 0; }
+    .why-list li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); column-gap: 2.5rem; padding-block: 1.75rem; }
+    .why-list li:first-child { padding-top: 0; border-top: 0; }
   }
 
-  .closing { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; padding-top: 2rem; border-top: 1px solid var(--color-border-subtle); }
-  .closing :global(.lc-wrap) { flex: 1 1 20rem; max-width: 34rem; }
-  .closing-q { display: block; color: var(--color-accent-text); }
-  .closing p { font-size: var(--text-h3); line-height: 1.3; font-weight: 700; letter-spacing: -.015em; max-width: 36ch; }
+  /* ---- the answer and the ask: a blue band ---- */
+  .closing { display: grid; gap: 1.5rem; padding: 2rem 1.5rem; border-radius: var(--radius-xl); background: var(--color-accent-solid); color: var(--color-text-on-accent); }
+  .closing-p { font-size: var(--text-h3); line-height: 1.3; font-weight: 700; letter-spacing: -.015em; max-width: 30ch; color: var(--color-text-on-accent-muted); }
+  .closing-q { display: block; color: var(--color-text-on-accent); }
+  @media (min-width: 64rem) {
+    .closing { grid-template-columns: minmax(0, 1fr) minmax(0, 32rem); align-items: center; column-gap: 4rem; padding: 3rem; }
+  }
 
   @media (prefers-reduced-motion: no-preference) {
     .dots i { transition: background-color 300ms var(--ease-out), box-shadow 300ms var(--ease-out), scale 300ms var(--ease-expo); transition-delay: calc(var(--d) * 4ms); }
@@ -387,8 +437,8 @@ const [yearBefore, yearAfter] = r.year.split("{year}");
     @keyframes dot-on { from { scale: .3; } }
     @keyframes dot-more { from { scale: .3; opacity: 0; } }
   }
-  /* the receipt prints as it scrolls in: clip-path on desktop, where the card sits beside the sliders; on the
-     stacked layout clip-path plus the drop-shadow filter repaints every frame, so it only fades and slides there */
+  /* the receipt prints out of the slot as it scrolls in: clip-path on desktop, where the card sits beside the sliders;
+     on the stacked layout clip-path plus the drop-shadow filter repaints every frame, so it only fades and slides there */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .receipt { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
@@ -396,7 +446,7 @@ const [yearBefore, yearAfter] = r.year.split("{year}");
     }
     @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
       .receipt { animation: print linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
-      @keyframes print { from { clip-path: inset(0 0 100% 0); translate: 0 -1rem; } to { clip-path: inset(0 0 0 0); translate: none; } }
+      @keyframes print { from { clip-path: inset(0 0 100% 0); translate: 0 -2rem; } to { clip-path: inset(0 0 0 0); translate: none; } }
     }
   }
 </style>

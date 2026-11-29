@@ -84,9 +84,6 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
         url: "pagina-di-prova",
         tags: { art: "Come nell’annuncio", title: "Stessa promessa", button: "Un solo pulsante" },
         sent: "Messaggio inviato",
-        /** Footer of the stage panel: the jump to the contact form and to the example pages below the hero. */
-        cta: "Ottieni la bozza",
-        examples: "Guarda 3 pagine di esempio",
       },
     },
 
@@ -267,6 +264,8 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
       headline: "Quanti soldi delle tue inserzioni {em}non diventano messaggi{/em}?",
       lead: "Meta ti fa pagare ogni click, che poi ti scrivano o no. Metti i tuoi numeri: ti mostriamo quanto spendi per click che non portano a niente.",
       defaultsNote: "Valori di esempio: metti i tuoi.",
+      /** Titoli dei tre passi del calcolatore: i tuoi numeri, la nostra ipotesi, il risultato. */
+      panes: { numbers: "I tuoi numeri", hypothesis: "La nostra ipotesi", result: "Il risultato" },
       /** Accanto alla nota sui valori di esempio: apre la scheda sul tab «I tuoi numeri». */
       defaultsWhere: "Dove li trovo?",
       less: "Diminuisci",
