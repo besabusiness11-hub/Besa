@@ -84,6 +84,8 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
         url: "pagina-di-prova",
         tags: { art: "Come nell’annuncio", title: "Stessa promessa", button: "Un solo pulsante" },
         sent: "Messaggio inviato",
+        /** Under the caption: the jump to the example pages below the hero. */
+        examples: "Guarda 3 pagine di esempio",
       },
     },
 
