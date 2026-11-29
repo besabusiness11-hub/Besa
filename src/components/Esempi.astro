@@ -166,6 +166,17 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
       toastTimer = window.setTimeout(() => pop.classList.remove("has-toast"), 3200);
     };
 
+    // Desktop: the frame is a real 390x844 phone screen, scaled down to fit the card's height.
+    const device = pop.querySelector<HTMLElement>(".es-device")!;
+    const fit = () => {
+      if (phone()) { device.style.removeProperty("--s"); return; }
+      const cs = getComputedStyle(device);
+      const room = device.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const full = pop.querySelector<HTMLElement>(".es-phone")!.offsetHeight;
+      if (room > 0 && full > 0) device.style.setProperty("--s", String(Math.min(1, room / full)));
+    };
+    new ResizeObserver(fit).observe(device);
+
     const setTab = (tab: string) => {
       pop.dataset.tab = tab;
       pop.querySelectorAll<HTMLElement>("[data-es-tab]").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.esTab === tab)));
@@ -192,7 +203,7 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
       }, true);
       const accent = getComputedStyle(document.documentElement).getPropertyValue("--color-accent-solid").trim();
       const st = doc.createElement("style");
-      st.textContent = `[data-es-flash]{outline:3px solid ${accent};outline-offset:-3px;transition:outline-color 600ms ease-out}[data-es-flash="off"]{outline-color:transparent}`;
+      st.textContent = `html{scrollbar-width:none}html::-webkit-scrollbar{display:none}[data-es-flash]{outline:3px solid ${accent};outline-offset:-3px;transition:outline-color 600ms ease-out}[data-es-flash="off"]{outline-color:transparent}`;
       doc.head.append(st);
     };
     // The engine runtime keeps the visitor's landing/referrer in sessionStorage ("besa.attr") to send it with a
@@ -226,7 +237,10 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
         const doc = frame.contentDocument;
         const el = doc?.getElementById(btn.dataset.jump!);
         if (!doc || !el) return;
-        el.scrollIntoView({ behavior: reduce() ? "auto" : "smooth", block: "start" });
+        // scroll the frame's own window: scrollIntoView would also scroll this page behind the card
+        const win = frame.contentWindow!;
+        const top = el.getBoundingClientRect().top + win.scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+        win.scrollTo({ top: Math.max(0, top), behavior: reduce() ? "auto" : "smooth" });
         el.setAttribute("data-es-flash", "on");
         window.setTimeout(() => el.setAttribute("data-es-flash", "off"), 1600);
         window.setTimeout(() => el.removeAttribute("data-es-flash"), 2300);
@@ -288,6 +302,8 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
   /* ---- the card ---- */
   .es-pop { width: min(100% - 3rem, 72rem); height: min(100dvh - 3rem, 56rem); margin: auto; padding: 0; border: 0; border-radius: var(--radius-xl); background: var(--color-surface-page); color: var(--color-text-primary); box-shadow: 0 50px 100px -40px var(--color-shadow-ink-lg); font-size: 1rem; line-height: 1.5; text-align: left; overflow: hidden; overscroll-behavior: contain; }
   .es-pop:popover-open { display: flex; flex-direction: column; }
+  /* while a card is open the page behind it stays put, wherever the wheel or finger is */
+  :global(html:has(.es-pop:popover-open)) { overflow: hidden; }
   .es-pop::backdrop { background: var(--color-scrim); }
   @media (hover: hover) and (pointer: fine) { .es-pop::backdrop { backdrop-filter: blur(3px); } }
   .es-pop :focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
@@ -314,11 +330,13 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
   .es-body { flex: 1; min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); }
 
   /* device: the example at a phone's real width, in a frame */
-  .es-device { min-height: 0; display: grid; place-items: center; padding: 1.5rem 2.5rem; background: var(--color-accent-subtle); }
-  .es-phone { position: relative; width: calc(390px + 1.25rem); height: 100%; max-height: 52rem; padding: .625rem; border-radius: 2.75rem; background: var(--color-surface-inverse); box-shadow: 0 30px 60px -24px var(--color-shadow-ink), inset 0 0 0 1.5px var(--color-edge-on-dark); }
-  .es-frame { display: block; width: 100%; height: 100%; border: 0; border-radius: 2.125rem; background: var(--color-surface-page); }
+  /* the phone is a real 390x844 screen in its frame, scaled (--s, set by the script) to the card's height */
+  .es-device { --s: .7; position: relative; min-height: 0; width: calc((390px + 1.25rem) * var(--s) + 5rem); padding: 1.5rem 2.5rem; background: var(--color-accent-subtle); }
+  .es-phone { position: absolute; left: 50%; top: 50%; width: calc(390px + 1.25rem); height: calc(844px + 1.25rem); padding: .625rem; border-radius: 3.25rem; background: var(--color-surface-inverse); box-shadow: 0 30px 60px -24px var(--color-shadow-ink), inset 0 0 0 1.5px var(--color-edge-on-dark); translate: -50% -50%; scale: var(--s); }
+  /* clip-path, not just border-radius: Safari lets the framed page's corners show through a rounded iframe */
+  .es-frame { display: block; width: 100%; height: 100%; border: 0; border-radius: 2.625rem; clip-path: inset(0 round 2.625rem); background: var(--color-surface-page); }
   .es-frame:focus-visible { outline-offset: 4px; }
-  .es-loading { position: absolute; inset: .625rem; display: grid; place-items: center; border-radius: 2.125rem; background: var(--color-surface-page); color: var(--color-text-secondary); font-size: .9375rem; font-weight: 600; pointer-events: none; transition: opacity 300ms var(--ease-out); }
+  .es-loading { position: absolute; inset: .625rem; display: grid; place-items: center; border-radius: 2.625rem; background: var(--color-surface-page); color: var(--color-text-secondary); font-size: .9375rem; font-weight: 600; pointer-events: none; transition: opacity 300ms var(--ease-out); }
   .es-pop.is-loaded .es-loading { opacity: 0; }
   .es-toast { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 1.5rem; padding: .75rem 1rem; border-radius: var(--radius-base); background: var(--color-surface-inverse); color: var(--color-text-on-inverse); font-size: .875rem; line-height: 1.4; font-weight: 600; box-shadow: 0 12px 30px -10px var(--color-shadow-ink); opacity: 0; translate: 0 .5rem; pointer-events: none; transition: opacity 250ms var(--ease-out), translate 400ms var(--ease-expo); }
   .es-pop.has-toast .es-toast { opacity: 1; translate: 0 0; }
@@ -379,8 +397,9 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
     .es-body > [data-pane] { grid-area: 1 / 1; }
     .es-pop[data-tab="page"] .es-side, .es-pop[data-tab="why"] .es-device { visibility: hidden; }
     .es-device { padding: .75rem; background: var(--color-surface-page); }
-    .es-phone { width: 100%; max-height: none; padding: 0; border-radius: var(--radius-lg); background: transparent; box-shadow: inset 0 0 0 1px var(--color-border-subtle); }
-    .es-frame { border-radius: var(--radius-lg); }
+    .es-device { width: auto; }
+    .es-phone { position: relative; left: auto; top: auto; width: 100%; height: 100%; padding: 0; border-radius: var(--radius-lg); background: transparent; box-shadow: inset 0 0 0 1px var(--color-border-subtle); translate: none; scale: none; }
+    .es-frame { border-radius: var(--radius-lg); clip-path: inset(0 round var(--radius-lg)); }
     .es-loading { inset: 0; border-radius: var(--radius-lg); }
     .es-item { grid-template-columns: 5.5rem minmax(0, 1fr); }
     .es-where { display: none; }
