@@ -99,6 +99,10 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
       note: "Esempi di prova: attività, recensioni e numeri sono inventati.",
       fake: "Esempio di prova: attività, recensioni e numeri sono inventati",
       close: "Chiudi l’esempio",
+      /** Visible label of the close button on larger screens (the aria-label above starts with it). */
+      closeShort: "Chiudi",
+      /** Name of the switcher between the three examples, read by screen readers. */
+      switcher: "Gli esempi",
       prev: "Esempio precedente",
       next: "Esempio successivo",
       of: "di",
