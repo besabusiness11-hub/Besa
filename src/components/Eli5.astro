@@ -22,6 +22,7 @@ const e = copy.eli5;
   </header>
 
   <div class="ez-body">
+    <div class="ez-a">
     <p class="ez-scene">{e.scene}</p>
 
     <div class="ez-compare" aria-hidden="true">
@@ -34,7 +35,9 @@ const e = copy.eli5;
         <figcaption><strong>{e.after}</strong>{e.afterNote}</figcaption>
       </figure>
     </div>
+    </div>
 
+    <div class="ez-b">
     <ol class="ez-list">
       {e.blocks.map((b, i) => (
         <li style={`--i:${i}`}><p class="ez-bt">{b.title}</p><p class="ez-bx">{b.text}</p></li>
@@ -43,6 +46,7 @@ const e = copy.eli5;
 
     <p class="ez-closer">{e.closer}</p>
     <a class="ez-go" href="#contatto" data-ez-close>{e.done}</a>
+    </div>
   </div>
 </div>
 
@@ -85,6 +89,25 @@ const e = copy.eli5;
   .door { display: block; aspect-ratio: 3 / 4; border-radius: .35rem .35rem .15rem .15rem; background: var(--color-border-subtle); box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--color-text-secondary) 35%, transparent); }
   .door.big { display: grid; place-items: center; width: 4.25rem; aspect-ratio: 3 / 4; border-radius: .6rem .6rem .25rem .25rem; background: var(--color-accent-solid); color: var(--color-text-on-accent); box-shadow: none; }
 
+  .ez-a, .ez-b { display: grid; gap: 1.25rem; align-content: start; min-width: 0; }
+  /* tablets and desktop: landscape, about 4:3. The scene and the doors on the left, the three answers
+     and the ask on the right, so it reads at a glance instead of scrolling a tall card. */
+  @media (min-width: 48rem) and (min-height: 31.25rem) {
+    .ez-pop { width: min(100% - 3rem, 66rem); }
+    .ez-head { padding: 1.375rem 2rem 1.25rem; }
+    .ez-t { font-size: 1.75rem; }
+    .ez-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 2.5rem; padding: 1.5rem 2rem 1.75rem; align-items: start; }
+    .ez-a, .ez-b { gap: 1rem; }
+    .ez-scene { font-size: 1.0625rem; }
+    .ez-list { gap: .875rem; }
+    .ez-list li { padding-top: .875rem; }
+    .door.big { width: 3.25rem; }
+    .ez-compare { grid-template-columns: minmax(0, 1fr); }
+    .ez-box { grid-template-columns: minmax(0, 1fr) minmax(0, 11rem); align-items: center; column-gap: 1rem; padding: .875rem 1rem; }
+    .ez-doors { max-width: 15rem; }
+    .ez-one { justify-content: start; }
+    .ez-list li:first-child { padding-top: 0; border-top: 0; }
+  }
   .ez-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
   .ez-list li { padding-top: 1rem; border-top: 1px solid var(--color-border-subtle); }
   .ez-bt { font-weight: 800; font-size: 1.0625rem; letter-spacing: -.01em; }

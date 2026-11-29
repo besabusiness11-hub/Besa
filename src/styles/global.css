@@ -83,6 +83,8 @@
   /* cards (Eli5, CalcHelp, LinkHelp, SpecSheet, MailCard): still scroll, without a bar */
   [popover] { scrollbar-width: none; }
   [popover]::-webkit-scrollbar { display: none; }
+  /* while a card (any dialog popover) is open, the page behind it stays put wherever the wheel or finger is */
+  html:has([popover][role="dialog"]:popover-open) { overflow: hidden; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   html { scroll-padding-top: 5rem; }
   /* Phones (portrait): the whole rem scale at 75%, the size Leo checked on an iPhone with Safari's page

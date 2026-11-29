@@ -312,8 +312,6 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
   /* ---- the card ---- */
   .es-pop { width: min(100% - 3rem, 72rem); height: min(100dvh - 3rem, 56rem); margin: auto; padding: 0; border: 0; border-radius: var(--radius-xl); background: var(--color-surface-page); color: var(--color-text-primary); box-shadow: 0 50px 100px -40px var(--color-shadow-ink-lg); font-size: 1rem; line-height: 1.5; text-align: left; overflow: hidden; overscroll-behavior: contain; }
   .es-pop:popover-open { display: flex; flex-direction: column; }
-  /* while a card is open the page behind it stays put, wherever the wheel or finger is */
-  :global(html:has(.es-pop:popover-open)) { overflow: hidden; }
   .es-pop::backdrop { background: var(--color-scrim); }
   @media (hover: hover) and (pointer: fine) { .es-pop::backdrop { backdrop-filter: blur(3px); } }
   .es-pop :focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
