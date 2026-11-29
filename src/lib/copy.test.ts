@@ -111,8 +111,8 @@ describe("fase di validazione (validation)", () => {
 
   it("con il modulo spento nessuna frase rimanda al «modulo» del sito", () => {
     const c = buildCopy("validation", { leadForm: false });
-    // form e catcher.added servono solo col modulo acceso; inside e la riga del Pixel parlano delle pagine dei clienti.
-    const visible = strings({ ...c, form: undefined, catcher: { ...c.catcher, added: undefined }, inside: undefined });
+    // form e catcher.added servono solo col modulo acceso; inside, esempi e la riga del Pixel parlano delle pagine dei clienti.
+    const visible = strings({ ...c, form: undefined, catcher: { ...c.catcher, added: undefined }, inside: undefined, esempi: undefined });
     const clientPages = (s: string) => /^Pixel di Meta|nessun modulo/i.test(s);
     expect(visible.filter((s) => /\bmodulo\b/i.test(s) && !clientPages(s))).toEqual([]);
   });

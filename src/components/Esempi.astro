@@ -1,0 +1,397 @@
+---
+// Three example landings built by the besa-engine for invented businesses (public/esempio-*/, see
+// scripts/esempi-sync.mjs). A small bar under the hero; each item opens a native popover with the live page
+// framed as on a phone and, beside it, why it works. Each reason can scroll the framed page to its section.
+// The frame loads only when its popover opens. Contacts inside the example never leave the page: links and
+// form submits are caught and explained in a toast (numbers and addresses are made up).
+import { Image } from "astro:assets";
+import { copy } from "../lib/copy";
+import { em } from "../lib/em";
+import palestra from "../assets/esempi/esempio-palestra.jpg";
+import estetica from "../assets/esempi/esempio-estetica.jpg";
+import serramenti from "../assets/esempi/esempio-serramenti.jpg";
+
+const e = copy.esempi;
+const thumbs: Record<string, ImageMetadata> = { "esempio-palestra": palestra, "esempio-estetica": estetica, "esempio-serramenti": serramenti };
+const n = e.items.length;
+const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
+---
+<section
+  id="esempi"
+  class="esempi"
+  aria-labelledby="esempi-title"
+  data-msg-whatsapp={e.blocked.whatsapp}
+  data-msg-call={e.blocked.call}
+  data-msg-form={e.blocked.form}
+  data-msg-link={e.blocked.link}
+>
+  <div class="wrap">
+    <div class="es-head reveal">
+      <h2 id="esempi-title" class="t-h2" set:html={em(e.headline)} />
+      <p class="es-lead">{e.lead}</p>
+    </div>
+
+    <ul class="es-bar reveal-stagger" role="list">
+      {e.items.map((x) => (
+        <li>
+          <button type="button" class="es-item" popovertarget={`es-${x.slug}`}>
+            <span class="es-thumb">
+              <Image src={thumbs[x.slug]!} alt="" widths={[120, 160, 240]} sizes="(min-width: 64rem) 7.5rem, (max-width: 47.99rem) 5.5rem, 6.25rem" quality={55} loading="lazy" decoding="async" />
+            </span>
+            <span class="es-txt">
+              <span class="es-sector">{x.sector}, {x.city}</span>
+              <span class="es-name">{x.name}</span>
+              <span class="es-goal">{x.goal}</span>
+              <span class="es-open">
+                {e.open}
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <p class="es-note">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M8 7.2v4M8 4.9v.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+      {e.note}
+    </p>
+  </div>
+
+  {e.items.map((x, i) => (
+    <div id={`es-${x.slug}`} popover class="es-pop" role="dialog" aria-labelledby={`es-${x.slug}-t`} data-es-pop data-tab="page">
+      <header class="es-top">
+        <div class="es-id">
+          <p id={`es-${x.slug}-t`} class="es-t">{x.name}</p>
+          <p class="es-fake">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M8 7.2v4M8 4.9v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+            {e.fake}
+          </p>
+        </div>
+        <div class="es-step">
+          <button type="button" class="es-ic" data-es-go={popId(i - 1)} aria-label={e.prev}>
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m10 3.5-4.5 4.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <span class="es-count">{i + 1} {e.of} {n}</span>
+          <button type="button" class="es-ic" data-es-go={popId(i + 1)} aria-label={e.next}>
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <button type="button" class="es-ic es-x" popovertarget={`es-${x.slug}`} popovertargetaction="hide" aria-label={e.close}>
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+      </header>
+
+      {/* phones only: one pane at a time */}
+      <div class="es-tabs" role="tablist">
+        <button type="button" role="tab" class="es-tab" data-es-tab="page" aria-selected="true">{e.tabs.page}</button>
+        <button type="button" role="tab" class="es-tab" data-es-tab="why" aria-selected="false">{e.tabs.why}</button>
+      </div>
+
+      <div class="es-body">
+        <div class="es-device" data-pane="page">
+          <div class="es-phone">
+            <iframe
+              class="es-frame"
+              data-src={`/${x.slug}`}
+              title={e.frameTitle.replace("{name}", x.name)}
+              sandbox="allow-scripts allow-same-origin allow-forms"
+              referrerpolicy="same-origin"
+              tabindex="0"
+            ></iframe>
+            <p class="es-loading" aria-hidden="true">{e.loading}</p>
+            <p class="es-toast" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="es-side" data-pane="why">
+          <p class="es-sector es-sector-l">{x.sector}, {x.city}</p>
+          <p class="es-summary">{x.summary}</p>
+          <dl class="es-meta">
+            <div><dt>{e.metaLabels.goal}</dt><dd>{x.goal}</dd></div>
+            <div><dt>{e.metaLabels.action}</dt><dd>{x.action}</dd></div>
+            <div><dt>{e.metaLabels.look}</dt><dd>{x.look}</dd></div>
+          </dl>
+
+          <h3 class="es-wt">{e.whyTitle}</h3>
+          <ol class="es-why" role="list">
+            {x.why.map((w) => (
+              <li>
+                <button type="button" class="es-w" data-jump={w.jump}>
+                  <span class="es-w-t">{w.title}</span>
+                  <span class="es-w-x">{w.text}</span>
+                  <span class="es-w-go">
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    {e.jump}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
+
+          <p class="es-honest">{e.honest}</p>
+        </div>
+      </div>
+
+      {/* the ask stays in view whatever pane or scroll position: the card is there to sell the visitor's own page */}
+      <footer class="es-cta on-blue">
+        <div class="es-cta-txt">
+          <p class="es-cta-t">{e.ctaTitle}</p>
+          <p class="es-cta-x">{e.ctaText}</p>
+        </div>
+        <a class="btn es-cta-b" href="#contatto" data-es-close>
+          {e.cta}
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+      </footer>
+    </div>
+  ))}
+</section>
+
+<script>
+  // Toast texts come from copy.ts through data-msg-* (importing copy here would ship all of it to the browser).
+  const b = { ...(document.getElementById("esempi")?.dataset ?? {}) } as Record<string, string | undefined>;
+  type Umami = { track?: (n: string, d?: Record<string, string>) => void };
+  const track = (name: string, data?: Record<string, string>) => (window as { umami?: Umami }).umami?.track?.(name, data);
+  const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const phone = () => matchMedia("(max-width: 47.99rem)").matches;
+
+  document.querySelectorAll<HTMLElement>("[data-es-pop]").forEach((pop) => {
+    const frame = pop.querySelector<HTMLIFrameElement>(".es-frame")!;
+    const toast = pop.querySelector<HTMLElement>(".es-toast")!;
+    let toastTimer = 0;
+    const say = (msg: string) => {
+      toast.textContent = msg;
+      pop.classList.add("has-toast");
+      clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => pop.classList.remove("has-toast"), 3200);
+    };
+
+    const setTab = (tab: string) => {
+      pop.dataset.tab = tab;
+      pop.querySelectorAll<HTMLElement>("[data-es-tab]").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.esTab === tab)));
+    };
+    pop.querySelectorAll<HTMLElement>("[data-es-tab]").forEach((t) => t.addEventListener("click", () => setTab(t.dataset.esTab!)));
+
+    // The example is a real page with made-up contacts: nothing leaves it. Links and submits become a toast.
+    const guard = (doc: Document) => {
+      doc.addEventListener("click", (ev) => {
+        const a = (ev.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+        if (!a) return;
+        const href = a.getAttribute("href") ?? "";
+        if (href.startsWith("#") || (a.origin === location.origin && !a.target)) return;
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        say(/wa\.me|whatsapp/i.test(href) ? b.msgWhatsapp! : href.startsWith("tel:") ? b.msgCall! : b.msgLink!);
+      }, true);
+      // Esc inside the frame never reaches this document's popover light dismiss.
+      doc.addEventListener("keydown", (ev) => { if (ev.key === "Escape") pop.hidePopover(); });
+      doc.addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        say(b.msgForm!);
+      }, true);
+      const accent = getComputedStyle(document.documentElement).getPropertyValue("--color-accent-solid").trim();
+      const st = doc.createElement("style");
+      st.textContent = `[data-es-flash]{outline:3px solid ${accent};outline-offset:-3px;transition:outline-color 600ms ease-out}[data-es-flash="off"]{outline-color:transparent}`;
+      doc.head.append(st);
+    };
+    frame.addEventListener("load", () => {
+      pop.classList.add("is-loaded");
+      try { if (frame.contentDocument) guard(frame.contentDocument); } catch { /* not same origin: sandbox still blocks contacts */ }
+    });
+
+    pop.addEventListener("toggle", (ev) => {
+      if ((ev as ToggleEvent).newState !== "open") {
+        // focus back on this example in the bar when it was left inside the card (or in the frame)
+        const a = document.activeElement;
+        if (!a || a === document.body || pop.contains(a)) document.querySelector<HTMLElement>(`.es-item[popovertarget="${pop.id}"]`)?.focus();
+        return;
+      }
+      setTab("page");
+      if (!frame.src) frame.src = frame.dataset.src!;
+      track("esempio_open", { slug: frame.dataset.src!.slice(1) });
+    });
+
+    // "Guardalo nella pagina": scroll the framed page to the section and outline it for a moment.
+    pop.querySelectorAll<HTMLElement>("[data-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        pop.querySelectorAll("[data-jump]").forEach((o) => o.removeAttribute("aria-current"));
+        btn.setAttribute("aria-current", "true");
+        if (phone()) setTab("page");
+        const doc = frame.contentDocument;
+        const el = doc?.getElementById(btn.dataset.jump!);
+        if (!doc || !el) return;
+        el.scrollIntoView({ behavior: reduce() ? "auto" : "smooth", block: "start" });
+        el.setAttribute("data-es-flash", "on");
+        window.setTimeout(() => el.setAttribute("data-es-flash", "off"), 1600);
+        window.setTimeout(() => el.removeAttribute("data-es-flash"), 2300);
+      });
+    });
+
+    // Previous / next: a popover opened from inside another one would nest and keep both open.
+    pop.querySelectorAll<HTMLElement>("[data-es-go]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = document.getElementById(btn.dataset.esGo!);
+        pop.hidePopover();
+        next?.showPopover();
+        // keep the keyboard on the same control in the next card
+        const same = [...pop.querySelectorAll("[data-es-go]")].indexOf(btn);
+        next?.querySelectorAll<HTMLElement>("[data-es-go]")[same]?.focus();
+      });
+    });
+
+    // The CTA jumps to the contact section: close the card first so it does not sit on top of it.
+    pop.querySelectorAll<HTMLElement>("[data-es-close]").forEach((a) => a.addEventListener("click", () => pop.hidePopover()));
+  });
+</script>
+
+<style>
+  /* ---- the bar ---- */
+  .esempi { padding-block: clamp(3.5rem, 2.5rem + 4vw, 6.5rem); background: var(--color-surface-page); }
+  .es-head { display: grid; gap: 1rem; max-width: 46rem; }
+  .es-lead { font-size: var(--text-lead); line-height: 1.5; color: var(--color-text-secondary); }
+
+  .es-bar { list-style: none; margin: 2.5rem 0 0; padding: .5rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; border-radius: var(--radius-xl); background: var(--color-surface-sunken); }
+  @media (min-width: 64rem) { .es-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  /* concentric: bar radius 2rem, padding .5rem → item 1.5rem */
+  .es-item { width: 100%; height: 100%; display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); align-items: stretch; gap: 1.125rem; padding: .75rem 1rem .75rem .75rem; border: 0; border-radius: 1.5rem; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background-color 250ms var(--ease-out), box-shadow 250ms var(--ease-out); }
+  @media (min-width: 64rem) { .es-item { grid-template-columns: 7.5rem minmax(0, 1fr); padding: 1rem 1.25rem 1rem 1rem; } }
+  .es-thumb { position: relative; display: block; width: 100%; align-self: start; aspect-ratio: 390 / 500; border-radius: .875rem; overflow: hidden; background: var(--color-border-subtle); box-shadow: var(--shadow-mock); transition: translate 400ms var(--ease-expo), rotate 400ms var(--ease-expo); }
+  .es-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .es-thumb::after { content: ""; position: absolute; inset: 0; border-radius: inherit; outline: 1px solid var(--color-photo-outline); outline-offset: -1px; }
+  .es-txt { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; padding-block: .25rem; min-width: 0; }
+  .es-sector { font-size: .875rem; font-weight: 500; color: var(--color-text-secondary); }
+  .es-name { font-size: 1.25rem; line-height: 1.2; font-weight: 800; letter-spacing: -.015em; text-wrap: balance; }
+  .es-goal { font-size: .9375rem; line-height: 1.4; color: var(--color-text-secondary); }
+  .es-open { margin-top: auto; padding-top: .75rem; display: inline-flex; align-items: center; gap: .375rem; font-size: .9375rem; font-weight: 700; color: var(--color-accent-text); }
+  .es-open svg { transition: translate 300ms var(--ease-expo); }
+  .es-item:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
+  .es-item:active { scale: .99; }
+  @media (hover: hover) {
+    .es-item:hover { background: var(--color-surface-page); box-shadow: var(--shadow-mock); }
+    .es-item:hover .es-thumb { translate: 0 -3px; rotate: -1.5deg; }
+    .es-item:hover .es-open svg { translate: 2px -2px; }
+  }
+  @media (min-width: 64rem) {
+    /* dividers between the three, not boxes around them */
+    .es-bar li + li { position: relative; }
+    .es-bar li + li::before { content: ""; position: absolute; left: -.25rem; top: 1.25rem; bottom: 1.25rem; width: 1px; background: var(--color-border-subtle); }
+  }
+  .es-note { margin-top: 1rem; display: flex; align-items: flex-start; gap: .5rem; font-size: .875rem; line-height: 1.45; color: var(--color-text-secondary); }
+  .es-note svg { flex: none; margin-top: .1rem; }
+
+  /* ---- the card ---- */
+  .es-pop { width: min(100% - 3rem, 72rem); height: min(100dvh - 3rem, 56rem); margin: auto; padding: 0; border: 0; border-radius: var(--radius-xl); background: var(--color-surface-page); color: var(--color-text-primary); box-shadow: 0 50px 100px -40px var(--color-shadow-ink-lg); font-size: 1rem; line-height: 1.5; text-align: left; overflow: hidden; overscroll-behavior: contain; }
+  .es-pop:popover-open { display: flex; flex-direction: column; }
+  .es-pop::backdrop { background: var(--color-scrim); }
+  @media (hover: hover) and (pointer: fine) { .es-pop::backdrop { backdrop-filter: blur(3px); } }
+  .es-pop :focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
+
+  .es-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1rem 1rem 1.5rem; background: var(--color-surface-inverse); color: var(--color-text-on-inverse); }
+  .es-id { min-width: 0; display: grid; gap: .25rem; }
+  .es-t { font-weight: 800; font-size: 1.25rem; line-height: 1.15; letter-spacing: -.02em; }
+  /* the honesty label lives on the frame chrome, so it never scrolls away */
+  .es-fake { display: inline-flex; align-items: flex-start; gap: .375rem; font-size: .8125rem; line-height: 1.35; font-weight: 600; color: color-mix(in oklab, var(--color-text-on-inverse) 82%, transparent); }
+  .es-fake svg { flex: none; margin-top: .1rem; }
+  .es-step { flex: none; display: flex; align-items: center; gap: .25rem; }
+  .es-count { min-width: 3.25rem; text-align: center; font-size: .875rem; font-weight: 600; font-variant-numeric: tabular-nums; color: color-mix(in oklab, var(--color-text-on-inverse) 82%, transparent); }
+  .es-ic { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 9999px; background: color-mix(in oklab, var(--color-text-on-inverse) 12%, transparent); color: var(--color-text-on-inverse); cursor: pointer; transition: background-color 150ms var(--ease-out), rotate 300ms var(--ease-expo), scale 150ms var(--ease-out); }
+  .es-ic:active { scale: .94; }
+  .es-x { margin-left: .5rem; }
+  @media (hover: hover) {
+    .es-ic:hover { background: color-mix(in oklab, var(--color-text-on-inverse) 24%, transparent); }
+    .es-x:hover { rotate: 90deg; }
+  }
+  .es-top :focus-visible { outline-color: var(--color-focus-ring-on-accent); }
+
+  .es-tabs { display: none; }
+  .es-body { flex: 1; min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); }
+
+  /* device: the example at a phone's real width, in a frame */
+  .es-device { min-height: 0; display: grid; place-items: center; padding: 1.5rem 2.5rem; background: var(--color-accent-subtle); }
+  .es-phone { position: relative; width: calc(390px + 1.25rem); height: 100%; max-height: 52rem; padding: .625rem; border-radius: 2.75rem; background: var(--color-surface-inverse); box-shadow: 0 30px 60px -24px var(--color-shadow-ink), inset 0 0 0 1.5px var(--color-edge-on-dark); }
+  .es-frame { display: block; width: 100%; height: 100%; border: 0; border-radius: 2.125rem; background: var(--color-surface-page); }
+  .es-frame:focus-visible { outline-offset: 4px; }
+  .es-loading { position: absolute; inset: .625rem; display: grid; place-items: center; border-radius: 2.125rem; background: var(--color-surface-page); color: var(--color-text-secondary); font-size: .9375rem; font-weight: 600; pointer-events: none; transition: opacity 300ms var(--ease-out); }
+  .es-pop.is-loaded .es-loading { opacity: 0; }
+  .es-toast { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 1.5rem; padding: .75rem 1rem; border-radius: var(--radius-base); background: var(--color-surface-inverse); color: var(--color-text-on-inverse); font-size: .875rem; line-height: 1.4; font-weight: 600; box-shadow: 0 12px 30px -10px var(--color-shadow-ink); opacity: 0; translate: 0 .5rem; pointer-events: none; transition: opacity 250ms var(--ease-out), translate 400ms var(--ease-expo); }
+  .es-pop.has-toast .es-toast { opacity: 1; translate: 0 0; }
+
+  /* side: what it is, why it works, the ask */
+  .es-side { min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 2rem 2.25rem 2.25rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  .es-side::-webkit-scrollbar { display: none; }
+  .es-sector-l { margin-bottom: -1rem; }
+  .es-summary { font-size: clamp(1.25rem, 1.1rem + .5vw, 1.5rem); line-height: 1.3; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; max-width: 30ch; }
+  .es-meta { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .es-meta > div { display: grid; align-content: start; gap: .25rem; padding: .75rem .875rem; border-radius: var(--radius-base); background: var(--color-surface-sunken); }
+  .es-meta dt { font-size: .8125rem; font-weight: 500; color: var(--color-text-secondary); }
+  .es-meta dd { margin: 0; font-size: .9375rem; line-height: 1.35; font-weight: 700; }
+
+  .es-wt { font-size: 1.0625rem; font-weight: 800; letter-spacing: -.01em; padding-bottom: .5rem; border-bottom: 2px solid var(--color-text-primary); margin-bottom: -1rem; }
+  .es-why { list-style: none; margin: 0; padding: 0; display: grid; }
+  .es-why li + li { border-top: 1px solid var(--color-border-subtle); }
+  .es-w { width: 100%; display: grid; gap: .25rem; padding: 1rem .75rem; margin-inline: -.75rem; width: calc(100% + 1.5rem); border: 0; border-radius: var(--radius-base); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background-color 200ms var(--ease-out); }
+  .es-w-t { font-size: 1.0625rem; font-weight: 700; line-height: 1.3; }
+  .es-w-x { font-size: .9375rem; line-height: 1.5; color: var(--color-text-secondary); }
+  .es-w-go { margin-top: .25rem; display: inline-flex; align-items: center; gap: .375rem; font-size: .875rem; font-weight: 700; color: var(--color-accent-text); }
+  .es-w-go svg { transition: translate 300ms var(--ease-expo); }
+  .es-w[aria-current="true"] { background: var(--color-accent-subtle); }
+  @media (hover: hover) {
+    .es-w:hover { background: var(--color-surface-sunken); }
+    .es-w[aria-current="true"]:hover { background: var(--color-accent-subtle); }
+    .es-w:hover .es-w-go svg { translate: 3px 0; }
+  }
+
+  .es-honest { font-size: .875rem; line-height: 1.5; color: var(--color-text-secondary); }
+  .es-cta { flex: none; display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding: 1rem 1.5rem; background: var(--color-accent-solid); color: var(--color-text-on-accent); }
+  .es-cta-txt { display: grid; gap: .125rem; min-width: 0; }
+  .es-cta-t { font-size: 1.125rem; line-height: 1.25; font-weight: 800; letter-spacing: -.015em; }
+  .es-cta-x { font-size: .9375rem; line-height: 1.4; color: var(--color-text-on-accent-muted); }
+  .es-cta-b { flex: none; }
+  .es-cta :focus-visible { outline-color: var(--color-focus-ring-on-accent); }
+
+  /* tablets: side panel narrower */
+  @media (max-width: 63.99rem) {
+    .es-device { padding: 1.25rem; }
+    .es-side { padding: 1.5rem; }
+    .es-meta { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* phones: full screen, one pane at a time */
+  @media (max-width: 47.99rem) {
+    .es-pop { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; }
+    .es-top { padding: .75rem .75rem .75rem 1rem; align-items: flex-start; }
+    .es-t { font-size: 1.0625rem; }
+    .es-fake { font-size: .75rem; }
+    .es-count { display: none; }
+    .es-step { gap: .25rem; }
+    .es-ic { width: 2.75rem; height: 2.75rem; }
+    .es-x { margin-left: 0; }
+    .es-tabs { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; padding: .375rem; margin: .5rem .75rem 0; border-radius: 9999px; background: var(--color-surface-sunken); }
+    .es-tab { min-height: 2.75rem; border: 0; border-radius: 9999px; background: transparent; color: var(--color-text-secondary); font: inherit; font-size: .9375rem; font-weight: 700; cursor: pointer; transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out); }
+    .es-tab[aria-selected="true"] { background: var(--color-surface-page); color: var(--color-text-primary); box-shadow: var(--shadow-mock); }
+    .es-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+    .es-body > [data-pane] { grid-area: 1 / 1; }
+    .es-pop[data-tab="page"] .es-side, .es-pop[data-tab="why"] .es-device { visibility: hidden; }
+    .es-device { padding: .75rem; background: var(--color-surface-page); }
+    .es-phone { width: 100%; max-height: none; padding: 0; border-radius: var(--radius-lg); background: transparent; box-shadow: inset 0 0 0 1px var(--color-border-subtle); }
+    .es-frame { border-radius: var(--radius-lg); }
+    .es-loading { inset: 0; border-radius: var(--radius-lg); }
+    .es-item { grid-template-columns: 5.5rem minmax(0, 1fr); }
+    .es-cta { padding: .75rem .75rem calc(.75rem + env(safe-area-inset-bottom)) 1rem; }
+    .es-cta-t { font-size: .9375rem; }
+    .es-cta-x { display: none; }
+    .es-cta-b { min-height: 2.75rem; padding-inline: 1rem; font-size: .9375rem; }
+    .es-name { font-size: 1.125rem; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .es-pop:popover-open { animation: es-in 450ms var(--ease-expo); }
+    .es-pop:popover-open .es-why li { animation: es-li 450ms var(--ease-out) backwards; }
+    .es-pop:popover-open .es-why li:nth-child(2) { animation-delay: 60ms; }
+    .es-pop:popover-open .es-why li:nth-child(3) { animation-delay: 120ms; }
+    .es-pop:popover-open .es-why li:nth-child(4) { animation-delay: 180ms; }
+    @keyframes es-in { from { opacity: 0; translate: 0 1.5rem; scale: .98; } }
+    @keyframes es-li { from { opacity: 0; translate: 0 .5rem; } }
+  }
+</style>

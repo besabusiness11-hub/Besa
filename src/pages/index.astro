@@ -1,6 +1,7 @@
 ---
 import ContactForm from "../components/ContactForm.astro";
 import ContactMail from "../components/ContactMail.astro";
+import Esempi from "../components/Esempi.astro";
 import Faq from "../components/Faq.astro";
 import Features from "../components/Features.astro";
 import Fix from "../components/Fix.astro";
@@ -35,6 +36,8 @@ import { faqJsonLd, organizationJsonLd, serviceJsonLd, websiteJsonLd } from "../
   {copy.nav.links.length > 0 && <SectionNav />}
   <main id="main">
     <Hero />
+    {/* Three example landings under the hero: always on, no panel switch (like BulkRequest). */}
+    <Esempi />
     {/* Sections are switched on and off from the /keystatic panel (src/data/site/sections.json). */}
     {on.problema && <Problem />}
     {on.fix && <Fix />}

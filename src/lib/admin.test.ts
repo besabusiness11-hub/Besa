@@ -6,7 +6,7 @@ import { buildCopy } from "./copy";
 import { legalLine, whatsappNumber } from "./contacts";
 import { FEATURES } from "./features";
 import { CHECKOUT, PRICING } from "./offer";
-import { anchorOn, SECTION_DEFS, SECTION_KEYS, SECTIONS, type SectionState } from "./sections";
+import { ALWAYS_ON_ANCHORS, anchorOn, SECTION_DEFS, SECTION_KEYS, SECTIONS, type SectionState } from "./sections";
 
 const root = resolve(import.meta.dirname, "../..");
 const json = (name: string) => JSON.parse(readFileSync(resolve(root, `src/data/site/${name}.json`), "utf8"));
@@ -55,7 +55,7 @@ describe("sezioni", () => {
   });
 
   it("i link del menu puntano solo a sezioni dichiarate", () => {
-    const anchors = SECTION_KEYS.map((k) => SECTION_DEFS[k].anchor).filter(Boolean);
+    const anchors = [...SECTION_KEYS.map((k) => SECTION_DEFS[k].anchor).filter(Boolean), ...ALWAYS_ON_ANCHORS];
     for (const l of buildCopy("validation", { sections: allOn }).nav.links) expect(anchors).toContain(l.href);
   });
 

@@ -13,7 +13,8 @@ const CSP = [
   "img-src 'self' data:",
   "font-src 'self' data:",
   `connect-src 'self' ${UMAMI}${TURNSTILE}`,
-  TURNSTILE ? `frame-src${TURNSTILE}` : "frame-src 'none'",
+  // 'self': the home page frames the example landings (/esempio-*/, static files served by server.mjs).
+  `frame-src 'self'${TURNSTILE}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

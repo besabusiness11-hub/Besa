@@ -84,3 +84,12 @@ Tutto si cambia dal **pannello**: **besaweb.com/admin**.
 - Crea in Zoho un filtro per le email con oggetto "Richiesta bozza BESA".
 
 Per tutti i dettagli: `docs/specs/agency-site-fase-validazione.md` (decisioni) e `DEPLOY.md` (messa online).
+
+## Gli esempi sotto la prima schermata
+
+Sotto la prima schermata ci sono tre pagine di esempio (palestra, centro estetico, serramenti), costruite con il nostro motore per **attività inventate**. Si aprono in un popup con la pagina vera da scorrere e, accanto, perché funziona. Sono sempre accese: non c’è un interruttore nel pannello.
+
+- Le pagine stanno in `public/esempio-palestra`, `public/esempio-estetica`, `public/esempio-serramenti`, fuori dall’indice di Google. I testi del popup sono in `src/lib/copy.ts`, blocco `esempi`.
+- Nelle pagine i pulsanti WhatsApp, telefono e i moduli non contattano nessuno: un messaggio spiega cosa succederebbe.
+- Per rifarle dopo un aggiornamento del motore: istruzioni in cima a `scripts/esempi-sync.mjs`.
+

@@ -51,6 +51,16 @@
   --color-status-error: var(--color-err);
   --color-focus-ring: var(--color-blue-deep);
   --color-focus-ring-on-accent: #fff;
+  /* Shadows, edges and scrims for mockups and cards (hero stage, popups). Ink-blue, never neutral black. */
+  --color-shadow-ink-xs: oklch(0.15 0.08 266 / 0.35);
+  --color-shadow-ink-sm: oklch(0.2 0.1 266 / 0.45);
+  --color-shadow-ink: oklch(0.15 0.08 266 / 0.6);
+  --color-shadow-ink-lg: oklch(0.15 0.08 266 / 0.72);
+  --color-edge-on-dark: oklch(1 0 0 / 0.13);
+  --color-glow-on-accent: oklch(1 0 0 / 0.16);
+  --color-ring-on-accent: oklch(1 0 0 / 0.25);
+  --color-scrim: oklch(0.2 0.08 266 / 0.6);
+  --color-photo-outline: rgb(0 0 0 / 0.08);
 }
 
 @layer base {

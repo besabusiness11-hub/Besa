@@ -42,6 +42,7 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
       cta: "Ottieni la bozza",
       dockCta: "Ottieni la bozza",
       links: [
+        { label: "Esempi", href: "#esempi" },
         { label: "Fai due conti", href: "#problema" },
         { label: "Come lavoriamo", href: "#come-funziona" },
         { label: "Cosa include", href: "#cosa-include" },
@@ -83,7 +84,92 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
         url: "pagina-di-prova",
         tags: { art: "Come nell’annuncio", title: "Stessa promessa", button: "Un solo pulsante" },
         sent: "Messaggio inviato",
+        /** Footer of the stage panel: the jump to the contact form and to the example pages below the hero. */
+        cta: "Ottieni la bozza",
+        examples: "Guarda 3 pagine di esempio",
       },
+    },
+
+    // Tre landing di prova costruite con il motore BESA per attività inventate (public/esempio-*/, scripts/esempi-sync.mjs).
+    // Ogni «why» punta con `jump` all’id di una sezione della pagina d’esempio: il popup ci porta l’anteprima.
+    // Le frasi descrivono solo ciò che la pagina contiene davvero: niente numeri di risultato.
+    esempi: {
+      headline: "Tre esempi {em}da toccare con mano{/em}.",
+      lead: "Tre attività inventate, tre pagine costruite con lo stesso sistema che usiamo per i clienti. Scorrile e tocca i pulsanti, come farebbe chi clicca il tuo annuncio.",
+      open: "Apri l’esempio",
+      note: "Esempi di prova: attività, recensioni e numeri sono inventati.",
+      fake: "Esempio di prova: attività, recensioni e numeri sono inventati",
+      close: "Chiudi l’esempio",
+      prev: "Esempio precedente",
+      next: "Esempio successivo",
+      of: "di",
+      tabs: { page: "La pagina", why: "Perché funziona" },
+      frameTitle: "Anteprima della pagina di esempio: {name}",
+      loading: "Carico la pagina…",
+      metaLabels: { goal: "Obiettivo", action: "Cosa fa chi arriva", look: "Stile" },
+      whyTitle: "Perché funziona",
+      jump: "Guardalo nella pagina",
+      honest: "Nelle pagine vere usiamo solo i dati della tua attività: recensioni, orari e prezzi veri.",
+      ctaTitle: "Vuoi una pagina così per il tuo annuncio?",
+      ctaText: "Mandaci il link: la prima bozza arriva in 48 ore, senza impegno.",
+      cta: "Ottieni la bozza",
+      // Toast nel popup: i contatti dell’esempio non partono (numeri e indirizzi sono di fantasia).
+      blocked: {
+        whatsapp: "Qui si aprirebbe WhatsApp, con il messaggio già scritto.",
+        call: "Qui partirebbe la telefonata.",
+        form: "Qui la richiesta arriverebbe a te. Nell’esempio non inviamo niente.",
+        link: "Nell’esempio i link esterni sono spenti.",
+      },
+      items: [
+        {
+          slug: "esempio-palestra",
+          name: "Fucina Training Club",
+          sector: "Palestra",
+          city: "Bergamo",
+          goal: "Settimana di prova",
+          action: "Scrive su WhatsApp, con il messaggio già pronto",
+          look: "Scuro e deciso, foto di sala",
+          summary: "Toglie i due freni di chi vuole iniziare: «quando posso venire?» e «ce la faccio?».",
+          why: [
+            { jump: "hero", title: "L’offerta, prima di tutto", text: "Chi arriva dall’annuncio ritrova la stessa promessa: una settimana di prova, il primo giorno con un coach. Un solo pulsante." },
+            { jump: "schedule", title: "Gli orari, giorno per giorno", text: "La domanda più comune ha la risposta in pagina. Chi scrive lo fa per fissare il giorno, non per chiedere quando siete aperti." },
+            { jump: "how-it-works", title: "Il primo giorno, spiegato", text: "Tre passi dicono cosa succede: si parte dai movimenti base, prima di qualsiasi peso. Chi non si allena da anni si sente al sicuro." },
+            { jump: "faq", title: "I dubbi, prima del messaggio", text: "Vincoli, certificato, livello di partenza: le risposte sono già lì, scritte come parla la palestra." },
+          ],
+        },
+        {
+          slug: "esempio-estetica",
+          name: "Lumina Centro Estetico",
+          sector: "Centro estetico",
+          city: "Cremona",
+          goal: "Consulenza con test",
+          action: "Scrive su WhatsApp, oppure si fa richiamare",
+          look: "Chiaro e morbido, toni cipria",
+          summary: "Abbassa il rischio di chi ha paura: prima prova, poi decide, senza pacchetti da firmare.",
+          why: [
+            { jump: "hero", title: "Un primo passo piccolo", text: "Non si vende il trattamento ma la consulenza con il test: un sì facile da dare. WhatsApp in evidenza, la chiamata per chi la preferisce." },
+            { jump: "how-it-works", title: "La visita, raccontata prima", text: "Cosa succede all’arrivo, durante il test e prima di uscire. Chi ha paura del laser sa già cosa aspettarsi." },
+            { jump: "testimonials", title: "Una storia, non stelline", text: "Al posto di un muro di voti, una recensione lunga che risponde ai timori veri: il dolore e il pacchetto da firmare." },
+            { jump: "modulo", title: "Si parte da una scelta", text: "Il modulo chiede prima la zona da trattare, poi nome e telefono. Iniziare con un tocco è più facile che compilare." },
+          ],
+        },
+        {
+          slug: "esempio-serramenti",
+          name: "Bertolin Serramenti",
+          sector: "Serramenti",
+          city: "Castelfranco Veneto",
+          goal: "Sopralluogo e preventivo scritto",
+          action: "Compila un modulo a passi, oppure manda una foto su WhatsApp",
+          look: "Da bottega artigiana, dà del lei",
+          summary: "Le finestre non si comprano da una pagina: l’obiettivo è farsi aprire la porta di casa.",
+          why: [
+            { jump: "hero", title: "Si vende la visita, non il prezzo", text: "La promessa è il sopralluogo con il preventivo nero su bianco. Chi non è pronto può mandare una foto su WhatsApp." },
+            { jump: "how-it-works", title: "Dalla richiesta alla posa", text: "Quattro momenti, dal primo messaggio al montaggio. Chi chiede un preventivo sa cosa succede dopo, e chi entra in casa sua." },
+            { jump: "faq", title: "Le obiezioni, con risposte oneste", text: "Prezzo al telefono, condominio, bonus: le domande che fermano la richiesta trovano una risposta chiara." },
+            { jump: "modulo", title: "Il modulo a passi", text: "Prima che lavoro c’è da fare, poi i contatti. Le richieste arrivano già divise per tipo di lavoro, pronte per la richiamata." },
+          ],
+        },
+      ],
     },
 
     catcher: {
@@ -585,7 +671,7 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
         spec: "Scheda tecnica",
         items: [
           { value: "99", label: "Punteggio Lighthouse da mobile" },
-          { value: "173 KB", label: "Peso totale della pagina" },
+          { value: "198 KB", label: "Peso totale della pagina" },
           { value: "0 ms", label: "Tempo prima che la pagina risponda al tocco" },
           { value: "0", label: "Elementi che saltano mentre carica" },
         ],
@@ -897,7 +983,7 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
             ["Blocco del thread (TBT)", "0 ms"],
             ["Spostamenti di layout (CLS)", "0"],
             ["Risposta del server (TTFB)", "4 ms"],
-            ["Peso totale trasferito", "173 KB"],
+            ["Peso totale trasferito", "198 KB"],
           ],
         },
         {
@@ -907,7 +993,7 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
             ["Stile", "Tailwind CSS 4, incluso nella pagina"],
             ["JavaScript", "Circa 10 KB, nessun framework lato client"],
             ["Font", "Inter ospitato da noi (niente Google Fonts): variabile in tondo, corsivo solo nel peso usato"],
-            ["Immagini", "2 file, 8 KB in tutto"],
+            ["Immagini", "5 file, 26 KB in tutto (3 sono le anteprime degli esempi)"],
             ["Consegna", "Compressione Brotli, cache di un anno sui file con hash"],
           ],
         },
@@ -940,7 +1026,7 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
           ],
         },
       ],
-      note: "Misurato a novembre 2026 (Lighthouse 12.8, mediana di 3 prove) sulla versione di produzione di questa pagina, in locale. Il 96 di Buone pratiche viene da un errore in console dello script di statistiche, che in locale non risponde.",
+      note: "Misurato a novembre 2026 (Lighthouse 12.8, mediana di 3 prove) sulla versione di produzione di questa pagina, in locale. Peso e immagini rimisurati il 29 novembre 2026, dopo l’aggiunta degli esempi. Il 96 di Buone pratiche viene da un errore in console dello script di statistiche, che in locale non risponde.",
     },
 
     footer: {

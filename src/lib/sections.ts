@@ -21,6 +21,9 @@ export const SECTION_DEFS: Record<SectionKey, { label: string; anchor: string | 
   faq: { label: "Domande frequenti", anchor: "#faq" },
 };
 
+/** Sections with no panel switch, always on: the example pages under the hero and the contact section. */
+export const ALWAYS_ON_ANCHORS = ["#esempi", "#contatto"] as const;
+
 const raw = state as unknown as Record<string, unknown>;
 for (const k of SECTION_KEYS) {
   if (typeof raw[k] !== "boolean") throw new Error(`sections.json: ${k} deve essere true o false`);

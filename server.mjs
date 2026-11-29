@@ -20,7 +20,8 @@ const HEADERS = {
     "img-src 'self' data:",
     "font-src 'self' data:",
     `connect-src 'self' ${UMAMI}${TURNSTILE}`,
-    TURNSTILE ? `frame-src${TURNSTILE}` : "frame-src 'none'",
+    // 'self': the home page frames the example landings (/esempio-*/) in its popup.
+    `frame-src 'self'${TURNSTILE}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
@@ -46,7 +47,7 @@ function applyCache(req, res) {
   // override right before headers are flushed.
   res.writeHead = (status, ...rest) => {
     if (status === 200 || status === 304) {
-      if (url.startsWith("/_astro/")) {
+      if (url.startsWith("/_astro/") || /^\/esempio-[a-z-]+\/_astro\//.test(url)) {
         // Hashed build output: cache forever.
         res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
       } else if (/^\/(admin|keystatic)(\/|$)/.test(url)) {
@@ -122,6 +123,9 @@ const NOINDEX_PATH = /^\/(api\/|admin(\/|$)|keystatic(\/|$)|grazie(\.html)?$|404
 // Legal pages: out of the index (and of the sitemap) but their links are followed. Never Disallow
 // them in robots.txt, or Google cannot crawl them and never sees the noindex.
 const NOINDEX_FOLLOW_PATH = /^\/(privacy-policy|cookie-policy)(\.html)?$/;
+// Example landings built by the besa-engine (scripts/esempi-sync.mjs): out of the index, and framable
+// by this site only (the home page shows them in a popup). Everything else stays frame-ancestors 'none'.
+const ESEMPIO_PATH = /^\/esempio-[a-z-]+(\/|$)/;
 
 // Permanent redirects. Old URLs of the previous site (Vite/wouter SPA, same domain) point to the home,
 // so their links and ranking pass to the new site instead of ending in a 404. Plus the `.html` twins
@@ -159,7 +163,11 @@ http.createServer = (...args) => {
         }
       }
       const path = (req.url ?? "").split("?")[0];
-      if (NOINDEX_ALL || NOINDEX_PATH.test(path)) res.setHeader("X-Robots-Tag", "noindex, nofollow");
+      if (ESEMPIO_PATH.test(path)) {
+        res.setHeader("Content-Security-Policy", HEADERS["Content-Security-Policy"].replace("frame-ancestors 'none'", "frame-ancestors 'self'"));
+        res.setHeader("X-Frame-Options", "SAMEORIGIN");
+      }
+      if (NOINDEX_ALL || NOINDEX_PATH.test(path) || ESEMPIO_PATH.test(path)) res.setHeader("X-Robots-Tag", "noindex, nofollow");
       else if (NOINDEX_FOLLOW_PATH.test(path)) res.setHeader("X-Robots-Tag", "noindex, follow");
       applyCache(req, res);
       compress(req, res);
