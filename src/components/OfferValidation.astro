@@ -10,7 +10,6 @@ const c = copy.offerValidation;
 <section id="piani" class="offer section" aria-labelledby="offer-title">
   <div class="wrap panel">
     <div class="text reveal">
-      <p class="eyebrow">{c.eyebrow}</p>
       <h2 id="offer-title" class="t-h2 max-w-[16ch]" set:html={em(c.headline)} />
       <p class="lead mt-5 text-text-secondary">{c.lead}</p>
     </div>
@@ -37,7 +36,6 @@ const c = copy.offerValidation;
 <style>
   .panel { display: grid; gap: 2.5rem; }
   @media (min-width: 64rem) { .panel { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); column-gap: 5rem; align-items: center; } }
-  .eyebrow { margin-bottom: 1rem; font-size: .875rem; font-weight: 700; letter-spacing: .02em; color: var(--color-accent-text); }
 
   /* the method as three facts, then the one way in: same white-card language as the contact card */
   .card { border-radius: var(--radius-xl); background: var(--color-surface-page); padding: clamp(1.25rem, .9rem + 1.6vw, 2rem); box-shadow: 0 0 0 1px var(--color-border-subtle), 0 40px 80px -48px oklch(0.2 0.1 266 / .45); }

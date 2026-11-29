@@ -628,7 +628,6 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
     // Sezione offerta in "validation": l’unico importo è il costo di partenza (SETUP_PRICE). I costi di gestione
     // non hanno cifre: si propongono dopo il primo mese, solo se la pagina ha portato più contatti del mese prima.
     offerValidation: {
-      eyebrow: "L’offerta",
       headline: `${setup} per partire. Il resto, {em}solo se funziona{/em}.`,
       lead: `Oltre a quello che spendi su Meta, che resta com’è, ti chiediamo ${setup} per creare la tua pagina. Dopo il primo mese guardiamo i numeri: parliamo di costi di gestione solo se la pagina ti ha portato contatti che senza di lei non avresti avuto.`,
       points: [
