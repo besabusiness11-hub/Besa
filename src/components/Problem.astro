@@ -111,7 +111,7 @@ const [yearBefore, yearAfter] = r.year.split("{year}");
           </div>
 
           <div class="dots-box">
-            <p class="dots-title">{r.dotsPre} <strong data-k="per100">{v.rate}</strong>.<span class="gap-only"> {r.dotsPost} <strong data-k="t100">{nf(Math.round(tg.value))}</strong>.</span></p>
+            <p class="dots-title">{r.dotsPre} <strong data-k="per100">{v.rate}</strong>.<span class="gap-only"> {r.dotsPost} <strong data-k="t100">{nf(tg.value, 1)}</strong>.</span></p>
             <div class="dots" aria-hidden="true">
               {Array.from({ length: 100 }, (_, n) => <i class:list={{ on: n < now, more: n >= now && n < more }} style={`--d:${n}`}></i>)}
             </div>
@@ -208,8 +208,8 @@ const [yearBefore, yearAfter] = r.year.split("{year}");
       tween("wasted", w.wasted, (n) => eur(Math.round(n)));
       tween("year", w.year, (n) => eur(Math.round(n)));
       tween("per100", w.rate, (n) => nf(n, 1));
-      // people out of 100, rounded like the dot grid below (not a percentage)
-      tween("t100", Math.round(input.target), (n) => nf(Math.round(n)));
+      // people out of 100 (not a percentage): one decimal, so it matches the hypothesis shown above
+      tween("t100", input.target, (n) => nf(n, 1));
       if (w.perNow !== null) tween("perNow", w.perNow, (n) => eur(n));
       else { shown.delete("perNow"); el("perNow").textContent = "–"; }
       if (w.perTarget !== null) tween("perT", w.perTarget, (n) => eur(n));

@@ -281,13 +281,13 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
         cpc: { label: "Quanto paghi ogni click (circa)", min: 0.1, max: 3, step: 0.05, value: 0.5 },
         msgs: { label: "Messaggi che ricevi al mese", min: 0, max: 150, step: 1, value: 6 },
         // Fissa, non un cursore: la scegliamo noi, così il conto non dipende da quanto è ottimista chi lo usa.
-        // 4%: le landing page dei servizi con traffico a pagamento dai social convertono intorno al 4,4-4,7%
-        // (Unbounce, Conversion Benchmark Report 2024), sotto la mediana generale del 6,6%; le nostre chiedono
-        // un solo tocco verso WhatsApp, quindi il 4% è prudente. Rivederla quando avremo i dati delle pagine online.
+        // 3,5%: le landing page dei servizi con traffico a pagamento dai social convertono intorno al 4,4-4,7%
+        // (Unbounce, Conversion Benchmark Report 2024), sotto la mediana generale del 6,6%. Restiamo sotto di
+        // proposito; da alzare quando le pagine online mostreranno di fare meglio.
         target: {
           label: "Con una pagina BESA ti scrive circa",
-          value: 4,
-          hint: "È la nostra ipotesi, non una promessa, e la fissiamo noi perché il conto resti onesto. Le landing page di servizi che ricevono traffico dai social convertono di solito tra il 4 e il 5%. Con un solo pulsante che apre WhatsApp con il messaggio già pronto, il 4% è un obiettivo prudente.",
+          value: 3.5,
+          hint: "È la nostra ipotesi, non una promessa, e la fissiamo noi perché il conto resti onesto. Le landing page di servizi che ricevono traffico dai social convertono di solito tra il 4 e il 5%: noi restiamo apposta più bassi, al 3,5%.",
           source: { label: "Fonte: Unbounce, Conversion Benchmark Report 2024", href: "https://unbounce.com/conversion-benchmark-report/professional-services-conversion-rate/" },
         },
       },
