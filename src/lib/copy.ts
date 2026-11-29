@@ -94,7 +94,7 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
     // Ogni «why» punta con `jump` all’id di una sezione della pagina d’esempio: il popup ci porta l’anteprima.
     // Le frasi descrivono solo ciò che la pagina contiene davvero: niente numeri di risultato.
     esempi: {
-      headline: "Tre esempi {em}da toccare con mano{/em}.",
+      headline: "Tre esempi {em}da toccare{/em} con mano.",
       lead: "Tre attività inventate, tre pagine costruite con lo stesso sistema che usiamo per i clienti. Scorrile e tocca i pulsanti, come farebbe chi clicca il tuo annuncio.",
       open: "Apri l’esempio",
       note: "Esempi di prova: attività, recensioni e numeri sono inventati.",

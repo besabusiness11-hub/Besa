@@ -199,6 +199,11 @@ const c = h.compare;
      shorter screens (1280x800) scale it a bit more */
   @media (min-width: 64rem) { .scene { zoom: .84; } }
   @media (min-width: 64rem) and (max-height: 52rem) { .scene { zoom: .74; } }
+  /* small laptops and tablets held sideways (1024-1279): a narrower panel leaves the headline room */
+  @media (min-width: 64rem) and (max-width: 79.99rem) {
+    .grid-h { grid-template-columns: minmax(0, 1fr) minmax(0, 29rem); column-gap: 2.5rem; }
+    .scene { zoom: .76; }
+  }
   .glow { position: absolute; inset: -10% -20%; background: radial-gradient(closest-side, var(--color-glow-on-accent), transparent); pointer-events: none; }
 
   .phone { position: absolute; right: 0; top: 0; width: 13.25rem; height: 25rem; padding: .45rem; border-radius: 2.25rem; rotate: 2.5deg; background: var(--color-surface-inverse); box-shadow: 0 30px 60px -20px var(--color-shadow-ink-lg), inset 0 0 0 1.5px var(--color-edge-on-dark); }
