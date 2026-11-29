@@ -56,16 +56,11 @@ const [yearBefore, yearAfter] = r.year.split("{year}");
       {/* Our hypothesis: outside the form (form="calc" keeps it in it), step 2 before the receipt it changes. */}
       <div class="hyp-pane">
         <p class="pane-t"><span class="pane-n" aria-hidden="true">2</span>{p.panes.hypothesis}</p>
-        <div class="rng hyp" id="calc-hyp">
-          <div class="lbl">
-            <label for="c-target">{tg.label}</label>
-            <CalcHelp id="calc-help" vals={describe(start, w, price)} tab="limits" />
-          </div>
-          <output for="c-target" id="o-target" class="val">{fmt("target", tg.value)}</output>
-          <button type="button" class="stp" data-for="c-target" data-d="-1" aria-label={`${p.less}: ${tg.label}`}>−</button>
-          <input type="range" form="calc" id="c-target" name="target" min={tg.min} max={tg.max} step={tg.step} value={tg.value} aria-valuetext={fmt("target", tg.value)} style={`--p:${pct(tg)}%`} />
-          <button type="button" class="stp" data-for="c-target" data-d="1" aria-label={`${p.more}: ${tg.label}`}>+</button>
-          <p class="hint">{tg.hint}</p>
+        {/* fixed, not a slider: the visitor's own optimism must not decide the result */}
+        <div class="hyp" id="calc-hyp">
+          <p class="hyp-row"><span class="hyp-l">{tg.label}</span><strong id="o-target" class="val">{fmt("target", tg.value)}</strong></p>
+          <input type="hidden" form="calc" id="c-target" name="target" value={tg.value} />
+          <p class="hint">{tg.hint} <a class="src" href={tg.source.href} target="_blank" rel="noopener noreferrer">{tg.source.label}</a></p>
         </div>
         {/* next to the numbers it is about: computed on the visitor's device, nothing saved */}
         <p class="note">
@@ -313,8 +308,15 @@ const [yearBefore, yearAfter] = r.year.split("{year}");
   .val { font-weight: 800; font-size: 1.375rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--color-accent-text); }
 
   /* the one number that is our hypothesis, not theirs: tinted so it never reads as data */
-  .hyp { --ch-bg-in: var(--color-surface-page); background: var(--color-accent-subtle); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--color-accent-solid) 22%, transparent); }
-  .hyp .hint { grid-column: 1 / -1; padding-bottom: .375rem; font-size: .875rem; line-height: 1.45; color: var(--color-text-secondary); }
+  .hyp { display: grid; gap: .5rem; padding: 1rem 1rem 1.125rem; border-radius: var(--radius-lg); background: var(--color-accent-subtle); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--color-accent-solid) 22%, transparent); }
+  @media (min-width: 64rem) { .hyp { padding: 1.25rem 1.25rem 1.375rem; } }
+  .hyp-row { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; max-width: none; }
+  .hyp-l { font-weight: 600; font-size: 1rem; line-height: 1.35; }
+  .hyp .val { font-size: 1.75rem; }
+  .hyp .hint { font-size: .875rem; line-height: 1.5; color: var(--color-text-secondary); max-width: none; }
+  .src { color: var(--color-accent-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .src:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; border-radius: 2px; }
+  @media (hover: hover) { .src:hover { text-decoration-thickness: 2px; } }
 
   input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: max(2.75rem, 44px); margin: 0; background: transparent; cursor: pointer; --track: linear-gradient(to right, var(--color-accent-solid) var(--p), var(--color-border-subtle) var(--p)); }
   input[type="range"]::-webkit-slider-runnable-track { height: .5rem; border-radius: 9999px; background: var(--track); }

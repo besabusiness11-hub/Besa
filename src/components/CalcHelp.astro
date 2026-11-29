@@ -75,7 +75,6 @@ const tabs = [
           {h.limits.items.map((it) => (
             <li>
               <p class="ch-st" data-tpl={it.title}>{fill(it.title, v)}</p><p class="ch-d">{it.text}</p>
-              {"source" in it && <a class="ch-src" href={it.source.href} target="_blank" rel="noopener noreferrer">{it.source.label}</a>}
             </li>
           ))}
         </ul>

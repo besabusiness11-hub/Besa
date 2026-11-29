@@ -280,13 +280,15 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
         budget: { label: "Spendi in inserzioni al mese", min: 50, max: 5000, step: 50, value: 300 },
         cpc: { label: "Quanto paghi ogni click (circa)", min: 0.1, max: 3, step: 0.05, value: 0.5 },
         msgs: { label: "Messaggi che ricevi al mese", min: 0, max: 150, step: 1, value: 6 },
+        // Fissa, non un cursore: la scegliamo noi, così il conto non dipende da quanto è ottimista chi lo usa.
+        // 4%: le landing page dei servizi con traffico a pagamento dai social convertono intorno al 4,4-4,7%
+        // (Unbounce, Conversion Benchmark Report 2024), sotto la mediana generale del 6,6%; le nostre chiedono
+        // un solo tocco verso WhatsApp, quindi il 4% è prudente. Rivederla quando avremo i dati delle pagine online.
         target: {
           label: "Con una pagina BESA ti scrive circa",
-          hint: "È la nostra ipotesi, non una promessa. Sulle landing page di tutti i settori scrivono di solito circa 6 persone su 100 (Unbounce, 2024), ma chi arriva dai social di solito è meno pronto: per questo partiamo dal 3%. Puoi cambiarla.",
-          min: 1,
-          max: 12,
-          step: 0.5,
-          value: 3,
+          value: 4,
+          hint: "È la nostra ipotesi, non una promessa, e la fissiamo noi perché il conto resti onesto. Le landing page di servizi che ricevono traffico dai social convertono di solito tra il 4 e il 5%. Con un solo pulsante che apre WhatsApp con il messaggio già pronto, il 4% è un obiettivo prudente.",
+          source: { label: "Fonte: Unbounce, Conversion Benchmark Report 2024", href: "https://unbounce.com/conversion-benchmark-report/professional-services-conversion-rate/" },
         },
       },
       // Lo scontrino: prima e dopo con la stessa spesa. {…} sono riempiti dal calcolatore (data-tpl).
@@ -348,7 +350,7 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
         steps: [
           "Dividiamo quanto spendi per quanto paghi ogni click: così sappiamo quante persone arrivano.",
           "Guardiamo quante di loro oggi ti scrivono, con i messaggi che hai indicato.",
-          "Ipotizziamo che con una pagina BESA ti scriva il {t}% di chi arriva. La percentuale la scegli tu.",
+          "Ipotizziamo che con una pagina BESA ti scriva il {t}% di chi arriva.",
           "La differenza sono i messaggi che oggi perdi, e la spesa che va in click senza risposta.",
         ],
         all: "Vedi tutti i passaggi",
@@ -369,7 +371,7 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
           {
             title: "Quanti ti scriverebbero con la pagina",
             formula: "{clicks} × {t}% = {pot} messaggi",
-            text: "Te ne mancano {missing}. Il {t}% è la nostra ipotesi: la puoi cambiare.",
+            text: "Te ne mancano {missing}. Il {t}% è la nostra ipotesi, spiegata sotto i tuoi numeri.",
           },
           {
             title: "Quanto spendi senza risultato",
@@ -387,11 +389,6 @@ export function buildCopy(mode: OfferMode, { leadForm = FEATURES.leadForm.enable
         },
         limits: {
           items: [
-            {
-              title: "Il {t}% è un’ipotesi.",
-              text: "Come riferimento, la mediana di molte landing page nel mondo è intorno al 6% (Unbounce, report 2024, tutti i settori). Chi arriva dai social di solito è meno pronto, per questo partiamo dal 3%.",
-              source: { label: "Fonte: Unbounce, tassi di conversione medi delle landing page", href: "https://unbounce.com/average-conversion-rates-landing-pages/" },
-            },
             { title: "Il conto è prudente.", text: "Non contiamo i click persi prima ancora che la pagina si carichi: è un’altra perdita, in più rispetto a questa." },
             { title: "Non è una garanzia.", text: "Il risultato vero dipende da offerta, prezzo e annuncio. Una buona pagina toglie un ostacolo, non fa miracoli." },
           ],
