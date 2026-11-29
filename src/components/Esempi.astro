@@ -185,7 +185,8 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
       const full = pop.querySelector<HTMLElement>(".es-phone")!.offsetHeight;
       if (room > 0 && full > 0) device.style.setProperty("--s", String(Math.min(1, room / full)));
     };
-    new ResizeObserver(fit).observe(device);
+    // next frame: setting --s changes the device's width, which would re-notify the observer in the same frame
+    new ResizeObserver(() => requestAnimationFrame(fit)).observe(device);
 
     const setTab = (tab: string) => {
       pop.dataset.tab = tab;
@@ -220,6 +221,11 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
     // form. The frame shares this origin and its forms never send: drop the key so besaweb.com keeps nothing.
     const forget = () => { try { sessionStorage.removeItem("besa.attr"); } catch { /* storage blocked */ } };
     frame.addEventListener("load", () => {
+      // once one example is in, warm up the other two (idle time) so switching never shows "Carico la pagina…"
+      if (frame.src) {
+        const warm = () => document.querySelectorAll<HTMLIFrameElement>("[data-es-pop] .es-frame").forEach((f) => { if (!f.src) f.src = f.dataset.src!; });
+        "requestIdleCallback" in window ? requestIdleCallback(warm, { timeout: 2500 }) : setTimeout(warm, 1200);
+      }
       pop.classList.add("is-loaded");
       forget();
       try { if (frame.contentDocument) guard(frame.contentDocument); } catch { /* not same origin: sandbox still blocks contacts */ }
@@ -227,6 +233,7 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
 
     pop.addEventListener("toggle", (ev) => {
       if ((ev as ToggleEvent).newState !== "open") {
+        delete pop.dataset.swap;
         forget();
         // focus back on this example in the bar when it was left inside the card (or in the frame)
         const a = document.activeElement;
@@ -262,10 +269,19 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
       btn.addEventListener("click", () => {
         const next = document.getElementById(btn.dataset.esGo!);
         if (!next || next === pop) return;
-        pop.hidePopover();
-        next.showPopover();
-        // keep the keyboard on the same control in the next card (same arrow, or the example just chosen)
-        next.querySelector<HTMLElement>(`[data-es-k="${btn.dataset.esK}"]`)?.focus();
+        // One card changing its content, not one closing and another opening: the next card skips its
+        // entrance (data-swap) and, where View Transitions exist, the two states crossfade while the
+        // switcher's white pill slides to the new example. Elsewhere the content alone fades in.
+        const vt = "startViewTransition" in document && !reduce();
+        const swap = () => {
+          next.dataset.swap = vt ? "vt" : "fade";
+          pop.hidePopover();
+          next.showPopover();
+          // keep the keyboard on the same control in the next card (same arrow, or the example just chosen)
+          next.querySelector<HTMLElement>(`[data-es-k="${btn.dataset.esK}"]`)?.focus();
+        };
+        if (vt) (document as Document & { startViewTransition: (cb: () => void) => unknown }).startViewTransition(swap);
+        else swap();
       });
     });
 
@@ -453,6 +469,19 @@ const popId = (i: number) => `es-${e.items[(i + n) % n]!.slug}`;
     .es-pop:popover-open .es-why li:nth-child(3) { animation-delay: 120ms; }
     .es-pop:popover-open .es-why li:nth-child(4) { animation-delay: 180ms; }
     @keyframes es-in { from { opacity: 0; translate: 0 1.5rem; scale: .98; } }
+    /* switching example: no entrance; without View Transitions only the content fades in */
+    .es-pop[data-swap]:popover-open, .es-pop[data-swap]:popover-open .es-why li { animation: none; }
+    .es-pop[data-swap="fade"]:popover-open :is(.es-id, .es-body) { animation: es-swap 320ms var(--ease-out); }
+    @keyframes es-swap { from { opacity: 0; } }
+    /* View Transitions: the card stays, its content crossfades, the active pill slides */
+    .es-pop:popover-open { view-transition-name: es-card; }
+    .es-pop:popover-open .es-sg[aria-current="true"] { view-transition-name: es-pill; }
+    :global(::view-transition-group(es-card)), :global(::view-transition-old(es-card)), :global(::view-transition-new(es-card)) { animation-duration: 320ms; animation-timing-function: var(--ease-out); }
+    :global(::view-transition-group(es-pill)) { animation-duration: 420ms; animation-timing-function: var(--ease-expo); }
+    /* the old label leaves at once, the new one rides the pill: no "Palestra" ghost sliding across */
+    :global(::view-transition-old(es-pill)) { animation-duration: 120ms; }
+    :global(::view-transition-new(es-pill)) { animation: none; }
+    :global(::view-transition-old(root)), :global(::view-transition-new(root)) { animation: none; }
     @keyframes es-li { from { opacity: 0; translate: 0 .5rem; } }
   }
 </style>
