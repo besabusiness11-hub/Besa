@@ -114,7 +114,7 @@ const href = plainMailto(SITE.email, copy.mail.subject);
   .addr input { width: 100%; min-width: 0; min-height: 2rem; padding: 0; border: 0; background: transparent; color: var(--color-text-primary); font: inherit; font-size: 1.0625rem; font-weight: 700; text-overflow: ellipsis; }
   .addr input:focus { outline: none; }
   .copy { display: none; }
-  :global(.js) .copy { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 5.5rem; min-height: 2.75rem; padding: 0 .9rem; border: 1.5px solid var(--color-border-subtle); border-radius: 9999px; background: var(--color-surface-page); color: var(--color-accent-text); font: inherit; font-size: .875rem; font-weight: 700; cursor: pointer; transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out), scale 150ms var(--ease-out); }
+  :global(.js) .copy { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 5.5rem; min-height: max(2.75rem, 44px); padding: 0 .9rem; border: 1.5px solid var(--color-border-subtle); border-radius: 9999px; background: var(--color-surface-page); color: var(--color-accent-text); font: inherit; font-size: .875rem; font-weight: 700; cursor: pointer; transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out), scale 150ms var(--ease-out); }
   :global(.js) .copy:active { scale: .96; }
   @media (hover: hover) { :global(.js) .copy:hover { border-color: var(--color-accent-solid); } }
   :global(.js) .copy.is-done { background: var(--color-status-success); border-color: var(--color-status-success); color: var(--color-text-on-accent); }

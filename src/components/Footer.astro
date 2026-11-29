@@ -89,7 +89,7 @@ const icons: Record<string, string> = {
   .grid-f { display: grid; gap: 2.5rem; }
   @media (min-width: 64rem) { .grid-f { grid-template-columns: 1fr 2fr; gap: 3rem; } }
 
-  .mark { display: inline-flex; min-height: 2.75rem; align-items: center; }
+  .mark { display: inline-flex; min-height: max(2.75rem, 44px); align-items: center; }
   .mark :global(img) { width: 6.5rem; height: auto; }
   .slogan { margin-top: .75rem; font-weight: 800; font-style: italic; font-size: 1.25rem; letter-spacing: -.015em; }
   .legal { margin-top: .75rem; font-size: .8125rem; color: var(--soft); }

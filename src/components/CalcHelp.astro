@@ -103,13 +103,13 @@ const tabs = [
   .ch-head::after { content: ""; position: absolute; right: -3rem; top: -4rem; width: 11rem; height: 11rem; border-radius: 9999px; background: radial-gradient(closest-side, oklch(1 0 0 / .16), transparent); pointer-events: none; }
   .ch-t { font-weight: 800; font-size: 1.25rem; line-height: 1.2; letter-spacing: -.02em; }
   .ch-sub { margin-top: .35rem; font-size: .9375rem; color: var(--color-text-on-accent-muted); max-width: 32ch; }
-  .ch-x { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: -.5rem -.5rem 0 0; border: 0; border-radius: 9999px; background: color-mix(in oklab, var(--color-text-on-accent) 16%, transparent); color: var(--color-text-on-accent); cursor: pointer; transition: background-color 150ms var(--ease-out), rotate 300ms var(--ease-expo); }
+  .ch-x { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: max(2.75rem, 44px); height: max(2.75rem, 44px); margin: -.5rem -.5rem 0 0; border: 0; border-radius: 9999px; background: color-mix(in oklab, var(--color-text-on-accent) 16%, transparent); color: var(--color-text-on-accent); cursor: pointer; transition: background-color 150ms var(--ease-out), rotate 300ms var(--ease-expo); }
   @media (hover: hover) { .ch-x:hover { background: color-mix(in oklab, var(--color-text-on-accent) 26%, transparent); rotate: 90deg; } }
   .ch-head .ch-x:focus-visible { outline-color: var(--color-focus-ring-on-accent); }
 
   .ch-body { padding: 1.25rem 1.5rem 1.5rem; }
   .ch-tabs { display: flex; gap: .25rem; margin: 0; padding: .25rem; border: 0; border-radius: 9999px; background: var(--color-surface-sunken); min-width: 0; }
-  .ch-tab { position: relative; flex: 1; display: grid; place-items: center; min-height: 2.75rem; padding: .25rem .5rem; border-radius: 9999px; font-size: .8125rem; font-weight: 700; line-height: 1.15; text-align: center; color: var(--color-text-secondary); cursor: pointer; transition: background-color 250ms var(--ease-out), color 250ms var(--ease-out), box-shadow 250ms var(--ease-out); }
+  .ch-tab { position: relative; flex: 1; display: grid; place-items: center; min-height: max(2.75rem, 44px); padding: .25rem .5rem; border-radius: 9999px; font-size: .8125rem; font-weight: 700; line-height: 1.15; text-align: center; color: var(--color-text-secondary); cursor: pointer; transition: background-color 250ms var(--ease-out), color 250ms var(--ease-out), box-shadow 250ms var(--ease-out); }
   .ch-tab input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
   .ch-tab:has(input:checked) { background: var(--color-surface-page); color: var(--color-accent-text); box-shadow: 0 4px 12px -6px oklch(0.2 0.1 266 / .4); }
   .ch-tab:has(input:focus-visible) { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
@@ -135,7 +135,7 @@ const tabs = [
   .ch-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
   .ch-list li { display: grid; gap: .2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border-subtle); }
   .ch-list li:last-child { padding-bottom: 0; border-bottom: 0; }
-  .ch-src { justify-self: start; display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .875rem; font-weight: 600; color: var(--color-accent-text); text-decoration: underline; text-underline-offset: 3px; }
+  .ch-src { justify-self: start; display: inline-flex; align-items: center; min-height: max(2.75rem, 44px); font-size: .875rem; font-weight: 600; color: var(--color-accent-text); text-decoration: underline; text-underline-offset: 3px; }
   @media (hover: hover) { .ch-src:hover { color: var(--color-text-primary); } }
   .ch-done { margin-top: 1.5rem; width: 100%; min-height: 3rem; border: 0; border-radius: var(--radius-base); background: var(--color-accent-solid); color: var(--color-text-on-accent); font: inherit; font-weight: 700; cursor: pointer; transition: background-color 150ms var(--ease-out), scale 150ms var(--ease-out); }
   .ch-done:active { scale: .98; }

@@ -213,7 +213,7 @@ const c = h.compare;
   .pf-top { font-size: .75rem; color: var(--color-text-secondary); }
   .pf-top strong { color: var(--color-text-primary); }
   .pf-row { display: flex; align-items: center; gap: .75rem; }
-  .pf-av { width: 2.75rem; height: 2.75rem; border-radius: 9999px; background: var(--color-accent-subtle); box-shadow: 0 0 0 2px var(--color-surface-page), 0 0 0 3.5px var(--color-border-subtle); flex: none; }
+  .pf-av { width: max(2.75rem, 44px); height: max(2.75rem, 44px); border-radius: 9999px; background: var(--color-accent-subtle); box-shadow: 0 0 0 2px var(--color-surface-page), 0 0 0 3.5px var(--color-border-subtle); flex: none; }
   .pf-stats { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
   .pf-stats i { height: 1.4rem; border-radius: .3rem; background: var(--color-surface-sunken); }
   .pf-bio { display: grid; gap: .3rem; }
@@ -265,7 +265,7 @@ const c = h.compare;
   .lp-facts { list-style: none; margin: .1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; }
   .lp-facts li { display: grid; justify-items: center; gap: .2rem; padding: .45rem .2rem; border-radius: .55rem; background: var(--color-surface-sunken); color: var(--color-accent-text); font-size: .5625rem; font-weight: 700; }
   @media (max-width: 63.99rem) { .lp-facts { display: none; } }
-  .lp-btn { margin-top: auto; display: flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.75rem; border-radius: .9rem; background: var(--color-status-success); color: var(--color-text-on-accent); font-weight: 700; font-size: .8125rem; position: relative; }
+  .lp-btn { margin-top: auto; display: flex; align-items: center; justify-content: center; gap: .4rem; min-height: max(2.75rem, 44px); border-radius: .9rem; background: var(--color-status-success); color: var(--color-text-on-accent); font-weight: 700; font-size: .8125rem; position: relative; }
   .lp-btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-status-success) 60%, transparent); }
 
   /* shared "art": the ad image and the landing hero use the same picture, that is the point */
@@ -339,7 +339,7 @@ const c = h.compare;
   /* desktop: the note sits on the legend's line, top right, so the foot stays one row */
   @media (min-width: 64rem) { .cap-note { position: absolute; top: .125rem; right: .25rem; } }
   .foot-go { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; margin-left: auto; }
-  .go-ex { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.75rem; font-size: .9375rem; font-weight: 700; color: var(--color-text-on-accent); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--color-text-on-accent) 45%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; transition: text-decoration-color 200ms var(--ease-out); }
+  .go-ex { display: inline-flex; align-items: center; gap: .375rem; min-height: max(2.75rem, 44px); font-size: .9375rem; font-weight: 700; color: var(--color-text-on-accent); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--color-text-on-accent) 45%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; transition: text-decoration-color 200ms var(--ease-out); }
   .go-ex svg { transition: translate 300ms var(--ease-expo); }
   @media (hover: hover) {
     .go-ex:hover { text-decoration-color: var(--color-text-on-accent); }
@@ -364,7 +364,7 @@ const c = h.compare;
     .stage { gap: .5rem; max-width: 22rem; }
     .scene { zoom: .66; }
     .seg-legend { margin-bottom: .25rem; }
-    .seg-opt { min-height: 2.75rem; }
+    .seg-opt { min-height: max(2.75rem, 44px); }
     .cap { padding: .625rem .75rem; }
     .cap-b, .cap-a { font-size: .8125rem; }
     .foot { display: none; }

@@ -127,10 +127,10 @@ const mc = copy.mail.catcher;
   .lc-field:focus-within { box-shadow: 0 0 0 3px var(--color-focus-ring), 0 14px 34px -16px oklch(0.2 0.1 266 / .55); }
   .blue .lc-field:focus-within { box-shadow: 0 0 0 3px var(--color-focus-ring-on-accent), 0 0 0 7px color-mix(in oklab, var(--color-text-on-accent) 30%, transparent); }
   .lc-ic { flex: none; color: var(--color-accent-text); }
-  input { flex: 1; min-width: 0; width: 100%; height: 2.75rem; border: 0; background: transparent; font: inherit; font-size: 1.0625rem; color: inherit; padding-inline: .25rem; }
+  input { flex: 1; min-width: 0; width: 100%; height: max(2.75rem, 44px); border: 0; background: transparent; font: inherit; font-size: 1.0625rem; color: inherit; padding-inline: .25rem; }
   input:focus { outline: none; }
   input::placeholder { color: var(--color-text-secondary); opacity: 1; }
-  .lc-btn { flex: none; display: inline-flex; align-items: center; gap: .375rem; min-height: 2.75rem; padding-inline: .95rem .8rem; border: 0; border-radius: .625rem; background: var(--color-accent-solid); color: var(--color-text-on-accent); font: inherit; font-size: .9375rem; font-weight: 700; cursor: pointer; transition: background-color 150ms var(--ease-out), scale 150ms var(--ease-out); }
+  .lc-btn { flex: none; display: inline-flex; align-items: center; gap: .375rem; min-height: max(2.75rem, 44px); padding-inline: .95rem .8rem; border: 0; border-radius: .625rem; background: var(--color-accent-solid); color: var(--color-text-on-accent); font: inherit; font-size: .9375rem; font-weight: 700; cursor: pointer; transition: background-color 150ms var(--ease-out), scale 150ms var(--ease-out); }
   .lc-btn svg { transition: translate 250ms var(--ease-out); }
   .lc-btn:active { scale: .97; }
   .lc-btn:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
@@ -146,7 +146,7 @@ const mc = copy.mail.catcher;
   .lc-sent[hidden] { display: none; }
   .lc-ok { display: flex; align-items: center; gap: .4rem; margin: 0; font-weight: 600; }
   .lc-ok::before { content: ""; flex: none; width: .5rem; height: .5rem; border-radius: 9999px; background: var(--color-status-success); }
-  .lc-retry { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--color-accent-text); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; cursor: pointer; }
+  .lc-retry { min-height: max(2.75rem, 44px); padding: 0; border: 0; background: none; color: var(--color-accent-text); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; cursor: pointer; }
   .blue .lc-retry { color: var(--color-text-on-accent); }
   .lc-retry:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; border-radius: .25rem; }
   .blue .lc-retry:focus-visible { outline-color: var(--color-focus-ring-on-accent); }

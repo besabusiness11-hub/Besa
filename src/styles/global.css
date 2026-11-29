@@ -85,6 +85,10 @@
   [popover]::-webkit-scrollbar { display: none; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   html { scroll-padding-top: 5rem; }
+  /* Phones (portrait): the whole rem scale at 75%, the size Leo checked on an iPhone with Safari's page
+     zoom (2026-11-29). Spacing, type and components are rem-based and the vw terms scale with the
+     narrower screen, so this matches a 75% page zoom; breakpoints still resolve against 16px. */
+  @media (max-width: 47.99rem) { html { font-size: 75%; } }
   [id] { scroll-margin-top: 4rem; }
   body {
     background: var(--color-surface-page);
@@ -152,4 +156,10 @@
       @keyframes reveal-up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
     }
   }
+}
+
+/* iOS zooms the page in on focus when a text field is under 16px: keep fields at 16px on phones,
+   whatever the scaled rem size above. Unlayered and important so component-scoped sizes don't win. */
+@media (max-width: 47.99rem) {
+  input:not([type="range"], [type="checkbox"], [type="radio"], [type="button"], [type="submit"]), select, textarea { font-size: 16px !important; }
 }

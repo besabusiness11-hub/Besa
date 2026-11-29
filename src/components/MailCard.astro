@@ -112,7 +112,7 @@ const fields = [
   .mc-head::after { content: ""; position: absolute; right: -3rem; top: -4rem; width: 11rem; height: 11rem; border-radius: 9999px; background: radial-gradient(closest-side, oklch(1 0 0 / .16), transparent); pointer-events: none; }
   .mc-t { font-weight: 800; font-size: 1.25rem; line-height: 1.2; letter-spacing: -.02em; }
   .mc-sub { margin-top: .35rem; font-size: .9375rem; color: var(--color-text-on-accent-muted); overflow-wrap: anywhere; }
-  .mc-x { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: -.5rem -.5rem 0 0; border: 0; border-radius: 9999px; background: color-mix(in oklab, var(--color-text-on-accent) 16%, transparent); color: var(--color-text-on-accent); cursor: pointer; transition: background-color 150ms var(--ease-out); }
+  .mc-x { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: max(2.75rem, 44px); height: max(2.75rem, 44px); margin: -.5rem -.5rem 0 0; border: 0; border-radius: 9999px; background: color-mix(in oklab, var(--color-text-on-accent) 16%, transparent); color: var(--color-text-on-accent); cursor: pointer; transition: background-color 150ms var(--ease-out); }
   @media (hover: hover) { .mc-x:hover { background: color-mix(in oklab, var(--color-text-on-accent) 26%, transparent); } }
   .mc-head .mc-x:focus-visible { outline-color: var(--color-focus-ring-on-accent); }
 
@@ -120,13 +120,13 @@ const fields = [
   .mc-body { padding: .5rem 1.5rem 1.5rem; }
   .mc-row { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr) auto; align-items: center; gap: .5rem; padding: .5rem 0; border-bottom: 1px solid var(--color-border-subtle); }
   .mc-l { font-size: .875rem; font-weight: 700; color: var(--color-text-secondary); margin: 0; }
-  .mc-v { width: 100%; min-width: 0; min-height: 2.75rem; padding: .5rem .25rem; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-text-primary); font: inherit; font-size: 1rem; text-overflow: ellipsis; }
+  .mc-v { width: 100%; min-width: 0; min-height: max(2.75rem, 44px); padding: .5rem .25rem; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-text-primary); font: inherit; font-size: 1rem; text-overflow: ellipsis; }
   .mc-v:focus { outline: none; background: var(--color-surface-sunken); }
   .mc-msg { display: block; border-bottom: 0; }
   .mc-msg-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
   .mc-msg textarea { display: block; margin-top: .5rem; padding: .75rem .9rem; background: var(--color-surface-sunken); border-radius: var(--radius-base); resize: vertical; line-height: 1.5; font-size: .9375rem; }
   .mc-copy { display: none; }
-  :global(.js) .mc-copy { display: inline-flex; align-items: center; justify-content: center; min-width: 5.5rem; min-height: 2.75rem; padding: 0 .9rem; border: 1.5px solid var(--color-border-subtle); border-radius: 9999px; background: var(--color-surface-page); color: var(--color-accent-text); font: inherit; font-size: .875rem; font-weight: 700; cursor: pointer; transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out), scale 150ms var(--ease-out); }
+  :global(.js) .mc-copy { display: inline-flex; align-items: center; justify-content: center; min-width: 5.5rem; min-height: max(2.75rem, 44px); padding: 0 .9rem; border: 1.5px solid var(--color-border-subtle); border-radius: 9999px; background: var(--color-surface-page); color: var(--color-accent-text); font: inherit; font-size: .875rem; font-weight: 700; cursor: pointer; transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out), scale 150ms var(--ease-out); }
   :global(.js) .mc-copy:active { scale: .96; }
   @media (hover: hover) { :global(.js) .mc-copy:hover { border-color: var(--color-accent-solid); } }
   :global(.js) .mc-copy.is-done { background: var(--color-status-success); border-color: var(--color-status-success); color: var(--color-text-on-accent); }

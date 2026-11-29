@@ -109,7 +109,7 @@ import logoWhite from "../assets/logo-white.png";
 
   /* three columns, the logo in the true centre */
   .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: .75rem; min-height: 3.5rem; }
-  .brand { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; min-width: 2.75rem; }
+  .brand { display: inline-flex; align-items: center; justify-content: center; min-height: max(2.75rem, 44px); min-width: max(2.75rem, 44px); }
   .brand :global(img) { height: 1.25rem; width: auto; }
 
   /* phones held sideways: a slimmer bar leaves more of the ~380px screen to the page */

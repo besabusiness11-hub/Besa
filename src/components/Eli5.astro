@@ -54,7 +54,7 @@ const e = copy.eli5;
 </script>
 
 <style>
-  .ez-btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .5rem 1rem .5rem .8rem; border: 1.5px dashed color-mix(in oklab, var(--color-text-on-accent) 55%, transparent); border-radius: 9999px; background: transparent; color: var(--color-text-on-accent); font: inherit; font-size: .9375rem; font-weight: 600; line-height: 1.25; text-align: left; cursor: pointer; transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), scale 150ms var(--ease-out); }
+  .ez-btn { display: inline-flex; align-items: center; gap: .5rem; min-height: max(2.75rem, 44px); padding: .5rem 1rem .5rem .8rem; border: 1.5px dashed color-mix(in oklab, var(--color-text-on-accent) 55%, transparent); border-radius: 9999px; background: transparent; color: var(--color-text-on-accent); font: inherit; font-size: .9375rem; font-weight: 600; line-height: 1.25; text-align: left; cursor: pointer; transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), scale 150ms var(--ease-out); }
   .ez-btn svg { flex: none; }
   .ez-btn:active { scale: .98; }
   @media (hover: hover) { .ez-btn:hover { background: color-mix(in oklab, var(--color-text-on-accent) 12%, transparent); border-style: solid; border-color: var(--color-text-on-accent); } }
@@ -67,7 +67,7 @@ const e = copy.eli5;
   .ez-head { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1.5rem 1.5rem 1.25rem; background: var(--color-accent-solid); color: var(--color-text-on-accent); overflow: hidden; }
   .ez-head::after { content: ""; position: absolute; right: -3rem; top: -4rem; width: 11rem; height: 11rem; border-radius: 9999px; background: radial-gradient(closest-side, oklch(1 0 0 / .16), transparent); pointer-events: none; }
   .ez-t { font-weight: 800; font-size: 1.5rem; line-height: 1.15; letter-spacing: -.025em; }
-  .ez-x { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: -.5rem -.5rem 0 0; border: 0; border-radius: 9999px; background: color-mix(in oklab, var(--color-text-on-accent) 16%, transparent); color: var(--color-text-on-accent); cursor: pointer; transition: background-color 150ms var(--ease-out), rotate 300ms var(--ease-expo); }
+  .ez-x { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: max(2.75rem, 44px); height: max(2.75rem, 44px); margin: -.5rem -.5rem 0 0; border: 0; border-radius: 9999px; background: color-mix(in oklab, var(--color-text-on-accent) 16%, transparent); color: var(--color-text-on-accent); cursor: pointer; transition: background-color 150ms var(--ease-out), rotate 300ms var(--ease-expo); }
   @media (hover: hover) { .ez-x:hover { background: color-mix(in oklab, var(--color-text-on-accent) 26%, transparent); rotate: 90deg; } }
   .ez-head .ez-x:focus-visible { outline-color: var(--color-focus-ring-on-accent); }
 

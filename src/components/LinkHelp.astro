@@ -90,13 +90,13 @@ const h = copy.linkHelp;
   .lh-head::after { content: ""; position: absolute; right: -3rem; top: -4rem; width: 11rem; height: 11rem; border-radius: 9999px; background: radial-gradient(closest-side, oklch(1 0 0 / .16), transparent); pointer-events: none; }
   .lh-t { font-weight: 800; font-size: 1.25rem; line-height: 1.2; letter-spacing: -.02em; max-width: 18ch; }
   .lh-sub { margin-top: .35rem; font-size: .9375rem; color: var(--color-text-on-accent-muted); }
-  .lh-x { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: -.5rem -.5rem 0 0; border: 0; border-radius: 9999px; background: color-mix(in oklab, var(--color-text-on-accent) 16%, transparent); color: var(--color-text-on-accent); cursor: pointer; transition: background-color 150ms var(--ease-out), rotate 300ms var(--ease-expo); }
+  .lh-x { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: max(2.75rem, 44px); height: max(2.75rem, 44px); margin: -.5rem -.5rem 0 0; border: 0; border-radius: 9999px; background: color-mix(in oklab, var(--color-text-on-accent) 16%, transparent); color: var(--color-text-on-accent); cursor: pointer; transition: background-color 150ms var(--ease-out), rotate 300ms var(--ease-expo); }
   @media (hover: hover) { .lh-x:hover { background: color-mix(in oklab, var(--color-text-on-accent) 26%, transparent); rotate: 90deg; } }
   .lh-head .lh-x:focus-visible { outline-color: var(--color-focus-ring-on-accent); }
 
   .lh-body { padding: 1.25rem 1.5rem 1.5rem; }
   .lh-tabs { display: flex; gap: .25rem; margin: 0; padding: .25rem; border: 0; border-radius: 9999px; background: var(--color-surface-sunken); min-width: 0; }
-  .lh-tab { position: relative; flex: 1; display: grid; place-items: center; min-height: 2.75rem; padding: .25rem .5rem; border-radius: 9999px; font-size: .8125rem; font-weight: 700; line-height: 1.15; text-align: center; color: var(--color-text-secondary); cursor: pointer; transition: background-color 250ms var(--ease-out), color 250ms var(--ease-out), box-shadow 250ms var(--ease-out); }
+  .lh-tab { position: relative; flex: 1; display: grid; place-items: center; min-height: max(2.75rem, 44px); padding: .25rem .5rem; border-radius: 9999px; font-size: .8125rem; font-weight: 700; line-height: 1.15; text-align: center; color: var(--color-text-secondary); cursor: pointer; transition: background-color 250ms var(--ease-out), color 250ms var(--ease-out), box-shadow 250ms var(--ease-out); }
   .lh-tab input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
   .lh-tab:has(input:checked) { background: var(--color-surface-page); color: var(--color-accent-text); box-shadow: 0 4px 12px -6px oklch(0.2 0.1 266 / .4); }
   .lh-tab:has(input:focus-visible) { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }

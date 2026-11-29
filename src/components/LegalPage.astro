@@ -62,10 +62,10 @@ const links = legalLinks(path, copy.footer.links, { terms: !VALIDATION });
   .legal-brand { justify-self: center; }
   .legal-brand img { display: block; height: 1.25rem; width: auto; }
   @media (min-width: 64rem) { .legal-brand img { height: 1.5rem; } }
-  .legal-back { justify-self: start; display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; padding: 0 .9rem 0 .7rem; margin-left: -.7rem; border-radius: 9999px; color: var(--color-text-primary); font-size: .9375rem; font-weight: 700; text-decoration: none; transition: background-color 150ms var(--ease-out); }
+  .legal-back { justify-self: start; display: inline-flex; align-items: center; gap: .4rem; min-height: max(2.75rem, 44px); padding: 0 .9rem 0 .7rem; margin-left: -.7rem; border-radius: 9999px; color: var(--color-text-primary); font-size: .9375rem; font-weight: 700; text-decoration: none; transition: background-color 150ms var(--ease-out); }
   .legal-back:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
   @media (hover: hover) { .legal-back:hover { background: var(--color-surface-sunken); } }
-  .legal-mark { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+  .legal-mark { display: inline-flex; align-items: center; min-height: max(2.75rem, 44px); text-decoration: none; }
   .legal { max-width: 65ch; padding-block: clamp(2.5rem, 2rem + 3vw, 5rem); }
   .legal-updated { color: var(--color-text-secondary); font-size: .875rem; font-weight: 500; margin-top: 1rem; }
   .prose-legal { margin-top: 2rem; }
@@ -82,5 +82,5 @@ const links = legalLinks(path, copy.footer.links, { terms: !VALIDATION });
   .legal-footer { border-top: 1px solid var(--color-border-subtle); background: var(--color-surface-subtle); padding-block: 2rem; }
   .legal-footer-in { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; }
   .legal-footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .875rem; font-weight: 500; }
-  .legal-footer nav a { min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .legal-footer nav a { min-height: max(2.75rem, 44px); display: inline-flex; align-items: center; }
 </style>

@@ -303,7 +303,7 @@ const labels = JSON.stringify({
   .calc { display: flex; align-items: center; gap: .75rem; margin: -.5rem 0 1.5rem; padding: .6rem .6rem .6rem .9rem; border-radius: var(--radius-base); background: var(--color-accent-subtle); font-size: .875rem; }
   .calc[hidden] { display: none; }
   .calc p { flex: 1; min-width: 0; }
-  .calc-x { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 9999px; background: transparent; color: var(--color-text-secondary); cursor: pointer; }
+  .calc-x { flex: none; display: grid; place-items: center; width: max(2.75rem, 44px); height: max(2.75rem, 44px); border: 0; border-radius: 9999px; background: transparent; color: var(--color-text-secondary); cursor: pointer; }
   @media (hover: hover) { .calc-x:hover { background: var(--color-surface-page); color: var(--color-text-primary); } }
 
   /* optional context: opening it must not grow the card; the card keeps its height and scrolls inside */
@@ -346,7 +346,7 @@ const labels = JSON.stringify({
   .ok { position: relative; }
   .ok-check { display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: 1rem; border-radius: 9999px; background: var(--color-status-success); color: var(--color-text-on-accent); }
 
-  .check { display: flex; gap: .75rem; align-items: flex-start; min-height: 2.75rem; font-weight: 400; font-size: .9375rem; line-height: 1.45; color: var(--color-text-secondary); margin: 0; padding-block: .25rem; }
+  .check { display: flex; gap: .75rem; align-items: flex-start; min-height: max(2.75rem, 44px); font-weight: 400; font-size: .9375rem; line-height: 1.45; color: var(--color-text-secondary); margin: 0; padding-block: .25rem; }
   .check input { flex: none; appearance: none; width: 1.375rem; height: 1.375rem; margin: .1rem 0 0; border: 2px solid var(--color-text-secondary); border-radius: .375rem; background: var(--color-surface-page); display: grid; place-content: center; cursor: pointer; }
   .check input::after { content: ""; width: .7rem; height: .38rem; margin-top: -.1rem; border-left: 3px solid var(--color-text-on-accent); border-bottom: 3px solid var(--color-text-on-accent); rotate: -45deg; opacity: 0; }
   .check input:checked { background: var(--color-accent-solid); border-color: var(--color-accent-solid); }
