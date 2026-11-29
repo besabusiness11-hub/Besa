@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { copy } from "./copy";
+import { SETUP_PRICE } from "./copy";
+import { VALIDATION } from "./offer";
 import { SITE } from "./site";
 import { faqJsonLd, organizationJsonLd, serviceJsonLd, websiteJsonLd } from "./jsonld";
 
@@ -23,12 +25,16 @@ describe("jsonld", () => {
       expect(o).not.toHaveProperty(k);
   });
 
-  it("service: provider collegato, nessun prezzo", () => {
-    const s = serviceJsonLd();
+  it("service: provider collegato; l’unico prezzo è il costo di partenza mostrato in pagina", () => {
+    const s = serviceJsonLd() as ReturnType<typeof serviceJsonLd> & { offers?: { price: string; priceCurrency: string } };
     expect(s["@type"]).toBe("Service");
     expect(s.provider["@id"]).toBe(organizationJsonLd()["@id"]);
-    expect(s).not.toHaveProperty("offers");
-    expect(JSON.stringify(s)).not.toMatch(/\[TODO|€|EUR/);
+    if (VALIDATION) {
+      expect(SETUP_PRICE).toBeGreaterThan(0);
+      expect(s.offers?.price).toBe(String(SETUP_PRICE));
+      expect(s.offers?.priceCurrency).toBe("EUR");
+    } else expect(s).not.toHaveProperty("offers");
+    expect(JSON.stringify(s)).not.toMatch(/\[TODO|€/);
   });
 
   it("nessun segnaposto TODO in nessun oggetto", () => {

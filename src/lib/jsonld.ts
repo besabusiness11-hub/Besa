@@ -11,6 +11,8 @@ export function faqJsonLd() {
 }
 
 // --- Organization / Service / WebSite (solo fatti presenti in site.ts e copy) ---
+import { SETUP_PRICE } from "./copy";
+import { VALIDATION } from "./offer";
 import { SITE } from "./site";
 
 const ORG_ID = `${SITE.url}/#organization`;
@@ -24,7 +26,11 @@ export function organizationJsonLd() {
     url: SITE.url,
     email: SITE.email,
     description: SITE.description,
+    logo: `${SITE.url}/favicon-512.png`,
+    image: `${SITE.url}/og/home.png`,
     areaServed: { "@type": "Country", name: "Italia" },
+    contactPoint: { "@type": "ContactPoint", contactType: "customer service", email: SITE.email, availableLanguage: "Italian" },
+    knowsAbout: ["Landing page", "Meta Ads", "Inserzioni Facebook e Instagram", "Pixel di Meta", "Conversione da annuncio a messaggio WhatsApp"],
     founder: [
       {
         "@type": "Person",
@@ -49,6 +55,19 @@ export function serviceJsonLd() {
     url: SITE.url,
     provider: { "@id": ORG_ID },
     areaServed: { "@type": "Country", name: "Italia" },
+    audience: { "@type": "BusinessAudience", name: "Piccole attività che fanno inserzioni su Facebook e Instagram" },
+    // validation: the one amount shown on the page (the setup); management costs only come later, if it works
+    ...(VALIDATION
+      ? {
+          offers: {
+            "@type": "Offer",
+            price: String(SETUP_PRICE),
+            priceCurrency: "EUR",
+            description: "Creazione e messa online della landing page, una volta sola, solo se la bozza convince. Costi di gestione proposti dopo il primo mese, solo se la pagina ha portato più contatti.",
+            url: `${SITE.url}/#piani`,
+          },
+        }
+      : {}),
   };
 }
 
